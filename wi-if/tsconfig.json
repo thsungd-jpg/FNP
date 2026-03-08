@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "ES2022"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": false,
+    "paths": {
+      "@wi-if/ui": ["./packages/ui/src"],
+      "@wi-if/ui/*": ["./packages/ui/src/*"],
+      "@wi-if/design-tokens": ["./packages/design-tokens/src"],
+      "@wi-if/database": ["./packages/database/src"],
+      "@wi-if/auth": ["./packages/auth/src"],
+      "@wi-if/ai": ["./packages/ai/src"],
+      "@wi-if/search": ["./packages/search/src"],
+      "@wi-if/analytics": ["./packages/analytics/src"],
+      "@wi-if/utils": ["./packages/utils/src"],
+      "@wi-if/types": ["./packages/types/src"],
+      "@wi-if/config": ["./packages/config/src"]
+    }
+  },
+  "exclude": ["node_modules"]
+}

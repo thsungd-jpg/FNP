@@ -1,0 +1,481 @@
+{
+  "document": {
+    "title": "wi-if — Unified Platform Architecture",
+    "version": "1.0",
+    "date": "2026-03-07",
+    "classification": "Internal Technical Reference",
+    "purpose": "Consolidates the shared technology stack, infrastructure layer, cross-edition ingredient relationships, and unified data model for the complete wi-if ecosystem."
+  },
+
+  "ecosystem_overview": {
+    "name": "wi-if",
+    "tagline": "what if.",
+    "description": "A unified knowledge ecosystem spanning three editions — each covering a distinct dimension of holistic health — built on shared infrastructure with cross-edition ingredient relationships.",
+    "editions": [
+      {
+        "id": "herbal",
+        "name": "wi-if: Herbal & Alkaline Edition",
+        "domain": "Internal nourishment — herbal, alkaline, and superfood knowledge",
+        "shorthand": "What we put INSIDE our bodies",
+        "modules": [
+          "Ingredient Encyclopedia",
+          "Synthesizer (3-tier: Cache → Tag → AI)",
+          "Recipe & Protocol Library",
+          "What If Explorer",
+          "Personal Collections"
+        ],
+        "unique_data": ["ph_value", "alkaline_rating", "preparation_methods", "synergies"],
+        "palette": {
+          "primary": "Deep forest green",
+          "accent": "Ingredient-derived (turmeric gold, spirulina blue-green, hibiscus crimson)",
+          "dark_mode": "Near-black with deep green tones"
+        },
+        "initial_catalog": "100 core ingredients (MVP) → 500+ (V2) → 2,000+ (long-term)"
+      },
+      {
+        "id": "cosmetology",
+        "name": "wi-if: Cosmetology Edition",
+        "domain": "External care — skin, hair, scalp, and natural beauty",
+        "shorthand": "What we put ON our bodies",
+        "modules": [
+          "Botanical Ingredient Encyclopedia (INCI, comedogenic, fatty acid profiles)",
+          "Formulation Synthesizer (HLB, phase compatibility, preservation logic)",
+          "Skin Intelligence System",
+          "Hair & Scalp Intelligence System",
+          "Formulation Lab",
+          "Ritual Library",
+          "Ingredient Concern Database"
+        ],
+        "unique_data": ["inci_name", "extraction_method", "fatty_acid_profile", "comedogenic_rating", "hlb_value", "formulation_max_pct", "phase", "allergens", "certifications"],
+        "palette": {
+          "primary": "Deep plum",
+          "secondary": "Rose, champagne gold, ivory, warm tan",
+          "dark_mode": "Warm amber-toned"
+        },
+        "initial_catalog": "150 core botanical ingredients (MVP) → 600+ (V2) → 3,000+ (long-term)"
+      },
+      {
+        "id": "vitality",
+        "name": "wi-if: Vitality Edition",
+        "domain": "Biological timing and renewal — water, pH, autophagy, fasting, circadian biology",
+        "shorthand": "How we GOVERN our bodies' timing and renewal",
+        "modules": [
+          "Vitality Encyclopedia",
+          "Circadian Atlas (interactive 24-hour clock)",
+          "Fasting Protocol Builder",
+          "pH Intelligence System (PRAL calculator)",
+          "Hydration Intelligence System",
+          "Autophagy Activation Guide",
+          "Integration Synthesizer (personalized 24-hour protocols)"
+        ],
+        "unique_data": ["circadian_profile", "compound_class", "autophagy_effect", "pral_value", "fasting_compatible", "chronotype"],
+        "palette": {
+          "primary": "Deep navy",
+          "secondary": "Glacial blue, dawn amber",
+          "dark_mode": "Navy-shifted with amber highlights"
+        },
+        "initial_catalog": "200 encyclopedia entries + 500 PRAL foods (MVP) → 300+ entries, 1,000+ PRAL foods (long-term)"
+      }
+    ]
+  },
+
+  "shared_technology_stack": {
+    "description": "All three editions share a common technology foundation. Edition-specific extensions are layered on top.",
+    "layers": {
+      "frontend_framework": {
+        "technology": "Next.js 14 (App Router)",
+        "purpose": "Server-side rendering, SEO optimization, static generation for ingredient/encyclopedia pages, edge deployment",
+        "shared_across": ["herbal", "cosmetology", "vitality"],
+        "notes": "App Router enables per-edition layouts with shared root layout for global navigation and theming"
+      },
+      "styling": {
+        "technology": "Tailwind CSS",
+        "purpose": "Utility-first styling enabling edition-specific design tokens while sharing the core design system",
+        "shared_across": ["herbal", "cosmetology", "vitality"],
+        "design_token_strategy": "Shared base tokens (spacing, typography scale, radii) with edition-specific color palettes loaded via CSS custom properties"
+      },
+      "ui_components": {
+        "technology": "shadcn/ui",
+        "purpose": "Accessible, unstyled primitives customized per-edition while maintaining structural consistency",
+        "shared_across": ["herbal", "cosmetology", "vitality"],
+        "notes": "Component library lives in shared packages; edition-specific variants use Tailwind theme overrides"
+      },
+      "animation": {
+        "technology": "Framer Motion",
+        "purpose": "Editorial-quality transitions, micro-interactions, page reveals",
+        "shared_across": ["herbal", "cosmetology", "vitality"]
+      },
+      "data_visualization": {
+        "technology": "Recharts + D3.js",
+        "purpose": "Charts, circadian atlas, PRAL curves, fatty acid profiles, fasting timelines",
+        "primary_edition": "vitality",
+        "shared_components": ["pH charts (herbal + vitality)", "nutrient profile radars (herbal + cosmetology)", "fatty acid profiles (cosmetology)"]
+      },
+      "typography": {
+        "technology": "Google Fonts",
+        "stack": "Georgia (serif headings) + Calibri (body text)",
+        "shared_across": ["herbal", "cosmetology", "vitality"],
+        "notes": "Consistent apothecary-meets-modern aesthetic across all editions"
+      },
+      "database": {
+        "technology": "Supabase (PostgreSQL)",
+        "purpose": "Structured ingredient/entry storage, user data, formulation cache, PRAL database, circadian profiles, synthesis cache",
+        "shared_across": ["herbal", "cosmetology", "vitality"],
+        "architecture": "Single Supabase project with shared tables and edition-specific extension tables linked via foreign keys"
+      },
+      "authentication": {
+        "technology": "Supabase Auth",
+        "purpose": "User accounts, saved collections/formulations/protocols, practitioner tier access",
+        "methods": ["Email/password", "OAuth (social login)", "Magic link"],
+        "shared_across": ["herbal", "cosmetology", "vitality"]
+      },
+      "file_storage": {
+        "technology": "Supabase Storage",
+        "purpose": "Botanical artwork, ingredient photography, ritual imagery, scientific illustrations",
+        "shared_across": ["herbal", "cosmetology", "vitality"],
+        "buckets": ["botanical-artwork", "cosmetology-artwork", "vitality-illustrations", "user-uploads"]
+      },
+      "search": {
+        "technology": "Algolia",
+        "purpose": "Instant, typo-tolerant, multi-faceted search across the unified ingredient catalog",
+        "shared_across": ["herbal", "cosmetology", "vitality"],
+        "facets_by_edition": {
+          "herbal": ["category", "traditions", "alkaline_rating", "benefits"],
+          "cosmetology": ["inci_name", "skin_types", "hair_types", "comedogenic_rating", "concern_tags", "cultural_beauty_traditions"],
+          "vitality": ["compound_class", "autophagy_effect", "fasting_compatible", "evidence_quality"]
+        },
+        "mvp_fallback": "Fuse.js for client-side fuzzy search before Algolia integration"
+      },
+      "ai_synthesis": {
+        "technology": "Claude API (Anthropic)",
+        "purpose": "Nuanced synthesis for novel ingredient combinations, formulation generation, protocol building, safety assessment",
+        "shared_across": ["herbal", "cosmetology", "vitality"],
+        "cost_strategy": "3-tier approach: Tier 1 (cached) → Tier 2 (tag-based) → Tier 3 (AI). Target 95%+ served from Tier 1/2 at scale"
+      },
+      "content_pre_generation": {
+        "technology": "Claude (build-time)",
+        "purpose": "All standard ingredient profiles, common combinations, and protocol templates pre-generated at build time",
+        "review_process": "AI-generated → Expert review (herbalist/chemist/scientist) → Contradiction check → Publish"
+      },
+      "botanical_art": {
+        "technology": "Midjourney / Stable Diffusion",
+        "purpose": "High-quality botanical illustrations, scientific diagrams, and cell biology visualizations",
+        "styles_by_edition": {
+          "herbal": "Watercolor botanical garden tradition",
+          "cosmetology": "Small-batch apothecary aesthetic, scientific skin/hair illustration",
+          "vitality": "Cell biology diagrams, molecular mechanism illustrations, circadian clock visualizations"
+        }
+      },
+      "hosting": {
+        "technology": "Vercel",
+        "purpose": "Global CDN, instant deploys, serverless functions, free tier with scale-up path",
+        "shared_across": ["herbal", "cosmetology", "vitality"],
+        "deployment_strategy": "Monorepo with per-edition deployments sharing the core package"
+      },
+      "analytics": {
+        "technology": "Plausible Analytics",
+        "purpose": "Privacy-first, GDPR-compliant, cookieless usage analytics",
+        "shared_across": ["herbal", "cosmetology", "vitality"],
+        "commitment": "No user tracking, no PII collection, no health data analytics"
+      },
+      "cms": {
+        "technology": "Contentful / Notion API",
+        "purpose": "Non-technical content management for editorial team ingredient additions and library updates",
+        "shared_across": ["herbal", "cosmetology", "vitality"]
+      },
+      "payments": {
+        "technology": "Stripe",
+        "purpose": "Pro tier subscriptions, practitioner accounts, API access, export features",
+        "phase": "V2+",
+        "shared_across": ["herbal", "cosmetology", "vitality"]
+      }
+    }
+  },
+
+  "cross_edition_ingredient_map": {
+    "description": "Ingredients exist simultaneously across multiple editions. A single botanical can have herbal/nutritional properties, cosmetic applications, and vitality-relevant mechanisms. The unified data model ensures a single source of truth with edition-specific extensions.",
+    "architecture": "Hub-and-spoke: A shared core ingredient record (hub) with edition-specific extension records (spokes) linked by foreign key. Enables querying an ingredient and retrieving all of its dimensional data across editions.",
+    "example_cross_edition_ingredients": [
+      {
+        "ingredient": "Moringa (Moringa oleifera)",
+        "herbal_dimension": {
+          "category": "Superfood",
+          "ph_value": 9.0,
+          "alkaline_rating": "Alkaline",
+          "traditions": ["Ayurvedic", "West African", "Caribbean"],
+          "benefits": ["Anti-inflammatory", "Nutrient-dense", "Blood sugar regulation"],
+          "compounds": ["Isothiocyanates", "Quercetin", "Chlorogenic acid", "Beta-carotene"]
+        },
+        "cosmetology_dimension": {
+          "inci_name": "Moringa Oleifera Seed Oil",
+          "extraction_method": "Cold-pressed",
+          "comedogenic_rating": 1,
+          "skin_types": ["all", "sensitive", "dry", "mature"],
+          "concern_tags": ["brightening", "anti-aging", "barrier-repair"],
+          "fatty_acid_profile": {"oleic": 72, "behenic": 7, "palmitic": 6},
+          "formulation_max_pct": 100,
+          "phase": "Oil phase"
+        },
+        "vitality_dimension": {
+          "autophagy_effect": "Mild Inducer",
+          "pral_contribution": "Alkalizing (negative PRAL)",
+          "circadian_interaction": "Morning intake supports antioxidant buffering during active phase",
+          "fasting_compatible": false,
+          "evidence_quality": "Moderate"
+        }
+      },
+      {
+        "ingredient": "Turmeric (Curcuma longa)",
+        "herbal_dimension": {
+          "category": "Herb",
+          "ph_value": 7.4,
+          "alkaline_rating": "Mildly Alkaline",
+          "traditions": ["Ayurvedic", "TCM", "Caribbean", "Indonesian"],
+          "benefits": ["Anti-inflammatory", "Antioxidant", "Digestive support", "Joint health"],
+          "compounds": ["Curcumin", "Turmerone", "Zingerone", "Bisdemethoxycurcumin"]
+        },
+        "cosmetology_dimension": {
+          "inci_name": "Curcuma Longa Root Extract",
+          "skin_types": ["oily", "acne-prone", "mature", "hyperpigmented"],
+          "concern_tags": ["hyperpigmentation", "brightening", "anti-inflammatory", "acne"],
+          "cultural_beauty_traditions": ["South Asian ubtan", "Haldi ceremony", "Ayurvedic face masks"],
+          "formulation_max_pct": 2,
+          "phase": "Water phase / Cool-down"
+        },
+        "vitality_dimension": {
+          "compound_class": "Polyphenol",
+          "autophagy_effect": "Strong Inducer",
+          "primary_mechanism": "Promotes autophagy through Beclin-1 upregulation and mTOR inhibition",
+          "pral_contribution": "Alkalizing",
+          "fasting_compatible": true,
+          "evidence_quality": "Strong"
+        }
+      },
+      {
+        "ingredient": "Rosehip (Rosa canina)",
+        "herbal_dimension": {
+          "category": "Fruit",
+          "traditions": ["European herbalism", "Chilean traditional"],
+          "benefits": ["Vitamin C source", "Immune support", "Anti-inflammatory"],
+          "compounds": ["Ascorbic acid", "Galactolipids", "Lycopene", "Beta-carotene"]
+        },
+        "cosmetology_dimension": {
+          "inci_name": "Rosa Canina Fruit Oil",
+          "extraction_method": "Cold-pressed",
+          "comedogenic_rating": 1,
+          "skin_types": ["dry", "mature", "scarred", "sensitive"],
+          "concern_tags": ["scarring", "hyperpigmentation", "aging", "dryness"],
+          "fatty_acid_profile": {"linoleic": 44, "alpha_linolenic": 33, "oleic": 15},
+          "phase": "Oil phase",
+          "formulation_max_pct": 100
+        },
+        "vitality_dimension": {
+          "autophagy_effect": "Mild Inducer",
+          "pral_contribution": "Alkalizing",
+          "circadian_interaction": "Vitamin C supports morning cortisol buffering",
+          "fasting_compatible": false,
+          "evidence_quality": "Moderate"
+        }
+      },
+      {
+        "ingredient": "Castor Oil (Ricinus communis)",
+        "herbal_dimension": {
+          "category": "Herb",
+          "traditions": ["Jamaican", "Ayurvedic", "Egyptian", "West African"],
+          "benefits": ["Digestive stimulant", "Lymphatic support", "Topical healing"],
+          "compounds": ["Ricinoleic acid", "Undecylenic acid"]
+        },
+        "cosmetology_dimension": {
+          "inci_name": "Ricinus Communis Seed Oil",
+          "extraction_method": "Cold-pressed (JBCO: roasted then pressed)",
+          "comedogenic_rating": 1,
+          "hair_types": ["coarse", "natural-textured", "low-porosity", "high-porosity"],
+          "concern_tags": ["hair-growth", "scalp-health", "lash-growth", "brow-growth"],
+          "fatty_acid_profile": {"ricinoleic": 90, "oleic": 4, "linoleic": 3},
+          "phase": "Oil phase",
+          "hlb_value": 14
+        },
+        "vitality_dimension": {
+          "autophagy_effect": "No Evidence",
+          "circadian_interaction": "Topical use has no circadian significance",
+          "fasting_compatible": true,
+          "evidence_quality": "Traditional"
+        }
+      },
+      {
+        "ingredient": "Green Tea (Camellia sinensis)",
+        "herbal_dimension": {
+          "category": "Herb",
+          "traditions": ["TCM", "Japanese", "Korean"],
+          "benefits": ["Antioxidant", "Metabolic support", "Cognitive clarity"],
+          "compounds": ["EGCG", "L-Theanine", "Catechins", "Caffeine"]
+        },
+        "cosmetology_dimension": {
+          "inci_name": "Camellia Sinensis Leaf Extract",
+          "skin_types": ["oily", "acne-prone", "mature"],
+          "concern_tags": ["antioxidant-protection", "anti-aging", "oil-control", "redness"],
+          "formulation_max_pct": 5,
+          "phase": "Water phase"
+        },
+        "vitality_dimension": {
+          "compound_class": "Polyphenol",
+          "autophagy_effect": "Strong Inducer",
+          "primary_mechanism": "EGCG activates AMPK and inhibits mTOR, powerfully inducing autophagy",
+          "pral_contribution": "Slightly alkalizing",
+          "fasting_compatible": true,
+          "evidence_quality": "Strong"
+        }
+      }
+    ]
+  },
+
+  "monorepo_architecture": {
+    "description": "The wi-if platform is organized as a monorepo using Turborepo, enabling shared code, consistent tooling, and independent per-edition deployments.",
+    "structure": {
+      "apps/": {
+        "herbal/": "Next.js 14 app — Herbal & Alkaline Edition",
+        "cosmetology/": "Next.js 14 app — Cosmetology Edition",
+        "vitality/": "Next.js 14 app — Vitality Edition"
+      },
+      "packages/": {
+        "ui/": "Shared shadcn/ui component library with edition-agnostic base components",
+        "design-tokens/": "Shared and edition-specific color palettes, typography tokens, spacing scales",
+        "database/": "Supabase client, shared types, database utilities, migration files",
+        "search/": "Algolia client configuration and shared search utilities",
+        "ai/": "Claude API integration, synthesis engine, prompt templates, caching layer",
+        "auth/": "Supabase Auth wrapper, session management, role-based access control",
+        "analytics/": "Plausible Analytics integration wrapper",
+        "utils/": "Shared utility functions, date helpers, slug generation, validation",
+        "types/": "Shared TypeScript type definitions across all editions",
+        "config/": "ESLint, Prettier, TypeScript base configurations"
+      }
+    },
+    "build_tool": "Turborepo",
+    "package_manager": "pnpm (workspace protocol)",
+    "deployment": {
+      "strategy": "Independent Vercel deployments per app, with shared packages built as internal dependencies",
+      "domains": {
+        "herbal": "wi-if.com",
+        "cosmetology": "cosmetology.wi-if.com",
+        "vitality": "vitality.wi-if.com"
+      }
+    }
+  },
+
+  "edition_specific_engines": {
+    "herbal": {
+      "synthesis_engine": {
+        "description": "3-tier synthesis for ingredient combinations",
+        "tiers": [
+          {"tier": 1, "name": "Cached Combinations", "latency": "<500ms", "cost": "$0"},
+          {"tier": 2, "name": "Tag-Based Generation", "latency": "<500ms", "cost": "$0"},
+          {"tier": 3, "name": "AI-Assisted (Claude)", "latency": "<8s", "cost": "~$0.01-0.05/request"}
+        ]
+      }
+    },
+    "cosmetology": {
+      "formulation_engine": {
+        "description": "Custom TypeScript library for cosmetic formulation intelligence",
+        "capabilities": [
+          "Phase compatibility sorting (oil / water / cool-down)",
+          "HLB value calculation for emulsions",
+          "Preservation adequacy assessment",
+          "Comedogenicity composite scoring",
+          "Synergy and inhibition mapping",
+          "Regulatory compliance checking (EU / FDA)",
+          "Percentage validation and batch scaling"
+        ]
+      }
+    },
+    "vitality": {
+      "circadian_engine": {
+        "description": "TypeScript library implementing validated chronobiological models",
+        "capabilities": [
+          "Chronotype calculation (MCTQ algorithm)",
+          "Social jetlag quantification",
+          "Circadian phase mapping (cortisol, insulin, melatonin, growth hormone)",
+          "Zeitgeber interaction modeling",
+          "Optimal fasting window calculation",
+          "Seasonal photoperiod adjustment"
+        ]
+      },
+      "fasting_stage_engine": {
+        "description": "Real-time fasting phase calculator",
+        "stages": ["Fed (0-4h)", "Early Post-Absorptive (4-8h)", "Glycogen Depletion (8-16h)", "Metabolic Shift (16-24h)", "Deep Fasting (24-48h)", "Extended Fast (48-72h)", "Prolonged Fast (72h+)"]
+      },
+      "pral_calculator": {
+        "description": "Validated PRAL formula implementation for 1,000+ food database",
+        "output": "Net dietary acid load per food item, per meal, per day"
+      }
+    }
+  },
+
+  "performance_targets": {
+    "shared": {
+      "page_load_fcp": "<1.2 seconds globally via Vercel Edge Network",
+      "search_response": "<100ms via Algolia",
+      "database_query": "<50ms for indexed lookups",
+      "uptime": "99.9% (Vercel + Supabase SLAs)"
+    },
+    "herbal": {
+      "synthesis_cached": "<500ms",
+      "synthesis_ai": "<8 seconds with loading state"
+    },
+    "cosmetology": {
+      "formulation_cached": "<400ms",
+      "formulation_ai": "<10 seconds with animated loading",
+      "ingredient_profile_load": "<600ms including artwork"
+    },
+    "vitality": {
+      "circadian_atlas_render": "<800ms for personalized 24-hour map",
+      "pral_calculation": "<100ms for daily diet calculation",
+      "protocol_synthesis_ai": "<12 seconds for full multi-pillar integration"
+    }
+  },
+
+  "security_and_privacy": {
+    "principles": [
+      "No user data sold, shared, or used for advertising — ever",
+      "No advertising, sponsored content, or paid ingredient placements",
+      "GDPR and CCPA compliant by design — full data export and deletion",
+      "TLS 1.3 encryption for all data in transit",
+      "bcrypt password hashing via Supabase Auth",
+      "Plausible Analytics — cookieless, no PII collection",
+      "No health data tracking — user circadian profiles and fasting logs encrypted at rest",
+      "Row-Level Security (RLS) in Supabase for all user-owned data"
+    ]
+  },
+
+  "revenue_model": {
+    "core_commitment": "The core experience across ALL editions is permanently free. This is a moral commitment, not a freemium tactic.",
+    "shared_tiers": [
+      {
+        "tier": "Free",
+        "includes": "Full encyclopedias, standard synthesizer/formulation, search, core modules across all editions"
+      },
+      {
+        "tier": "wi-if Pro",
+        "includes": "Offline access, advanced collections/formulations/protocols, priority AI synthesis, PDF export, trend analysis",
+        "per_edition": true
+      },
+      {
+        "tier": "Practitioner",
+        "includes": "Professional accounts (herbalists/estheticians/clinicians), client management, evidence export, regulatory tools",
+        "per_edition": true
+      },
+      {
+        "tier": "API Access",
+        "includes": "Developer and researcher API for ingredient database, PRAL data, formulation logic"
+      }
+    ],
+    "payment_processor": "Stripe",
+    "phase": "V2+"
+  },
+
+  "build_agent": {
+    "name": "FORGE",
+    "role": "Master App Developer & Designer",
+    "powered_by": "Google Gemini",
+    "integration": "FORGE operates as the primary build agent for all three wi-if editions, following its 10 Absolute Laws, 5-Pass Code Review System, and agentic execution model. The FORGE Task Plan (separate document) breaks the wi-if roadmap into FORGE-compatible sprints."
+  }
+}
