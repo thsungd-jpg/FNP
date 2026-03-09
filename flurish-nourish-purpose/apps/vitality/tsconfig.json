@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@fnp/ui": ["../../packages/ui/src"],
+      "@fnp/ui/*": ["../../packages/ui/src/*"],
+      "@fnp/design-tokens": ["../../packages/design-tokens/src"],
+      "@fnp/database": ["../../packages/database/src"],
+      "@fnp/auth": ["../../packages/auth/src"],
+      "@fnp/ai": ["../../packages/ai/src"],
+      "@fnp/search": ["../../packages/search/src"],
+      "@fnp/analytics": ["../../packages/analytics/src"],
+      "@fnp/utils": ["../../packages/utils/src"],
+      "@fnp/types": ["../../packages/types/src"],
+      "@fnp/config": ["../../packages/config/src"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

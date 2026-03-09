@@ -1,0 +1,29 @@
+{
+  "name": "@fnp/database",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "db:link": "pnpm dlx supabase link --project-ref \"$SUPABASE_PROJECT_REF\"",
+    "db:push": "pnpm dlx supabase db push",
+    "db:reset": "pnpm dlx supabase db reset",
+    "db:generate": "pnpm dlx supabase gen types typescript --linked --schema public > src/generated/supabase.types.ts",
+    "db:seed": "tsx src/seed.ts"
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./service": "./src/service.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "dotenv": "^16.4.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@fnp/types": "workspace:*",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}

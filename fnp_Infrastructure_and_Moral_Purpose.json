@@ -1,0 +1,896 @@
+{
+  "cover": {
+    "title": "FNP",
+    "tagline": "what if.",
+    "subtitle": "A Holistic Intelligence Platform for Herbal, Alkaline & Superfood",
+    "document_type": "Knowledge",
+    "version": "Infrastructure Architecture & Moral Purpose Document"
+  },
+  "sections": [
+    {
+      "section_number": "I",
+      "section_title": "Executive Summary",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "FNP is a next-generation holistic reference and synthesis platform designed to democratize access to the world's most comprehensive body of herbal, alkaline, and superfood knowledge. Built at the intersection of natural medicine, cultural heritage, and modern technology, FNP serves as both a living encyclopedia and an intelligent synthesis engine — allowing users to explore individual ingredients in profound depth, and to combine them into remedies, recipes, and protocols informed by centuries of traditional wisdom. The name FNP is deliberately layered. It echoes 'wif' — colloquial, familiar, community-rooted. It mirrors 'wi-fi' — universally understood as a conduit for connection and access. And at its philosophical core, it asks the two most powerful words in any language: What If. What if you had access to the full depth of knowledge about everything you put in your body? What if food was understood as medicine? What if ancient wisdom and modern technology finally spoke the same language?"
+        },
+        {
+          "type": "quote",
+          "text": "FNP is not an app. It is an act of access. A bridge between"
+        },
+        {
+          "type": "paragraph",
+          "text": "ancestral knowledge and the people it was always meant to serve.\"  This document outlines the complete technical infrastructure, product architecture, design philosophy, moral framework, and long-term vision for FNP. It is intended for founders, developers, investors, contributors, and community partners who will help bring this platform to life."
+        }
+      ],
+      "subsections": []
+    },
+    {
+      "section_number": "II",
+      "section_title": "The Problem FNP Solves",
+      "content": [],
+      "subsections": [
+        {
+          "subsection_number": "2.1",
+          "subsection_title": "Fragmented and Unreliable Information",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The internet contains an enormous volume of content about herbs, natural remedies, alkaline diets, and holistic health — but this information is scattered, inconsistent, often commercially motivated, and rarely peer-reviewed or grounded in tradition. A person seeking to understand the properties of sea moss may encounter dozens of conflicting articles, each shaped by different agendas. There is no single, trusted, beautifully presented reference that synthesizes this knowledge with integrity."
+            }
+          ]
+        },
+        {
+          "subsection_number": "2.2",
+          "subsection_title": "The Inaccessibility of Ancestral Knowledge",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Much of the world's most powerful knowledge about plant medicine originates in cultures that have been historically marginalized — African, Caribbean, Indigenous, Latin American, and Asian healing traditions. This knowledge was developed over thousands of years through direct relationship with the natural world. Yet it remains largely inaccessible in mainstream health platforms, buried in academic papers, or diluted beyond recognition in commercial wellness products.  FNP treats this knowledge not as fringe or alternative, but as foundational. It is primary source material, deserving of the same respect and design quality as any academic or medical reference."
+            }
+          ]
+        },
+        {
+          "subsection_number": "2.3",
+          "subsection_title": "The Disconnect Between Food and Medicine",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "In the modern Western health paradigm, food and medicine are treated as separate domains. Pharmaceutical interventions are positioned as the primary response to illness, while the profound medicinal properties of herbs, fruits, vegetables, and plant compounds are systematically undervalued. The result is a population that is simultaneously overfed and undernourished — consuming high quantities of food while remaining deficient in the compounds their bodies need to thrive.  FNP exists to close this gap. By presenting food through a medicinal lens — without making clinical claims — the platform helps users understand their nutrition as an act of ongoing self-care and intentional healing."
+            }
+          ]
+        },
+        {
+          "subsection_number": "2.4",
+          "subsection_title": "Design Inequity in Health Technology",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The most beautifully designed health and wellness applications have historically been built for affluent, mainstream audiences. They feature premium aesthetics, high production values, and sophisticated UX — but their content often reflects a narrow, commercialized view of wellness. Communities most in need of holistic health resources have been underserved by both the design and the substance of existing platforms.  FNP inverts this paradigm. It brings world-class design to ancestral knowledge, and makes it freely accessible."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_number": "III",
+      "section_title": "Mission, Vision & Core Values",
+      "content": [],
+      "subsections": [
+        {
+          "subsection_number": "3.1",
+          "subsection_title": "Mission Statement",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "To build the world's most comprehensive, beautifully designed, and culturally grounded reference for natural, alkaline, and herbal knowledge — and to make that knowledge freely accessible to every person on Earth."
+            }
+          ]
+        },
+        {
+          "subsection_number": "3.2",
+          "subsection_title": "Vision",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "A world in which every person understands the nutritional and medicinal properties of what they consume. A world in which the knowledge of plant medicine — developed over millennia across every culture — is preserved, respected, and freely shared. A world in which the question 'What If I nourished myself with intention?' is one that everyone can answer with confidence and curiosity."
+            }
+          ]
+        },
+        {
+          "subsection_number": "3.3",
+          "subsection_title": "Core Values",
+          "content": [
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Access                  Knowledge about natural health should be free, beautiful, and universally available regardless of income, location, or background. Integrity               Every piece of information in FNP is sourced with care, cross-referenced, and presented without commercial bias or pharmaceutical influence. Reverence               The traditional and ancestral origins of all knowledge are honored, attributed, and treated as primary sources — not footnotes. Curiosity               FNP is built for people who ask 'What If?' — who approach their bodies, their diets, and their health with wonder and openness. Minimalism              Complexity in knowledge does not require complexity in presentation. FNP delivers depth through simplicity. Equity                  Communities historically excluded from premium wellness technology are centered in FNP's design, content, and community strategy."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_number": "IV",
+      "section_title": "Product Architecture",
+      "content": [],
+      "subsections": [
+        {
+          "subsection_number": "4.1",
+          "subsection_title": "Core Product Modules",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Module 1: The Ingredient Encyclopedia The heart of FNP is its ingredient reference system. Every herb, fruit, vegetable, superfood, root, seed, fungus, and mineral that exists within the natural medicine tradition receives a comprehensive, deeply researched profile card. Each card contains:"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Common and scientific name, with etymological origins",
+                "Botanical classification and plant family",
+                "Geographic origin and traditional cultivation regions",
+                "pH value and alkaline/acidic classification",
+                "Full macro and micronutrient profile",
+                "Active compounds, phytonutrients, and bioactive constituents",
+                "Traditional and historical medicinal uses across cultures",
+                "Homeopathic applications and dosage guidance",
+                "Known herb-drug interactions and contraindications",
+                "Preparation methods: raw, tea, tincture, poultice, steam, juiced",
+                "Synergistic ingredient pairings and combinations",
+                "Sourcing guidance and quality markers",
+                "Cultural significance and folkloric references",
+                "Original botanical illustration or AI-generated artwork"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Module 2: The Synthesizer The Synthesizer is FNP's most distinctive feature. A user selects between two and seven ingredients from the catalog. The Synthesizer analyzes the combined properties, active compounds, and traditional uses of the selected ingredients and generates a synthesis output that may include:"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "A curated remedy protocol (tea blend, tincture, or supplement stack)",
+                "A recipe — smoothie, meal, elixir, infusion, or topical preparation",
+                "A synergy analysis explaining why the combination is beneficial",
+                "A contraindication check flagging any known conflicts",
+                "A preparation guide with step-by-step instructions",
+                "A named creation that the user can save to their personal collection"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The Synthesizer operates primarily on pre-generated, curated content for common combinations, falling back to AI-assisted generation for novel combinations. This architecture ensures speed, reliability, and cost efficiency while maintaining depth of output. Module 3: Recipe & Protocol Library A curated library of alkaline recipes, herbal remedy protocols, detox programs, and nutritional frameworks — each presented with editorial design quality. Recipes are organized by:"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Intended benefit (energy, immunity, digestion, inflammation,"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "clarity, etc.)"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Dietary tradition (Dr. Sebi, Ayurvedic, Chinese herbal, Caribbean"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "folk medicine, etc.)"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Preparation time and complexity",
+                "Season and availability of ingredients",
+                "User collections and community favorites"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Module 4: The What If Explorer A discovery-driven feature that presents users with curated 'What If' prompts — provocative, educational questions that lead to deep dives into specific knowledge areas. Examples:"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "\"What if you replaced all processed sugar with raw local honey for"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "30 days?\""
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "\"What if sea moss is the most complete food on Earth?\"",
+                "\"What if your chronic fatigue is a mineral deficiency, not a sleep"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "problem?\""
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "\"What if the alkaline diet is simply how humans were meant to eat?\""
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Each prompt opens a rich, referenced article that explores the question with nuance, science, and tradition — never prescriptive, always illuminating.  Module 5: Personal Collections  Users can save ingredient profiles, synthesized remedies, recipes, and What If articles into personal collections. Collections can be named, organized, and optionally shared with the community. This creates a personalized herbal journal — a living document of each user's relationship with natural health knowledge."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_number": "V",
+      "section_title": "Technical Infrastructure",
+      "content": [],
+      "subsections": [
+        {
+          "subsection_number": "5.1",
+          "subsection_title": "System Architecture Overview",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "FNP is built on a modern, scalable, primarily serverless architecture optimized for performance, minimal operational overhead, and cost efficiency. The architecture is designed to handle static content delivery at scale while reserving dynamic AI computation for novel or complex synthesis requests."
+            }
+          ]
+        },
+        {
+          "subsection_number": "5.2",
+          "subsection_title": "Technology Stack",
+          "content": [
+            {
+              "type": "bullets",
+              "items": [
+                "---------------- ----------------- -----------------------------------"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Layer             Technology        Purpose Frontend          Next.js 14 (App   Server-side rendering, SEO Framework         Router)           optimization, static generation, edge deployment Styling           Tailwind CSS      Utility-first styling enabling the minimal, editorial design language of FNP UI Components     shadcn/ui         Accessible, unstyled primitives fully customizable to FNP's visual identity Animation         Framer Motion     Smooth, editorial-quality transitions and micro-interactions Typography        Google Fonts      Apothecary-meets-modern aesthetic (Georgia +        with full free licensing Calibri stack) Database          Supabase          Open-source, scalable, real-time (PostgreSQL)      capable database with generous free tier Authentication    Supabase Auth     Secure user authentication with social login and email/password support File Storage      Supabase Storage  Botanical artwork and media asset storage with CDN delivery Search            Algolia           Instant, typo-tolerant, faceted search across the full ingredient catalog AI Synthesis      Claude API        Best-in-class reasoning for nuanced (Anthropic)       herbal synthesis and novel combination outputs Content Pre-Gen   Claude            All standard ingredient profiles (build-time)      and common combinations generated at build time Botanical Art     Midjourney /      High-quality botanical illustration Stable Diffusion  style artwork per ingredient Hosting           Vercel            Global CDN, instant deploys, serverless functions, free tier with scale-up path Analytics         Plausible         Privacy-first, GDPR-compliant usage Analytics         analytics with no user tracking CMS               Contentful /      Non-technical content management Notion API        for editorial team ingredient additions Payments (V2)     Stripe            If and when a pro tier or community marketplace is introduced"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "---------------- ----------------- -----------------------------------"
+              ]
+            }
+          ]
+        },
+        {
+          "subsection_number": "5.3",
+          "subsection_title": "Data Architecture",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Ingredient Schema Each ingredient in the FNP database is stored as a rich, structured record with the following primary fields:"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "id                      UUID — unique identifier for each ingredient name_common             Common name(s), comma-separated for variants name_scientific         Full Latin binomial classification category                Herb | Fruit | Vegetable | Root | Seed | Fungus | Mineral | Superfood ph_value                Decimal pH value (0–14 scale) alkaline_rating         Alkaline | Mildly Alkaline | Neutral | Mildly Acidic | Acidic traditions              Array of cultural/medical traditions (Ayurvedic, Dr. Sebi, TCM, Caribbean, etc.) compounds               JSON array of active compounds with descriptions nutrients               JSON object of macro/micronutrient values benefits                Array of tagged benefit categories contraindications       Array of known drug/herb interactions and warnings preparation_methods     Array of preparation objects with instructions synergies               Array of ingredient IDs with synergy descriptions artwork_url             URL to botanical illustration in Supabase Storage sources                 Array of citation objects with title, author, year, URL slug                    URL-safe identifier for routing created_at / updated_at Timestamps for content management"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Synthesis Engine Logic The Synthesizer operates in three tiers to balance cost and intelligence:"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Tier 1 — Cached Combinations: For any combination of ingredients"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "that has been synthesized before, the output is stored in the database and returned instantly with no AI call required. This covers the vast majority of user interactions."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Tier 2 — Tag-Based Generation: For novel combinations where no"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "cached result exists, the system performs tag-matching logic across ingredient properties, traditions, and compounds. Pre-written synthesis templates are assembled dynamically based on matched tags. No API call required."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Tier 3 — AI-Assisted Synthesis: For highly novel or complex"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "combinations that cannot be adequately served by cached or tag-based outputs, the Claude API is invoked. The response is then cached for all future requests of the same combination.  This tiered approach means the average cost per synthesis operation trends toward zero as the database of cached combinations grows. At scale, over 95% of synthesis requests are expected to be served from Tier 1 or Tier 2."
+            }
+          ]
+        },
+        {
+          "subsection_number": "5.4",
+          "subsection_title": "Performance & Scalability Targets",
+          "content": [
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Page Load Time (First   < 1.2 seconds globally via Vercel Edge Network Contentful Paint) Search Response Time    < 100ms for full-catalog search via Algolia Synthesis Output Time   < 500ms (Tier 1/2) Synthesis Output Time   < 8 seconds with loading state (Tier 3 / AI) Database Query          < 50ms for indexed ingredient lookups Performance Uptime Target           99.9% (supported by Vercel and Supabase SLAs) Initial Catalog Size    100 core ingredients with full profiles (MVP) Target Catalog Size     500+ ingredients (V2) Long-term Catalog       2,000+ ingredients across all traditions Target"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            }
+          ]
+        },
+        {
+          "subsection_number": "5.5",
+          "subsection_title": "Security & Privacy",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "FNP is built with a privacy-first philosophy that reflects its values of respect and trust with its community."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "No user data is sold, shared, or used for advertising purposes —"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "ever."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "User accounts and saved collections are secured with Supabase Auth"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "with bcrypt password hashing."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "All data in transit is encrypted via TLS 1.3.",
+                "Analytics are handled by Plausible — a privacy-respecting,"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "cookieless analytics platform that collects no personally identifiable information."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "FNP will never display advertising, sponsored content, or paid"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "ingredient placements. The integrity of the reference is non-negotiable."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "GDPR and CCPA compliant by design. Users can export and delete their"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "data at any time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_number": "VI",
+      "section_title": "Design Philosophy",
+      "content": [],
+      "subsections": [
+        {
+          "subsection_number": "6.1",
+          "subsection_title": "Vivid Minimalism",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The visual language of FNP is built on a principle we call Vivid Minimalism — the belief that depth of knowledge and beauty of presentation are not competing values, but complementary ones. The most profound things in nature are also among the most elegant. A single moringa leaf. A cross-section of a fig. The geometric precision of a star anise. FNP's design takes its cues from the natural world itself."
+            }
+          ]
+        },
+        {
+          "subsection_number": "6.2",
+          "subsection_title": "Design Pillars",
+          "content": [
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "White Space             Generous breathing room around every element. The page should feel like a botanical garden, not a pharmacist's shelf. Editorial Typography    Large, confident serif headings (Georgia) paired with clean body text. Every word is given room to land. Ingredient Color Theory Each ingredient's page draws accent colors from the ingredient itself — turmeric gold, spirulina blue-green, hibiscus crimson. The visual system is alive. Botanical Illustration  Every ingredient is paired with a high-quality botanical illustration — watercolor style, evoking both apothecary tradition and modern editorial art. Motion Design           Framer Motion handles all transitions. Pages breathe and unfold rather than snap into place. The experience is contemplative, not transactional. Dark Mode               A deep forest dark mode (near-black with deep green tones) for evening reading — because many people engage with holistic health at night, in quiet."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            }
+          ]
+        },
+        {
+          "subsection_number": "6.3",
+          "subsection_title": "Reference Aesthetic Lineage",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "FNP draws visual and editorial inspiration from a lineage of beautifully designed reference works:"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Kinfolk Magazine — for its use of white space, natural materials"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "photography, and quiet authority"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Historical apothecary illustration tradition — for botanical art,"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "handwritten-style taxonomies, and reverence for plant knowledge"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Examine.com — for its commitment to referenced, non-commercial"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "health information"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Are.na — for its editorial web aesthetic and respect for the"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "intelligence of its users"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Traditional Chinese and Ayurvedic materia medica texts — for their"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "organizational rigor and integration of philosophy with medicine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_number": "VII",
+      "section_title": "The Moral Purpose of FNP",
+      "content": [],
+      "subsections": [
+        {
+          "subsection_number": "7.1",
+          "subsection_title": "Knowledge as a Human Right",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The foundation of FNP's moral purpose is simple: knowledge about what heals and nourishes the human body is not a commodity. It is not the intellectual property of pharmaceutical corporations, wellness brands, or academic institutions that require expensive subscriptions to access. It belongs to everyone. It has always belonged to everyone.  For most of human history, this knowledge was freely shared — passed from healer to patient, from elder to child, from farmer to neighbor. The commercialization and medicalization of the 20th and 21st centuries have created artificial barriers to this knowledge, positioning it as either dangerous folk medicine or expensive premium wellness content. FNP tears down both barriers simultaneously."
+            }
+          ]
+        },
+        {
+          "subsection_number": "7.2",
+          "subsection_title": "The Debt to Ancestral Knowledge",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "A significant portion of the world's most effective natural remedies were developed by, or have deep roots in, African, Caribbean, Indigenous American, South Asian, and East Asian healing traditions. These traditions were developed over centuries through profound observation, experimentation, and lived relationship with the natural world — long before the frameworks of modern biochemistry existed to explain why they worked. Many of these traditions were suppressed, ridiculed, or appropriated without attribution during the colonial period. FNP makes a deliberate, sustained commitment to honoring the origins of every piece of knowledge it contains. Traditional names are preserved. Cultural contexts are documented. The healers, communities, and traditions that developed this knowledge are credited — not as a gesture, but as a structural feature of the platform."
+            },
+            {
+              "type": "quote",
+              "text": "We are not discovering natural medicine. We are returning to it. And"
+            },
+            {
+              "type": "paragraph",
+              "text": "we are returning with respect.\""
+            }
+          ]
+        },
+        {
+          "subsection_number": "7.3",
+          "subsection_title": "Health Equity as a Design Principle",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The communities that have been most harmed by the failures of the modern healthcare system — Black, Indigenous, Latino, and low-income communities — are often the same communities that have the richest ancestral traditions of natural medicine. Yet they are also the communities most excluded from the premium wellness technology market. FNP commits to the following structural equity principles:"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "The core platform is and will remain free to access. Knowledge"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "should never require a subscription."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "The content prioritizes traditions and ingredients most relevant to"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "communities historically underserved by mainstream wellness technology."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "The design is premium and the content is rigorous — because the"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "communities FNP serves deserve world-class quality, not a stripped-down alternative."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "The platform will be available in multiple languages, beginning with"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Spanish and French Creole, to serve diaspora communities globally."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Community contributors — particularly traditional healers and"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "practitioners from the relevant cultural traditions — will be compensated for their knowledge contributions."
+            }
+          ]
+        },
+        {
+          "subsection_number": "7.4",
+          "subsection_title": "Non-Prescriptive Knowledge Sharing",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "FNP is a reference platform, not a medical provider. This distinction is both legally necessary and philosophically correct. The platform does not diagnose, prescribe, or treat. What it does is provide the deepest, most accurate, most beautifully presented body of knowledge available about natural ingredients — and trust users to be the intelligent adults they are.  This approach reflects a profound respect for human autonomy. People have the right to understand what they put in their bodies. They have the right to make informed choices about their health. They have the right to access the accumulated wisdom of human civilization about plant medicine. FNP provides the knowledge. The user provides the wisdom to apply it to their own life."
+            }
+          ]
+        },
+        {
+          "subsection_number": "7.5",
+          "subsection_title": "The Preservation Imperative",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Traditional plant knowledge is disappearing. As the elders who hold it age and pass on, as indigenous languages become endangered, as ecosystems are destroyed and the plants themselves become rare — an irreplaceable library of human knowledge is being lost in real time.  FNP takes seriously its role as a preservation platform. Beyond its function as a reference tool, it is an act of documentation — a commitment to capturing, honoring, and transmitting this knowledge to future generations. Every profile added to the database is one more piece of ancestral wisdom secured for the future."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_number": "VIII",
+      "section_title": "Content Standards & Editorial Framework",
+      "content": [],
+      "subsections": [
+        {
+          "subsection_number": "8.1",
+          "subsection_title": "Source Hierarchy",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "FNP operates a strict source hierarchy to ensure that all content meets the highest standards of accuracy and integrity:"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Tier 1 — Primary        Oral traditions, traditional healers, cultural Traditional Sources     practitioners, historical materia medica texts Tier 2 — Peer-Reviewed  Published studies in ethnobotany, Research                phytochemistry, nutrition science, and pharmacognosy Tier 3 — Established    Botanical encyclopedias, established herbal Reference Works         medicine texts, academic databases Tier 4 — Expert         Naturopathic doctors, herbalists, integrative Consensus               medicine practitioners with verifiable credentials Excluded — Commercial   Supplement brands, affiliate marketing content, Content                 and any source with a financial interest in specific ingredient recommendations"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            }
+          ]
+        },
+        {
+          "subsection_number": "8.2",
+          "subsection_title": "Editorial Review Process",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Every ingredient profile passes through a three-stage editorial review before publication:"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Stage 1 — Research Compilation: AI-assisted research gathering from"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Tier 1–3 sources, structured into the ingredient schema."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Stage 2 — Expert Review: Review by a qualified herbalist,"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "naturopath, or cultural practitioner with expertise in the relevant tradition."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Stage 3 — Contradiction Check: Cross-reference of all active"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "compounds, dosage guidance, and contraindications against established safety databases."
+            }
+          ]
+        },
+        {
+          "subsection_number": "8.3",
+          "subsection_title": "Disclaimer Framework",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "FNP operates transparently within the following disclaimer framework, which is presented clearly and consistently throughout the platform:"
+            },
+            {
+              "type": "quote",
+              "text": "FNP is a reference and education platform. Nothing on this platform"
+            },
+            {
+              "type": "paragraph",
+              "text": "constitutes medical advice, diagnosis, or treatment. Always consult a qualified healthcare practitioner before making changes to your health regimen, particularly if you are pregnant, nursing, taking medications, or managing a chronic condition.\"  This disclaimer is not fine print. It is a genuine expression of respect for the complexity of human health and the limits of what any reference platform can responsibly provide."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_number": "IX",
+      "section_title": "Build Roadmap",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Phase 1 — Foundation (Weeks 1–2)"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Next.js project initialization with Tailwind, shadcn/ui, Framer"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Motion"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Supabase database setup with full ingredient schema",
+            "Seed database with 100 core ingredients (AI-assisted content"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "generation)"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Ingredient profile page design and build",
+            "Basic search implementation with Fuse.js (pre-Algolia)",
+            "Deploy to Vercel"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Phase 2 — Synthesizer (Weeks 3–4)"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Synthesizer UI — ingredient multi-select with live preview",
+            "Tag-matching synthesis engine (Tier 2)",
+            "Pre-generate and cache top 200 common combinations",
+            "Claude API integration for Tier 3 novel synthesis",
+            "Synthesis output card design — remedy, recipe, synergy analysis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Phase 3 — Depth & Polish (Weeks 5–6)"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "What If Explorer module",
+            "Recipe & Protocol Library",
+            "Supabase Auth — user accounts and saved collections",
+            "Algolia search integration",
+            "Botanical artwork generation pipeline (Midjourney)",
+            "Dark mode implementation",
+            "Mobile responsive polish"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Phase 4 — Community & Scale (Months 3–6)"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Multi-language support (Spanish, French Creole)",
+            "Community contribution framework with editorial review workflow",
+            "Practitioner verification and attribution system",
+            "API access for researchers and developers",
+            "Native mobile app (React Native)",
+            "500+ ingredient catalog milestone"
+          ]
+        }
+      ],
+      "subsections": []
+    },
+    {
+      "section_number": "X",
+      "section_title": "Sustainability & Business Model",
+      "content": [],
+      "subsections": [
+        {
+          "subsection_number": "10.1",
+          "subsection_title": "Core Commitment",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The core FNP experience — full ingredient encyclopedia, synthesizer, recipe library, and What If Explorer — is and will remain free to access. This is non-negotiable. It is the foundation of the platform's moral purpose and the basis of trust with its community."
+            }
+          ]
+        },
+        {
+          "subsection_number": "10.2",
+          "subsection_title": "Sustainable Revenue Pathways",
+          "content": [
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "FNP Pro               Optional premium subscription for power users — offline access, advanced collections, priority synthesis, ad-free (the free tier is already ad-free, pro offers additional features) Practitioner Tier       Professional accounts for herbalists, naturopaths, and integrative medicine practitioners — advanced protocol building, client sharing, citation export API Access              Developer and research API for accessing the FNP ingredient database — for researchers, health apps, and academic institutions Print & Export          Beautiful PDF export of ingredient profiles, synthesized remedies, and custom recipe books — a premium feature for users who want physical references Community Marketplace   A curated marketplace for ethically sourced (V3)                    herbs and ingredients from vetted, small-scale suppliers — with no paid placement or advertising"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            }
+          ]
+        },
+        {
+          "subsection_number": "10.3",
+          "subsection_title": "Cost Structure at Scale",
+          "content": [
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "0–1,000 Monthly Active  $0/month (all free tiers) Users 1,000–10,000 MAU        ~$20–50/month (Supabase, Vercel scale-up) 10,000–100,000 MAU      ~$150–400/month (Algolia, Supabase Pro, Vercel Pro) 100,000+ MAU            ~$800–2,000/month (enterprise tiers, CDN, AI API costs)"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "---------------------- -----------------------------------------------"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_number": "XI",
+      "section_title": "Closing Statement",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "FNP is an act of restoration. It restores ancestral knowledge to the communities it came from. It restores the connection between food and medicine that industrialization severed. It restores the dignity of natural healing traditions that were marginalized and suppressed. And it restores the simple, radical idea that the most important knowledge — the knowledge of what heals us — belongs to everyone. It is also an act of imagination. What if the most sophisticated health platform ever built was rooted in ancestral wisdom? What if the most beautiful wellness app was also the most equitable? What if technology could serve as a bridge between what we have forgotten and what we have always known? FNP answers those questions. Not with a product launch, but with a promise — to build something worthy of the knowledge it carries, and the people it serves."
+        },
+        {
+          "type": "quote",
+          "text": "The forest is the original pharmacy. FNP is just the library."
+        },
+        {
+          "type": "paragraph",
+          "text": "FNP  what if.  v1.0 — Confidential Product Document"
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

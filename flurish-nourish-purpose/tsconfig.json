@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "ES2022"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": false,
+    "paths": {
+      "@fnp/ui": ["./packages/ui/src"],
+      "@fnp/ui/*": ["./packages/ui/src/*"],
+      "@fnp/design-tokens": ["./packages/design-tokens/src"],
+      "@fnp/database": ["./packages/database/src"],
+      "@fnp/auth": ["./packages/auth/src"],
+      "@fnp/ai": ["./packages/ai/src"],
+      "@fnp/search": ["./packages/search/src"],
+      "@fnp/analytics": ["./packages/analytics/src"],
+      "@fnp/utils": ["./packages/utils/src"],
+      "@fnp/types": ["./packages/types/src"],
+      "@fnp/config": ["./packages/config/src"]
+    }
+  },
+  "exclude": ["node_modules"]
+}
