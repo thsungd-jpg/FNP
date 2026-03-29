@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { Button } from "@fnp/ui";
 import type { RecipeComplexity } from "@fnp/types";
+import {
+  PREP_TIME_OPTIONS,
+  type RecipePrepTimeRange,
+} from "./prep-time";
 
 interface RecipeFiltersProps {
   allBenefitTags: string[];
@@ -12,17 +16,10 @@ interface RecipeFiltersProps {
     benefit_tags: string[];
     tradition: string | null;
     complexity: RecipeComplexity[];
-    prep_time_max: number | null;
+    prep_time_range: RecipePrepTimeRange | null;
     season: string | null;
   }) => void;
 }
-
-const PREP_TIME_OPTIONS = [
-  { label: "Any", value: null },
-  { label: "≤ 15 min", value: 15 },
-  { label: "≤ 30 min", value: 30 },
-  { label: "≤ 60 min", value: 60 },
-];
 
 const COMPLEXITY_OPTIONS: RecipeComplexity[] = ["simple", "moderate", "advanced"];
 
@@ -35,21 +32,21 @@ export function RecipeFilters({
   const [activeBenefits, setActiveBenefits] = useState<string[]>([]);
   const [activeTradition, setActiveTradition] = useState<string | null>(null);
   const [activeComplexity, setActiveComplexity] = useState<RecipeComplexity[]>([]);
-  const [prepTimeMax, setPrepTimeMax] = useState<number | null>(null);
+  const [prepTimeRange, setPrepTimeRange] = useState<RecipePrepTimeRange | null>(null);
   const [activeSeason, setActiveSeason] = useState<string | null>(null);
 
   const emit = (overrides: Partial<{
     benefit_tags: string[];
     tradition: string | null;
     complexity: RecipeComplexity[];
-    prep_time_max: number | null;
+    prep_time_range: RecipePrepTimeRange | null;
     season: string | null;
   }>) => {
     onFilterChange({
       benefit_tags: overrides.benefit_tags ?? activeBenefits,
       tradition: overrides.tradition !== undefined ? overrides.tradition : activeTradition,
       complexity: overrides.complexity ?? activeComplexity,
-      prep_time_max: overrides.prep_time_max !== undefined ? overrides.prep_time_max : prepTimeMax,
+      prep_time_range: overrides.prep_time_range !== undefined ? overrides.prep_time_range : prepTimeRange,
       season: overrides.season !== undefined ? overrides.season : activeSeason,
     });
   };
@@ -75,9 +72,9 @@ export function RecipeFilters({
     emit({ tradition: t });
   };
 
-  const setPrepTime = (v: number | null) => {
-    setPrepTimeMax(v);
-    emit({ prep_time_max: v });
+  const setPrepTime = (v: RecipePrepTimeRange | null) => {
+    setPrepTimeRange(v);
+    emit({ prep_time_range: v });
   };
 
   const setSeason = (s: string | null) => {
@@ -89,13 +86,13 @@ export function RecipeFilters({
     setActiveBenefits([]);
     setActiveTradition(null);
     setActiveComplexity([]);
-    setPrepTimeMax(null);
+    setPrepTimeRange(null);
     setActiveSeason(null);
     onFilterChange({
       benefit_tags: [],
       tradition: null,
       complexity: [],
-      prep_time_max: null,
+      prep_time_range: null,
       season: null,
     });
   };
@@ -104,7 +101,7 @@ export function RecipeFilters({
     activeBenefits.length > 0 ||
     activeTradition !== null ||
     activeComplexity.length > 0 ||
-    prepTimeMax !== null ||
+    prepTimeRange !== null ||
     activeSeason !== null;
 
   return (
@@ -142,7 +139,7 @@ export function RecipeFilters({
               key={opt.label}
               onClick={() => setPrepTime(opt.value)}
               className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                prepTimeMax === opt.value
+                prepTimeRange === opt.value
                   ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground hover:text-foreground"
               }`}

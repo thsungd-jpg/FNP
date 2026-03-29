@@ -135,3 +135,49 @@ export const features = {
   /** Enable i18n / Spanish translation */
   i18n: false,
 };
+
+// ---------------------------------------------------------------------------
+// Cross-Edition Highlights (curated multi-edition ingredient spotlights)
+// ---------------------------------------------------------------------------
+export interface CrossEditionHighlight {
+  edition: Edition;
+  angle: string;
+  highlights: string[];
+}
+
+export const crossEditionHighlights: Record<string, CrossEditionHighlight[]> = {
+  turmeric: [
+    { edition: "herbal", angle: "Botanical Intelligence", highlights: ["Curcumin compound profiling", "Gold milk preparation methods", "Alkaline-forming classification"] },
+    { edition: "cosmetology", angle: "Skin & Formulation", highlights: ["Brightening active in ubtan masks", "Anti-inflammatory for sensitive skin", "Formulation at 1–3% concentration"] },
+    { edition: "vitality", angle: "Physiological Science", highlights: ["Systemic anti-inflammatory protocols", "Bioavailability optimization with piperine", "PRAL-favorable mineral profile"] },
+  ],
+  "sea-moss": [
+    { edition: "herbal", angle: "Botanical Intelligence", highlights: ["92 of 102 essential minerals", "Irish and Caribbean healing traditions", "Alkaline gel preparation"] },
+    { edition: "vitality", angle: "Physiological Science", highlights: ["Thyroid-supporting iodine source", "Electrolyte and mineral replenishment", "Gut-lining support via mucilage"] },
+  ],
+  neem: [
+    { edition: "herbal", angle: "Botanical Intelligence", highlights: ["Blood purification in Ayurvedic use", "Powerful bitter herb classification", "Anti-parasitic compound analysis"] },
+    { edition: "cosmetology", angle: "Skin & Formulation", highlights: ["Acne-fighting antibacterial properties", "Scalp health and dandruff treatment", "Cold-pressed oil for sensitive formulations"] },
+  ],
+  ashwagandha: [
+    { edition: "herbal", angle: "Botanical Intelligence", highlights: ["Premier adaptogen classification", "Withanolide compound profiling", "Traditional Rasayana tonic use"] },
+    { edition: "vitality", angle: "Physiological Science", highlights: ["Cortisol regulation protocols", "Sleep architecture improvement", "Exercise recovery and endurance"] },
+  ],
+  moringa: [
+    { edition: "herbal", angle: "Botanical Intelligence", highlights: ["Complete amino acid profile in a plant", "Exceptionally nutrient-dense leaf powder", "Traditional use across 4 continents"] },
+    { edition: "cosmetology", angle: "Skin & Formulation", highlights: ["Moringa oil as lightweight carrier", "Rich in oleic acid for skin barrier", "Egyptian beauty tradition ingredient"] },
+    { edition: "vitality", angle: "Physiological Science", highlights: ["Anti-inflammatory marker reduction", "Blood sugar regulation support", "Mineral density for alkaline balance"] },
+  ],
+  ginger: [
+    { edition: "herbal", angle: "Botanical Intelligence", highlights: ["Digestive system support champion", "Gingerol and shogaol compound analysis", "Warming circulatory herb"] },
+    { edition: "vitality", angle: "Physiological Science", highlights: ["Metabolic rate enhancement", "Nausea and motion sickness protocols", "Anti-inflammatory pathway activation"] },
+  ],
+  "rosehip-seed-oil": [
+    { edition: "herbal", angle: "Botanical Intelligence", highlights: ["Rich in vitamins A and C", "Traditional wound healing use", "Provitamin A retinoid source"] },
+    { edition: "cosmetology", angle: "Skin & Formulation", highlights: ["Scar and hyperpigmentation treatment", "Anti-aging essential fatty acid profile", "Dry oil texture for layering"] },
+  ],
+  "castor-oil": [
+    { edition: "herbal", angle: "Botanical Intelligence", highlights: ["Ricinoleic acid compound profiling", "Traditional pack therapy applications", "Lymphatic system support use"] },
+    { edition: "cosmetology", angle: "Skin & Formulation", highlights: ["Hair growth stimulation protocols", "Deep conditioning treatment base", "Thick viscosity for mascara formulation"] },
+  ],
+};

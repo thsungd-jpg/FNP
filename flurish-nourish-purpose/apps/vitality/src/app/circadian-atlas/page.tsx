@@ -2,7 +2,8 @@
 
 import { useState, useMemo, useRef } from "react";
 import { motion } from "framer-motion";
-import { Button, Card, CardContent, Input } from "@fnp/ui";
+import { Button, Breadcrumbs, Card, CardContent, Input, circadianIcons } from "@fnp/ui";
+import { Zap, TrendingUp, Utensils, Microscope, Heart, Flame, Ban, Sunrise, Moon as MoonIcon, BarChart3, type LucideIcon } from "lucide-react";
 import {
   generatePhaseMap,
   CHRONOTYPE_PRESETS,
@@ -150,9 +151,9 @@ function CircadianClock({ phaseMap }: { phaseMap: CircadianPhaseMap }) {
                 y={p.y}
                 textAnchor="middle"
                 dominantBaseline="central"
-                className="text-[8px] pointer-events-none select-none"
+                className="text-[7px] fill-foreground pointer-events-none select-none font-mono"
               >
-                {event.icon}
+                {event.label.split(" ")[0]?.substring(0, 3)}
               </text>
             </g>
           );
@@ -181,7 +182,7 @@ function CircadianClock({ phaseMap }: { phaseMap: CircadianPhaseMap }) {
       {hoveredEvent && (
         <div className="absolute top-2 left-1/2 -translate-x-1/2 bg-card border rounded-lg shadow-lg p-3 text-sm max-w-xs z-10">
           <div className="flex items-center gap-2 mb-1">
-            <span>{hoveredEvent.icon}</span>
+            {(() => { const I = circadianIcons[hoveredEvent.icon] ?? Zap; return <I className="size-4" />; })()}
             <span className="font-medium">{hoveredEvent.label}</span>
             <span className="text-xs text-muted-foreground">{hoveredEvent.time}</span>
           </div>
@@ -194,17 +195,17 @@ function CircadianClock({ phaseMap }: { phaseMap: CircadianPhaseMap }) {
 
 // ─── Time Schedule Table ─────────────────────────────────────────
 function ScheduleTable({ phaseMap }: { phaseMap: CircadianPhaseMap }) {
-  const rows = [
-    { label: "Cortisol Peak", time: phaseMap.cortisol_peak, icon: "⚡", note: "Wait 60–90 min for caffeine" },
-    { label: "Insulin Sensitivity Peak", time: phaseMap.insulin_sensitivity_peak, icon: "📈", note: "Best time for carbohydrates" },
-    { label: "Eating Window Opens", time: phaseMap.optimal_eating_window_start, icon: "🍽️", note: "Front-load calories" },
-    { label: "Digestive Enzyme Peak", time: phaseMap.digestive_enzyme_peak, icon: "🔬", note: "Largest meal ideal here" },
-    { label: "Exercise Performance Peak", time: phaseMap.optimal_exercise_peak, icon: "❤️", note: "Strength & coordination peak" },
-    { label: "Body Temperature Peak", time: phaseMap.body_temp_peak, icon: "🔥", note: "Maximum physical performance" },
-    { label: "Eating Window Closes", time: phaseMap.optimal_eating_window_end, icon: "🚫", note: "Begin fasting window" },
-    { label: "Melatonin Onset (DLMO)", time: phaseMap.melatonin_onset, icon: "🌅", note: "Reduce blue light exposure" },
-    { label: "Sleep Window", time: phaseMap.deep_sleep_window_start, icon: "😴", note: "Circadian sleep gate opens" },
-    { label: "Growth Hormone Peak", time: phaseMap.growth_hormone_peak, icon: "📊", note: "First cycle of slow-wave sleep" },
+  const rows: { label: string; time: string; icon: LucideIcon; note: string }[] = [
+    { label: "Cortisol Peak", time: phaseMap.cortisol_peak, icon: Zap, note: "Wait 60–90 min for caffeine" },
+    { label: "Insulin Sensitivity Peak", time: phaseMap.insulin_sensitivity_peak, icon: TrendingUp, note: "Best time for carbohydrates" },
+    { label: "Eating Window Opens", time: phaseMap.optimal_eating_window_start, icon: Utensils, note: "Front-load calories" },
+    { label: "Digestive Enzyme Peak", time: phaseMap.digestive_enzyme_peak, icon: Microscope, note: "Largest meal ideal here" },
+    { label: "Exercise Performance Peak", time: phaseMap.optimal_exercise_peak, icon: Heart, note: "Strength & coordination peak" },
+    { label: "Body Temperature Peak", time: phaseMap.body_temp_peak, icon: Flame, note: "Maximum physical performance" },
+    { label: "Eating Window Closes", time: phaseMap.optimal_eating_window_end, icon: Ban, note: "Begin fasting window" },
+    { label: "Melatonin Onset (DLMO)", time: phaseMap.melatonin_onset, icon: Sunrise, note: "Reduce blue light exposure" },
+    { label: "Sleep Window", time: phaseMap.deep_sleep_window_start, icon: MoonIcon, note: "Circadian sleep gate opens" },
+    { label: "Growth Hormone Peak", time: phaseMap.growth_hormone_peak, icon: BarChart3, note: "First cycle of slow-wave sleep" },
   ];
 
   return (
@@ -221,7 +222,7 @@ function ScheduleTable({ phaseMap }: { phaseMap: CircadianPhaseMap }) {
           {rows.map((row) => (
             <tr key={row.label} className="border-b border-border/50">
               <td className="py-2.5 pr-4">
-                <span className="mr-2">{row.icon}</span>
+                <span className="mr-2 inline-flex"><row.icon className="size-4" /></span>
                 <span className="font-medium text-foreground">{row.label}</span>
               </td>
               <td className="py-2.5 pr-4 font-mono text-foreground">{row.time}</td>
@@ -253,6 +254,7 @@ export default function CircadianAtlasPage() {
       {/* Hero */}
       <section className="relative px-6 pt-12 pb-8">
         <div className="max-w-6xl mx-auto">
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Circadian Atlas" }]} className="mb-4" />
           <h1 className="font-heading text-4xl md:text-5xl font-bold text-foreground">
             Circadian Atlas
           </h1>

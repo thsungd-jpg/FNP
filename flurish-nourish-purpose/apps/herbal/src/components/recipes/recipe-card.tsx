@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Card, CardContent, Badge } from "@fnp/ui";
 import type { HerbalRecipe } from "@fnp/types";
@@ -21,7 +22,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <a href={`/recipes/${recipe.slug}`} className="block group h-full">
+      <Link href={`/recipes/${recipe.slug}`} className="block group h-full">
         <Card className="h-full transition-all duration-300 hover:shadow-lg hover:-translate-y-1 border-border/60">
           <CardContent className="p-5">
             {/* Header: complexity + prep time */}
@@ -88,7 +89,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
             )}
           </CardContent>
         </Card>
-      </a>
+      </Link>
     </motion.div>
   );
 }

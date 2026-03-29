@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { Breadcrumbs, PillarIcon } from "@fnp/ui";
 import { encyclopediaEntries, pillarMeta, type VitalityPillar } from "../../data/encyclopedia";
 import type { EvidenceTier } from "@fnp/types";
 
@@ -203,7 +204,7 @@ function DistributionChart() {
 
         return (
           <div key={pillar} className="flex items-center gap-3">
-            <span className="w-6 text-center text-lg" title={meta.label}>{meta.icon}</span>
+            <span className="w-6 flex items-center justify-center" title={meta.label}><PillarIcon pillar={pillar} className="size-5" /></span>
             <span className="w-24 text-sm font-medium truncate">{meta.label}</span>
             <div className="flex-1 flex h-6 rounded-md overflow-hidden bg-slate-100">
               {a > 0 && (
@@ -258,12 +259,10 @@ export default function EvidenceFrameworkPage() {
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
         {/* Header */}
         <div className="mb-10">
-          <Link
-            href="/"
-            className="text-sm text-navy-600 hover:text-navy-800 transition-colors mb-4 inline-block"
-          >
-            ← Home
-          </Link>
+          <Breadcrumbs
+            items={[{ label: "Home", href: "/" }, { label: "Evidence Framework" }]}
+            className="mb-6"
+          />
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Evidence Framework
           </h1>

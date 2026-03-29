@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Button } from "@fnp/ui";
+import { Leaf } from "lucide-react";
 
 export default function NotFound() {
   return (
     <main className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-      <div className="mb-4 text-6xl">🍃</div>
+      <div className="mb-4"><Leaf className="size-14 mx-auto text-herbal-600 dark:text-herbal-400" /></div>
       <h1 className="mb-2 font-heading text-3xl font-bold text-foreground">
         Page not found
       </h1>

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getUser } from "@fnp/auth/server";
-import { createServiceClient } from "@fnp/database";
+import { createServerClient, getUser } from "@fnp/auth/server";
 import { createSubmission, listSubmissions } from "@fnp/community";
 import { submissionSchema } from "@/lib/validation";
 
@@ -15,7 +14,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const db = createServiceClient();
+    const db = createServerClient();
     const { data: profile } = await db
       .from("users")
       .select("id")
@@ -31,6 +30,7 @@ export async function GET(request: NextRequest) {
       userId: profile.id,
       status: searchParams.get("status") as never,
       page: parseInt(searchParams.get("page") ?? "1", 10),
+      client: db,
     });
 
     return NextResponse.json(result);
@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const db = createServiceClient();
+    const db = createServerClient();
     const { data: profile } = await db
       .from("users")
       .select("id, role")
@@ -83,6 +83,7 @@ export async function POST(request: NextRequest) {
       title: body.title,
       content: body.content,
       sources: body.sources,
+      client: db,
     });
 
     return NextResponse.json({ submission }, { status: 201 });

@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { Button } from "@fnp/ui";
+import { Button, IntentCard, MotionSection, RecentlyViewedSection, DiscoveryLane } from "@fnp/ui";
+import type { DiscoveryItem } from "@fnp/ui";
+import { Search, FlaskConical, BookOpen, Lightbulb, Leaf, Apple, Sprout, Flame, Moon, Droplets, Globe } from "lucide-react";
 import { ingredients } from "../data/ingredients";
 import { FeaturedIngredientsCarousel } from "../components/featured-ingredients-carousel";
 
@@ -22,146 +24,169 @@ const vitalityUrl = process.env.NEXT_PUBLIC_VITALITY_URL ?? "http://localhost:30
 export default function HerbalHomePage() {
   return (
     <main className="flex-1">
-      {/* ── Ecosystem Hero ──────────────────────────────────────────────── */}
-      <section className="relative flex flex-col items-center justify-center min-h-[80vh] px-6 text-center">
+      {/* ── Intent Hero ─────────────────────────────────────────────────── */}
+      <section className="relative px-6 pt-16 pb-8 md:pt-20 md:pb-12">
         <div className="absolute inset-0 bg-gradient-to-b from-herbal-100/40 via-background to-background -z-10" />
-
-        <div className="max-w-3xl mx-auto space-y-8">
-          <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-herbal-800">
-            Flurish Nourish Purpose
-          </h1>
-          <p className="text-xl md:text-2xl text-herbal-600 font-heading italic">
+        <div className="mx-auto max-w-4xl text-center space-y-5">
+          <h1
+            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-herbal-800 dark:text-herbal-200"
+            style={{ fontFamily: "var(--font-heading)" }}
+          >
             Nature&apos;s Intelligence, Encyclopedized
-          </p>
+          </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            An ingredient intelligence ecosystem spanning herbal science,
-            cosmetic formulation, and human vitality — bridging traditional
-            knowledge with modern research.
+            {ingredients.length}+ botanicals with pH values, synergy analysis,
+            and AI-powered synthesis — bridging traditional knowledge with modern
+            research.
           </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-            <Button size="lg" asChild>
-              <Link href="/ingredients">Explore Ingredients</Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <Link href="/synthesizer">Try the Synthesizer</Link>
-            </Button>
-          </div>
         </div>
       </section>
 
-      {/* ── Three Editions ──────────────────────────────────────────────── */}
-      <section className="px-6 py-24 max-w-6xl mx-auto">
-        <h2 className="font-heading text-3xl font-bold text-center mb-4">
-          Three Lenses, One Ecosystem
-        </h2>
-        <p className="text-center text-muted-foreground mb-16 max-w-2xl mx-auto">
-          Every ingredient is multi-dimensional. FNP explores each dimension
-          through a dedicated edition — interconnected by shared data and
-          cross-edition intelligence.
-        </p>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {editions.map((ed) => (
-            <a
-              key={ed.title}
-              href={ed.href}
-              className="group relative rounded-2xl border bg-card p-8 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1"
-            >
-              <div className={`absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity ${ed.gradient}`} />
-              <div className="relative">
-                <div className="text-5xl mb-5">{ed.icon}</div>
-                <h3 className="font-heading text-xl font-bold mb-2">{ed.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                  {ed.description}
-                </p>
-                <span className="text-xs font-medium text-primary">
-                  {ed.stat}
-                </span>
-              </div>
-            </a>
-          ))}
+      {/* ── Primary Intent Cards ────────────────────────────────────────── */}
+      <MotionSection className="px-6 pb-16">
+        <div className="mx-auto max-w-5xl grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <IntentCard
+            icon={<Search className="h-5 w-5" />}
+            title="Explore Ingredients"
+            description="Browse 900+ herbs, roots, and botanicals with pH, nutrients, and cultural context."
+            cta="Open catalog"
+            href="/ingredients"
+            edition="herbal"
+          />
+          <IntentCard
+            icon={<FlaskConical className="h-5 w-5" />}
+            title="Synthesizer"
+            description="Combine 2–7 ingredients and receive AI-generated synergy analysis and remedies."
+            cta="Start combining"
+            href="/synthesizer"
+            edition="herbal"
+          />
+          <IntentCard
+            icon={<BookOpen className="h-5 w-5" />}
+            title="Recipe Library"
+            description="Tradition-rooted recipes organized by benefit, season, and healing system."
+            cta="Browse recipes"
+            href="/recipes"
+            edition="herbal"
+          />
+          <IntentCard
+            icon={<Lightbulb className="h-5 w-5" />}
+            title="What If Explorer"
+            description="Speculative research articles exploring the boundaries of botanical science."
+            cta="Read articles"
+            href="/what-if"
+            edition="herbal"
+          />
         </div>
-      </section>
+      </MotionSection>
+
+      {/* ── Featured Carousel ───────────────────────────────────────────── */}
+      <MotionSection delay={1} className="px-6 pb-16">
+        <div className="mx-auto max-w-6xl">
+          <FeaturedIngredientsCarousel ingredients={featuredIngredients} />
+        </div>
+      </MotionSection>
 
       {/* ── Cross-Edition Spotlight ─────────────────────────────────────── */}
-      <section className="px-6 py-20 bg-muted/30">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="font-heading text-3xl font-bold text-center mb-4">
-            Cross-Edition Ingredient Spotlight
+      <MotionSection delay={2} className="px-6 py-16 bg-muted/30">
+        <div className="mx-auto max-w-6xl">
+          <h2
+            className="text-2xl md:text-3xl font-bold text-center mb-3"
+            style={{ fontFamily: "var(--font-heading)" }}
+          >
+            One Ingredient, Three Lenses
           </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Some ingredients span all three dimensions. Here&apos;s how a single
-            plant looks through each lens.
+          <p className="text-center text-muted-foreground mb-10 max-w-xl mx-auto">
+            See how a single plant looks through the herbal, cosmetology, and
+            vitality perspectives.
           </p>
 
           <div className="grid md:grid-cols-3 gap-6">
             {spotlightIngredients.map((item) => (
-              <div key={item.name} className="rounded-xl border bg-card p-6 shadow-sm">
-                <h3 className="font-heading text-lg font-semibold mb-4">{item.name}</h3>
-                <div className="space-y-3">
+              <div key={item.name} className="rounded-xl border border-border/60 bg-card p-6">
+                <h3
+                  className="text-lg font-semibold mb-4"
+                  style={{ fontFamily: "var(--font-heading)" }}
+                >
+                  {item.name}
+                </h3>
+                <div className="space-y-3 text-sm text-muted-foreground">
                   <div className="flex items-start gap-2">
-                    <span className="text-lg shrink-0">🌿</span>
-                    <p className="text-sm text-muted-foreground">{item.herbal}</p>
+                    <Leaf className="h-4 w-4 mt-0.5 shrink-0 text-emerald-600" />
+                    <p>{item.herbal}</p>
                   </div>
                   <div className="flex items-start gap-2">
-                    <span className="text-lg shrink-0">🧴</span>
-                    <p className="text-sm text-muted-foreground">{item.cosmetology}</p>
+                    <FlaskConical className="h-4 w-4 mt-0.5 shrink-0 text-purple-600" />
+                    <p>{item.cosmetology}</p>
                   </div>
                   <div className="flex items-start gap-2">
-                    <span className="text-lg shrink-0">⚡</span>
-                    <p className="text-sm text-muted-foreground">{item.vitality}</p>
+                    <Apple className="h-4 w-4 mt-0.5 shrink-0 text-blue-600" />
+                    <p>{item.vitality}</p>
                   </div>
                 </div>
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </MotionSection>
 
-      {/* ── Mission ─────────────────────────────────────────────────────── */}
-      <section className="px-6 py-24 max-w-4xl mx-auto text-center">
-        <h2 className="font-heading text-3xl font-bold mb-6">Our Philosophy</h2>
-        <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-          Flurish Nourish Purpose is built on a simple premise: <strong className="text-foreground">you deserve to understand what you consume,
-          apply, and practice</strong>. Every ingredient, every protocol, every formulation
-          should be transparent, evidence-grounded, and culturally respectful.
-        </p>
-        <p className="text-lg text-muted-foreground leading-relaxed">
-          We combine AI synthesis, peer-reviewed research, and traditional
-          knowledge into an open platform — empowering you to ask &ldquo;what
-          if?&rdquo; and find answers worth trusting.
-        </p>
-      </section>
-
-      {/* ── Herbal Featured Carousel ────────────────────────────────────── */}
-      <section className="px-6 py-20 max-w-6xl mx-auto">
-        <FeaturedIngredientsCarousel ingredients={featuredIngredients} />
-      </section>
-
-      {/* ── Herbal Modules ──────────────────────────────────────────────── */}
-      <section className="px-6 py-24 max-w-6xl mx-auto">
-        <h2 className="font-heading text-3xl font-bold text-center mb-16">
-          Discover What&apos;s Inside
-        </h2>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {modules.map((mod) => (
-            <div
-              key={mod.title}
-              className="group rounded-xl border bg-card p-6 shadow-sm hover:shadow-md transition-shadow"
-            >
-              <div className="text-4xl mb-4">{mod.icon}</div>
-              <h3 className="font-heading text-lg font-semibold mb-2">
-                {mod.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {mod.description}
-              </p>
-            </div>
-          ))}
+      {/* ── Discovery Lanes ────────────────────────────────────────── */}
+      <MotionSection delay={2.5} className="px-6 pb-12">
+        <div className="mx-auto max-w-6xl space-y-10">
+          <DiscoveryLane
+            title="Start Here"
+            subtitle="Popular entry points for newcomers"
+            edition="herbal"
+            items={beginnerLane}
+            seeAllHref="/ingredients"
+          />
+          <DiscoveryLane
+            title="By Healing Tradition"
+            subtitle="Explore botanicals through their cultural origins"
+            edition="herbal"
+            items={traditionLane}
+          />
         </div>
-      </section>
+      </MotionSection>
+
+      {/* ── Recently Viewed ──────────────────────────────────────────── */}
+      <div className="mx-auto max-w-5xl px-6">
+        <RecentlyViewedSection edition="herbal" />
+      </div>
+
+      {/* ── Ecosystem Cards ─────────────────────────────────────────────── */}
+      <MotionSection delay={3} className="px-6 py-16">
+        <div className="mx-auto max-w-5xl">
+          <h2
+            className="text-2xl md:text-3xl font-bold text-center mb-10"
+            style={{ fontFamily: "var(--font-heading)" }}
+          >
+            Three Editions, One Ecosystem
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {editions.map((ed) => (
+              <a
+                key={ed.title}
+                href={ed.href}
+                className="group rounded-2xl border border-border/60 bg-card p-7 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
+              >
+                <h3
+                  className="text-lg font-semibold mb-2"
+                  style={{ fontFamily: "var(--font-heading)" }}
+                >
+                  {ed.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                  {ed.description}
+                </p>
+                <span className="text-xs font-medium text-primary">
+                  {ed.stat}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </MotionSection>
 
       {/* Footer */}
       <footer className="border-t px-6 py-12">
@@ -171,15 +196,9 @@ export default function HerbalHomePage() {
             not medical advice.
           </p>
           <div className="flex gap-6 text-sm text-muted-foreground">
-            <Link href="/about" className="hover:text-foreground transition-colors">
-              About
-            </Link>
-            <Link href="/methodology" className="hover:text-foreground transition-colors">
-              Methodology
-            </Link>
-            <Link href="/disclaimer" className="hover:text-foreground transition-colors">
-              Disclaimer
-            </Link>
+            <Link href="/about" className="hover:text-foreground transition-colors">About</Link>
+            <Link href="/methodology" className="hover:text-foreground transition-colors">Methodology</Link>
+            <Link href="/disclaimer" className="hover:text-foreground transition-colors">Disclaimer</Link>
           </div>
         </div>
       </footer>
@@ -187,57 +206,24 @@ export default function HerbalHomePage() {
   );
 }
 
-const modules = [
-  {
-    icon: "🌿",
-    title: "Ingredient Encyclopedia",
-    description:
-      "900+ botanicals with pH values, alkaline ratings, nutrient profiles, and cultural histories.",
-  },
-  {
-    icon: "⚗️",
-    title: "Synthesizer",
-    description:
-      "Combine 2–7 ingredients and receive AI-generated remedies, recipes, and synergy analyses.",
-  },
-  {
-    icon: "💭",
-    title: "What If Explorer",
-    description:
-      'Speculative research articles — "What if sea moss is the most complete food on Earth?"',
-  },
-  {
-    icon: "📖",
-    title: "Recipe Library",
-    description:
-      "Tradition-rooted recipes organized by benefit, season, and healing system.",
-  },
-];
-
 const editions = [
   {
-    icon: "🌿",
     title: "Herbal Edition",
     href: "/",
-    gradient: "bg-gradient-to-br from-herbal-100/20 to-transparent",
     description:
       "900+ herbs, roots, and botanicals with pH values, alkaline ratings, nutrient profiles, and AI-powered synergy analysis.",
     stat: "900+ ingredients · Synthesizer · Recipe Library",
   },
   {
-    icon: "🧴",
     title: "Cosmetology Edition",
     href: cosmetologyUrl,
-    gradient: "bg-gradient-to-br from-plum-100/20 to-transparent",
     description:
       "INCI nomenclature, comedogenic ratings, formulation chemistry, skin & hair intelligence, and cultural beauty traditions.",
     stat: "150+ ingredients · Formulator · Skin & Hair Intelligence",
   },
   {
-    icon: "⚡",
     title: "Vitality Edition",
     href: vitalityUrl,
-    gradient: "bg-gradient-to-br from-navy-100/20 to-transparent",
     description:
       "Water, pH, autophagy, fasting, and circadian biology — transformed into personalized 24-hour protocols.",
     stat: "5 Pillars · Circadian Atlas · PRAL Calculator",
@@ -263,4 +249,22 @@ const spotlightIngredients = [
     cosmetology: "Retinol-alternative oil for skin regeneration. Linoleic-rich, non-comedogenic. Scar and tone correction.",
     vitality: "Polyphenol profile supports pH buffering. Anti-inflammatory compounds synchronize with post-fast refeeding.",
   },
+];
+
+const beginnerLane: DiscoveryItem[] = [
+  { title: "Turmeric", description: "Anti-inflammatory golden root. Pairs with black pepper.", href: "/ingredients/turmeric", icon: <Leaf className="size-4" />, badge: "Popular" },
+  { title: "Ashwagandha", description: "Adaptogen for stress and resilience.", href: "/ingredients/ashwagandha", icon: <Sprout className="size-4" /> },
+  { title: "Moringa", description: "Complete amino acids and minerals.", href: "/ingredients/moringa", icon: <Leaf className="size-4" />, badge: "Superfood" },
+  { title: "Sea Moss", description: "92 of 102 minerals. Alkaline powerhouse.", href: "/ingredients/sea-moss", icon: <Droplets className="size-4" /> },
+  { title: "Elderberry", description: "Immune-boosting berry with deep tradition.", href: "/ingredients/elderberry", icon: <Leaf className="size-4" /> },
+  { title: "Ginger", description: "Digestive tonic and circulation enhancer.", href: "/ingredients/ginger", icon: <Flame className="size-4" /> },
+];
+
+const traditionLane: DiscoveryItem[] = [
+  { title: "Ayurvedic Herbs", description: "Ashwagandha, turmeric, holy basil and more.", href: "/ingredients?tradition=ayurvedic", icon: <Globe className="size-4" /> },
+  { title: "Dr. Sebi Approved", description: "Alkaline botanicals from the Sebi methodology.", href: "/ingredients?tradition=dr-sebi", icon: <Leaf className="size-4" /> },
+  { title: "TCM Botanicals", description: "Traditional Chinese Medicine staples.", href: "/ingredients?tradition=tcm", icon: <Globe className="size-4" /> },
+  { title: "European Herbalism", description: "Chamomile, elderflower, valerian and more.", href: "/ingredients?tradition=european", icon: <Globe className="size-4" /> },
+  { title: "West African Healing", description: "Moringa, baobab, and shea butter tree.", href: "/ingredients?tradition=west-african", icon: <Globe className="size-4" /> },
+  { title: "Fasting-Friendly", description: "Herbs that support fasting and detox.", href: "/ingredients?benefit=detox", icon: <Moon className="size-4" /> },
 ];

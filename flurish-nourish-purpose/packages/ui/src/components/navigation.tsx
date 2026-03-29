@@ -16,21 +16,24 @@ type EditionLink = {
   href: string;
 };
 
+type NavLinkType = "reference" | "tool" | "protected";
+
 type NavLink = {
   label: string;
   href: string;
+  /** Determines visual treatment. Defaults to "reference". */
+  type?: NavLinkType;
 };
 
 type EditionNavigationProps = {
   activeEdition: Edition;
   editionLinks: EditionLink[];
   links: NavLink[];
+  activePathname?: string;
   className?: string;
-  /** Optional slot for user auth button (Sign In / Avatar) */
   authSlot?: React.ReactNode;
-  /** Optional slot for theme toggle */
   themeToggleSlot?: React.ReactNode;
-  /** Optional slot for search bar */
+  viewModeSlot?: React.ReactNode;
   searchSlot?: React.ReactNode;
 };
 
@@ -39,6 +42,14 @@ const editionLabels: Record<Edition, string> = {
   cosmetology: "Cosmetology",
   vitality: "Vitality",
 };
+
+function isActiveLink(pathname: string, href: string) {
+  if (href === "/") {
+    return pathname === "/";
+  }
+
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 function MenuIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -50,44 +61,70 @@ function MenuIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
+export type { NavLink, NavLinkType, EditionLink, Edition as NavigationEdition };
+
+/**
+ * Build a context-aware edition URL. When on an ingredient detail page,
+ * preserve the ingredient path in the target edition. Otherwise, link to root.
+ */
+function getEditionHref(baseHref: string, pathname?: string): string {
+  if (!pathname) return baseHref;
+  // Match /ingredients/[slug] (herbal/cosmetology pattern)
+  const ingredientMatch = pathname.match(/^\/ingredients\/([^/]+)/);
+  if (ingredientMatch) {
+    return `${baseHref}/ingredients/${ingredientMatch[1]}`;
+  }
+  // Match /encyclopedia/[slug] (vitality pattern)
+  const encyclopediaMatch = pathname.match(/^\/encyclopedia\/([^/]+)/);
+  if (encyclopediaMatch) {
+    return `${baseHref}/ingredients/${encyclopediaMatch[1]}`;
+  }
+  return baseHref;
+}
+
 export function EditionNavigation({
   activeEdition,
   editionLinks,
   links,
+  activePathname,
   className,
   authSlot,
   themeToggleSlot,
+  viewModeSlot,
   searchSlot,
 }: EditionNavigationProps) {
+  const logoHref = editionLinks.find((item) => item.edition === activeEdition)?.href ?? "/";
+
   return (
     <header className={cn("sticky top-0 z-40 border-b bg-background/95 backdrop-blur", className)}>
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
-        {/* Logo */}
-        <a href={editionLinks.find((item) => item.edition === activeEdition)?.href ?? "/"} className="font-heading text-3xl font-bold text-foreground">
-          Flurish Nourish Purpose
-        </a>
 
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-6 md:flex">
-          {links.map((link) => (
-            <a key={link.href} href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              {link.label}
-            </a>
-          ))}
-        </nav>
+      {/* ── Row 1: Brand + Edition switcher + controls ── */}
+      <div className="mx-auto flex h-40 w-full max-w-6xl items-center px-6">
 
-        {/* Right side: search + edition pills + theme toggle + auth + mobile menu */}
-        <div className="flex items-center gap-2">
-          {/* Search (desktop) */}
-          {searchSlot && <div className="hidden md:block">{searchSlot}</div>}
+        {/* Logo — centered in the available space */}
+        <div className="flex flex-1 items-center justify-center">
+          <a
+            href={logoHref}
+            className="flex items-center gap-1.5 transition-opacity hover:opacity-90"
+          >
+            <img src="/images/logo/sprite_10_bg_removed.png" alt="Flurish Nourish Purpose" className="h-36 w-auto object-contain dark:contrast-125 dark:brightness-110" />
+            <span className="sr-only">Flurish Nourish Purpose</span>
+          </a>
+        </div>
+
+        {/* Right-side controls */}
+        <div className="flex shrink-0 items-center gap-3 self-end pb-2">
+
           {/* Edition switcher (desktop) */}
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center gap-1.5 md:flex">
+            {searchSlot && <div className="mr-1 shrink-0">{searchSlot}</div>}
             {editionLinks.map((item) => {
               const isActive = item.edition === activeEdition;
+              const href = isActive ? item.href : getEditionHref(item.href, activePathname);
               return (
                 <a
                   key={item.edition}
-                  href={item.href}
+                  href={href}
                   className={cn(
                     "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
                     isActive
@@ -104,6 +141,9 @@ export function EditionNavigation({
           {/* Theme toggle */}
           {themeToggleSlot}
 
+          {/* View mode toggle */}
+          {viewModeSlot}
+
           {/* Auth slot (desktop) */}
           <div className="hidden md:flex">{authSlot}</div>
 
@@ -119,32 +159,53 @@ export function EditionNavigation({
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <SheetHeader>
-                <SheetTitle className="font-heading text-lg">Flurish Nourish Purpose</SheetTitle>
+                <SheetTitle
+                  className="text-lg font-bold"
+                  style={{ fontFamily: "var(--font-logo, var(--font-heading))" }}
+                >
+                  Flurish Nourish Purpose
+                </SheetTitle>
               </SheetHeader>
-              {/* Search (mobile) */}
               {searchSlot && <div className="mt-4 px-1">{searchSlot}</div>}
+              {viewModeSlot && <div className="mt-4 px-1">{viewModeSlot}</div>}
               <nav className="mt-6 flex flex-col gap-1">
-                {links.map((link) => (
-                  <SheetClose asChild key={link.href}>
-                    <a
-                      href={link.href}
-                      className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                    >
-                      {link.label}
-                    </a>
-                  </SheetClose>
-                ))}
+                {links.map((link) => {
+                    const linkType = link.type ?? "reference";
+                    return (
+                    <SheetClose asChild key={link.href}>
+                      <a
+                        href={link.href}
+                      aria-current={activePathname && isActiveLink(activePathname, link.href) ? "page" : undefined}
+                        className={cn(
+                          "rounded-md px-3 py-2 text-sm transition-colors",
+                        activePathname && isActiveLink(activePathname, link.href)
+                            ? "bg-primary/10 font-medium text-primary"
+                            : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                          linkType === "tool" && !(activePathname && isActiveLink(activePathname, link.href)) &&
+                            "font-medium text-foreground/80",
+                          linkType === "protected" && !(activePathname && isActiveLink(activePathname, link.href)) &&
+                            "opacity-70"
+                        )}
+                      >
+                        {linkType === "tool" && (
+                          <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-primary/60 align-middle" aria-hidden="true" />
+                        )}
+                        {link.label}
+                      </a>
+                    </SheetClose>
+                    );
+                })}
               </nav>
-              {/* Edition switcher (mobile) */}
               <div className="mt-6 border-t pt-4">
                 <p className="mb-2 px-3 text-xs font-medium text-muted-foreground">Editions</p>
                 <div className="flex flex-col gap-1">
                   {editionLinks.map((item) => {
                     const isActive = item.edition === activeEdition;
+                    const href = isActive ? item.href : getEditionHref(item.href, activePathname);
                     return (
                       <SheetClose asChild key={item.edition}>
                         <a
-                          href={item.href}
+                          href={href}
                           className={cn(
                             "rounded-md px-3 py-2 text-sm transition-colors",
                             isActive
@@ -159,7 +220,6 @@ export function EditionNavigation({
                   })}
                 </div>
               </div>
-              {/* Auth slot (mobile) */}
               {authSlot && (
                 <div className="mt-4 border-t px-3 pt-4">{authSlot}</div>
               )}
@@ -167,6 +227,40 @@ export function EditionNavigation({
           </Sheet>
         </div>
       </div>
+
+      {/* ── Row 2: Nav links + Search (desktop only) ── */}
+      <div className="hidden border-t border-border/40 md:block">
+        <div className="mx-auto flex h-10 w-full max-w-6xl items-center px-6">
+          <nav className="flex min-w-0 flex-1 items-center gap-5 overflow-x-auto">
+            {links.map((link) => {
+              const linkType = link.type ?? "reference";
+              return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={activePathname && isActiveLink(activePathname, link.href) ? "page" : undefined}
+                className={cn(
+                  "whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] transition-colors",
+                  activePathname && isActiveLink(activePathname, link.href)
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground",
+                  linkType === "tool" && !(activePathname && isActiveLink(activePathname, link.href)) &&
+                    "font-medium text-foreground/80",
+                  linkType === "protected" && !(activePathname && isActiveLink(activePathname, link.href)) &&
+                    "opacity-70"
+                )}
+              >
+                {linkType === "tool" && (
+                  <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-primary/60 align-middle" aria-hidden="true" />
+                )}
+                {link.label}
+              </a>
+              );
+            })}
+          </nav>
+        </div>
+      </div>
+
     </header>
   );
 }

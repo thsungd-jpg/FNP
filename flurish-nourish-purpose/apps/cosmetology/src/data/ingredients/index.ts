@@ -1,4 +1,5 @@
 import type { Ingredient, CosmetologyIngredientData } from "@fnp/types";
+import { enrichIngredientPhysicalCharacteristics } from "@fnp/utils";
 
 // ============================================================================
 // 150 Core Botanical Cosmetology Ingredients — Static Data
@@ -44,7 +45,7 @@ export const ingredients: CosmetologyIngredient[] = [
   ...herbsActives,
   ...expandedIngredients,
   ...expandedIngredients2,
-];
+].map((ingredient) => enrichIngredientPhysicalCharacteristics(ingredient));
 
 // ── Quick-access helpers ────────────────────────────────────────────────────
 export function getIngredientBySlug(
@@ -164,20 +165,3 @@ export const concernTags = [
 ].sort() as string[];
 
 export const comedogenicRatings = [0, 1, 2, 3, 4, 5] as const;
-
-export const categoryEmoji: Record<string, string> = {
-  oil: "🫒",
-  butter: "🧈",
-  extract: "🧪",
-  clay: "🏺",
-  wax: "🕯️",
-  essential_oil: "💧",
-  emulsifier: "🔗",
-  surfactant: "🫧",
-  preservative: "🛡️",
-  herb: "🌿",
-  root: "🫚",
-  active_compound: "⚡",
-  hydrosol: "💦",
-  mineral: "🪨",
-};

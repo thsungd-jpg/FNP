@@ -1,4 +1,5 @@
 import type { PralFood } from "@fnp/types";
+import { enrichPralFoodPhysicalCharacteristics } from "@fnp/utils";
 import { pralFoodExpansion } from "./pral-expansion";
 
 // ─── PRAL Food Database ──────────────────────────────────────────
@@ -101,7 +102,7 @@ export const pralFoods: PralFood[] = [
   { id: "pral-073", food_name: "Olive oil", food_group: "Oils", pral_value: 0.0, serving_size_g: 14, pral_per_serving: 0.0, potassium_mg: 0, magnesium_mg: 0, calcium_mg: 0, phosphorus_mg: 0, protein_g: 0.0 },
   { id: "pral-074", food_name: "Coconut oil", food_group: "Oils", pral_value: 0.0, serving_size_g: 14, pral_per_serving: 0.0, potassium_mg: 0, magnesium_mg: 0, calcium_mg: 0, phosphorus_mg: 0, protein_g: 0.0 },
   ...pralFoodExpansion,
-];
+].map((food) => enrichPralFoodPhysicalCharacteristics(food));
 
 // ─── Utility Functions ───────────────────────────────────────────
 export type PralCategory = "strongly-alkaline" | "mildly-alkaline" | "neutral" | "mildly-acid" | "strongly-acid";
@@ -133,8 +134,16 @@ export function getFoodsByGroup(group: string): PralFood[] {
 export function searchFoods(query: string): PralFood[] {
   const q = query.toLowerCase();
   return pralFoods.filter((f) =>
-    f.food_name.toLowerCase().includes(q) ||
-    f.food_group.toLowerCase().includes(q)
+    [
+      f.food_name,
+      f.food_group,
+      ...(f.physical_characteristics?.shape ?? []),
+      ...(f.physical_characteristics?.colors ?? []),
+      f.physical_characteristics?.notes ?? "",
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(q)
   );
 }
 

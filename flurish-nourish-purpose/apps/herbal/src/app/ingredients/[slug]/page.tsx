@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Badge, CrossEditionBadge } from "@fnp/ui";
+import { Badge, CrossEditionBanner, Breadcrumbs, CrossEditionSpotlight, TrackRecentlyViewed } from "@fnp/ui";
+import { crossEditionHighlights } from "@fnp/config";
+import { formatMeasurementRange, formatSizeMeasurements } from "@fnp/utils";
+import { BotanicalImage } from "../../../components/botanical-image";
 import { ingredients, getIngredientBySlug, getSynergisticPairings } from "../../../data/ingredients";
 import { NutrientChart } from "../../../components/nutrient-chart";
 
@@ -38,19 +41,6 @@ const ratingColor: Record<string, string> = {
   acidic: "bg-red-100 text-red-800 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800",
 };
 
-const categoryEmoji: Record<string, string> = {
-  herb: "🌿",
-  root: "🫚",
-  seed: "🌱",
-  fruit: "🍇",
-  fungus: "🍄",
-  superfood: "🦠",
-  oil: "🫒",
-  mineral: "🪨",
-  extract: "🧪",
-  vegetable: "🥬",
-};
-
 const severityColor: Record<string, string> = {
   mild: "text-amber-600 dark:text-amber-400",
   moderate: "text-orange-600 dark:text-orange-400",
@@ -62,6 +52,10 @@ function label(s?: string) {
   return s.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+function getIngredientImagePath(ingredient: { slug: string; artwork_url?: string | null }) {
+  return ingredient.artwork_url ?? `/images/ingredients/${ingredient.slug.replace(/-/g, "_")}_sketch.png`;
+}
+
 // ---------------------------------------------------------------------------
 // Page
 // ---------------------------------------------------------------------------
@@ -70,23 +64,42 @@ export default function IngredientDetailPage({ params }: { params: { slug: strin
   if (!ingredient) notFound();
 
   const herbal = ingredient.herbal;
+  const physical = ingredient.physical_characteristics;
   const pairings = getSynergisticPairings(ingredient.slug, 4);
 
   return (
     <main className="flex-1">
+      <TrackRecentlyViewed
+        slug={ingredient.slug}
+        name={ingredient.name_common}
+        edition="herbal"
+        href={`/ingredients/${ingredient.slug}`}
+      />
       {/* Header */}
       <section className="relative overflow-hidden px-6 pt-12 pb-10">
         <div className="absolute inset-0 bg-gradient-to-b from-herbal-100/40 via-background to-background -z-10" />
         <div className="max-w-4xl mx-auto">
-          <Link
-            href="/ingredients"
-            className="inline-flex items-center gap-2 text-sm text-herbal-600 hover:text-herbal-800 transition-colors mb-6"
-          >
-            ← Back to Encyclopedia
-          </Link>
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Ingredients", href: "/ingredients" },
+              { label: ingredient.name_common },
+            ]}
+          />
 
-          <div className="flex items-start gap-4">
-            <span className="text-5xl">{categoryEmoji[ingredient.category] ?? "🌿"}</span>
+          <div className="flex flex-col md:flex-row items-start gap-6">
+            <div className="relative w-full md:w-56 aspect-square shrink-0 rounded-xl overflow-hidden bg-herbal-50/50 dark:bg-herbal-900/20 border border-herbal-100 dark:border-herbal-800">
+              <BotanicalImage
+                src={getIngredientImagePath(ingredient)}
+                alt={`Botanical sketch of ${ingredient.name_common}`}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 224px"
+                priority
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-amber-50/35 via-transparent via-45% to-herbal-900/30" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-herbal-950/35 via-herbal-800/10 to-transparent" />
+            </div>
             <div className="space-y-2">
               <h1 className="font-heading text-3xl md:text-4xl font-bold text-herbal-800">
                 {ingredient.name_common}
@@ -112,12 +125,12 @@ export default function IngredientDetailPage({ params }: { params: { slug: strin
                 )}
               </div>
               {ingredient.editions && ingredient.editions.length > 1 && (
-                <CrossEditionBadge
+                <CrossEditionBanner
                   editions={ingredient.editions}
                   currentEdition="herbal"
                   editionUrls={editionUrls}
                   ingredientSlug={ingredient.slug}
-                  className="pt-2"
+                  className="mt-4"
                 />
               )}
             </div>
@@ -148,6 +161,18 @@ export default function IngredientDetailPage({ params }: { params: { slug: strin
                 label="Editions"
                 value={ingredient.editions.map((e) => label(e)).join(", ")}
               />
+            )}
+            {physical?.shape && physical.shape.length > 0 && (
+              <InfoCard label="Shape" value={physical.shape.join(", ")} />
+            )}
+            {physical?.colors && physical.colors.length > 0 && (
+              <InfoCard label="Color" value={physical.colors.join(", ")} />
+            )}
+            {physical?.size && physical.size.length > 0 && (
+              <InfoCard label="Size" value={formatSizeMeasurements(physical.size)} />
+            )}
+            {physical?.weight_g && (
+              <InfoCard label="Weight Range" value={formatMeasurementRange(physical.weight_g)} />
             )}
           </div>
 
@@ -241,17 +266,30 @@ export default function IngredientDetailPage({ params }: { params: { slug: strin
                   <Link
                     key={pair.id}
                     href={`/ingredients/${pair.slug}`}
-                    className="rounded-lg border bg-card p-4 transition-colors hover:border-herbal-300"
+                    className="rounded-lg border bg-card overflow-hidden transition-colors hover:border-herbal-300 flex"
                   >
-                    <p className="font-semibold text-sm text-herbal-700">{pair.name_common}</p>
-                    {pair.name_scientific && (
-                      <p className="text-xs italic text-muted-foreground mt-1">{pair.name_scientific}</p>
-                    )}
-                    {pair.benefits && pair.benefits.length > 0 && (
-                      <p className="text-xs text-muted-foreground mt-2">
-                        Shared use areas: {pair.benefits.slice(0, 2).join(" • ")}
-                      </p>
-                    )}
+                    <div className="relative w-20 h-20 shrink-0 bg-herbal-50/50 dark:bg-herbal-900/20">
+                      <BotanicalImage
+                        src={getIngredientImagePath(pair)}
+                        alt={pair.name_common}
+                        fill
+                        className="object-cover"
+                        sizes="80px"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-amber-50/35 via-transparent via-45% to-herbal-900/30" />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-herbal-950/35 via-herbal-800/10 to-transparent" />
+                    </div>
+                    <div className="p-3 min-w-0">
+                      <p className="font-semibold text-sm text-herbal-700">{pair.name_common}</p>
+                      {pair.name_scientific && (
+                        <p className="text-xs italic text-muted-foreground mt-0.5">{pair.name_scientific}</p>
+                      )}
+                      {pair.benefits && pair.benefits.length > 0 && (
+                        <p className="text-xs text-muted-foreground mt-1">
+                          {pair.benefits.slice(0, 2).join(" • ")}
+                        </p>
+                      )}
+                    </div>
                   </Link>
                 ))}
               </div>
@@ -286,6 +324,17 @@ export default function IngredientDetailPage({ params }: { params: { slug: strin
                 ))}
               </div>
             </Section>
+          )}
+
+          {/* Cross-Edition Spotlight */}
+          {crossEditionHighlights[ingredient.slug] && (
+            <CrossEditionSpotlight
+              ingredientName={ingredient.name_common}
+              ingredientSlug={ingredient.slug}
+              currentEdition="herbal"
+              editionHighlights={crossEditionHighlights[ingredient.slug]}
+              editionUrls={editionUrls}
+            />
           )}
 
           {/* Disclaimer */}

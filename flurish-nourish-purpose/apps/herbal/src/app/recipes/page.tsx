@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@fnp/ui";
 import { HERBAL_RECIPES } from "../../data/recipes";
 import { RecipesGrid } from "./recipes-grid";
 
 export const metadata: Metadata = {
   title: "Recipe Library",
   description:
-    "Alkaline recipes, herbal protocols, and traditional remedies — each rooted in evidence-informed herbal science.",
+    "Alkaline recipes, herbal protocols, and globally rooted plant-based dishes — each grounded in traditional foodways and evidence-informed herbal science.",
 };
 
 export default function RecipesPage() {
@@ -26,27 +27,21 @@ export default function RecipesPage() {
   ).sort();
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-12">
-      {/* Header */}
-      <div className="mb-10">
-        <h1 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
-          Recipe Library
-        </h1>
-        <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-          Browse {all.length} alkaline recipes and herbal protocols crafted from
-          traditional wisdom and modern nutritional science. Each recipe
-          includes ingredient details, step-by-step instructions, and
-          health-benefit context.
-        </p>
-      </div>
-
-      <RecipesGrid
-        featured={featured}
-        all={all}
-        allBenefitTags={allBenefitTags}
-        allTraditions={allTraditions}
-        allSeasons={allSeasons}
-      />
+    <main className="readable-text-glow flex-1">
+      <section className="relative overflow-hidden px-6 pb-24 pt-6 md:pt-8">
+        <div className="absolute inset-0 bg-gradient-to-b from-herbal-100/40 via-background to-background -z-10" />
+        <div className="mx-auto max-w-6xl">
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Recipes" }]} className="mb-6" />
+          <RecipesGrid
+            featured={featured}
+            all={all}
+            allBenefitTags={allBenefitTags}
+            allTraditions={allTraditions}
+            allSeasons={allSeasons}
+            totalCount={all.length}
+          />
+        </div>
+      </section>
     </main>
   );
 }

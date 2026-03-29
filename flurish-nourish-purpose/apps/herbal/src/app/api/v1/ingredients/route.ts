@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authenticateApiRequest } from "@/lib/api-auth";
-import { createServiceClient } from "@fnp/database";
+import { getSupabase } from "@fnp/database";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
   const page = Math.max(1, parseInt(searchParams.get("page") ?? "1", 10));
   const perPage = Math.min(100, Math.max(1, parseInt(searchParams.get("per_page") ?? "24", 10)));
 
-  const supabase = createServiceClient();
+  const supabase = getSupabase();
 
   let dbQuery = supabase
     .from("ingredients")

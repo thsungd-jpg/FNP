@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { orchestrate } from "@fnp/ai";
 import type { SynthesizerQuery } from "@fnp/ai";
-import { createServiceClient } from "@fnp/database";
+import { createServiceClient, getSupabase } from "@fnp/database";
 import { getUser } from "@fnp/auth/server";
 import { plans, type PlanTier } from "@fnp/payments";
 import type { Ingredient } from "@fnp/types";
@@ -60,31 +60,38 @@ export async function POST(request: NextRequest) {
     }
     const body = parsed.data as SynthesizerQuery;
 
-    // Check tier-based rate limits
     const user = await getUser();
+    if (!user) {
+      return NextResponse.json(
+        { error: "Authentication required for AI synthesis" },
+        { status: 401 }
+      );
+    }
 
-    let tier: PlanTier = "free";
-    if (user) {
-      tier = await getUserTier(user.id);
-      const limit = plans[tier].limits.aiCallsPerDay;
-      if (Number.isFinite(limit)) {
-        const used = await getDailySynthesisCount(user.id);
-        if (used >= limit) {
-          return NextResponse.json(
-            {
-              error: `Daily synthesis limit reached (${limit}/day). Upgrade your plan for more.`,
-              limit,
-              used,
-              tier,
-            },
-            { status: 429 }
-          );
-        }
+    const query: SynthesizerQuery = {
+      ...body,
+      requester_id: user.id,
+    };
+
+    const tier: PlanTier = await getUserTier(user.id);
+    const limit = plans[tier].limits.aiCallsPerDay;
+    if (Number.isFinite(limit)) {
+      const used = await getDailySynthesisCount(user.id);
+      if (used >= limit) {
+        return NextResponse.json(
+          {
+            error: `Daily synthesis limit reached (${limit}/day). Upgrade your plan for more.`,
+            limit,
+            used,
+            tier,
+          },
+          { status: 429 }
+        );
       }
     }
 
     // Fetch ingredient data from Supabase
-    const supabase = createServiceClient();
+    const supabase = getSupabase();
     const { data: ingredients, error } = await supabase
       .from("ingredients")
       .select("*")
@@ -105,16 +112,17 @@ export async function POST(request: NextRequest) {
     }
 
     // Run the 3-tier orchestrator
-    const result = await orchestrate(body, {
+    const result = await orchestrate(query, {
       ingredients: ingredients as Ingredient[],
     });
 
     return NextResponse.json(result);
   } catch (err) {
     console.error("[/api/synthesize] Error:", err);
-    const message =
-      err instanceof Error ? err.message : "Synthesis failed";
-    const status = message.includes("not configured") ? 503 : 500;
-    return NextResponse.json({ error: message }, { status });
+    const status = err instanceof Error && err.message.includes("not configured") ? 503 : 500;
+    return NextResponse.json(
+      { error: status === 503 ? "Synthesis is temporarily unavailable" : "Synthesis failed" },
+      { status }
+    );
   }
 }

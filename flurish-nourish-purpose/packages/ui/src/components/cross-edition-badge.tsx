@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "../index";
 import { Badge } from "./badge";
+import { editionIcons } from "./category-icons";
 
 type Edition = "herbal" | "cosmetology" | "vitality";
 
@@ -12,21 +13,18 @@ interface CrossEditionBadgeProps {
   className?: string;
 }
 
-const editionMeta: Record<Edition, { label: string; color: string; icon: string }> = {
+const editionMeta: Record<Edition, { label: string; color: string }> = {
   herbal: {
     label: "Herbal",
     color: "border-herbal-300 text-herbal-700 hover:bg-herbal-50 dark:border-herbal-700 dark:text-herbal-300 dark:hover:bg-herbal-900/20",
-    icon: "🌿",
   },
   cosmetology: {
     label: "Cosmetology",
     color: "border-plum-300 text-plum-700 hover:bg-plum-50 dark:border-plum-700 dark:text-plum-300 dark:hover:bg-plum-900/20",
-    icon: "🧴",
   },
   vitality: {
     label: "Vitality",
     color: "border-navy-300 text-navy-700 hover:bg-navy-50 dark:border-navy-700 dark:text-navy-300 dark:hover:bg-navy-900/20",
-    icon: "⚡",
   },
 };
 
@@ -56,7 +54,7 @@ export function CrossEditionBadge({
                 meta.color
               )}
             >
-              <span>{meta.icon}</span>
+              {(() => { const I = editionIcons[edition]; return I ? <I className="size-3.5" /> : null; })()}
               View in {meta.label}
             </Badge>
           </a>

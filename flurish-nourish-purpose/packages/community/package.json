@@ -8,6 +8,7 @@
   "devDependencies": {
     "@fnp/types": "workspace:*",
     "@fnp/database": "workspace:*",
+    "@supabase/supabase-js": "^2.39.0",
     "typescript": "^5.3.0"
   }
 }

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createCheckoutSession } from "@fnp/payments";
-import { getUser } from "@fnp/auth/server";
+import { createServerClient, getUser } from "@fnp/auth/server";
 import { checkoutSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
@@ -12,6 +12,17 @@ export async function POST(request: NextRequest) {
 
     if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const db = createServerClient();
+    const { data: profile } = await db
+      .from("users")
+      .select("id")
+      .eq("auth_id", user.id)
+      .single();
+
+    if (!profile) {
+      return NextResponse.json({ error: "User profile not found" }, { status: 404 });
     }
 
     const parsed = checkoutSchema.safeParse(await request.json());
@@ -27,7 +38,7 @@ export async function POST(request: NextRequest) {
     const origin = request.headers.get("origin") ?? "https://fnp.com";
 
     const { url } = await createCheckoutSession({
-      userId: user.id,
+      userId: profile.id,
       email: user.email ?? "",
       priceId,
       successUrl: `${origin}/billing?success=true`,

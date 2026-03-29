@@ -26,6 +26,7 @@
     "@fnp/utils": "workspace:*",
     "d3": "^7.9.0",
     "framer-motion": "^11.0.0",
+    "lucide-react": "^0.577.0",
     "next": "^14.1.0",
     "next-themes": "^0.4.6",
     "react": "^18.2.0",

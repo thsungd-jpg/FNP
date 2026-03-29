@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { Badge } from "@fnp/ui";
+import { Badge, CategoryIcon } from "@fnp/ui";
 import {
   concernTags,
   getIngredientsByConcern,
-  categoryEmoji,
 } from "../data/ingredients";
 
 export function FeaturedByConcern() {
@@ -17,11 +16,11 @@ export function FeaturedByConcern() {
     .slice(0, 6);
 
   return (
-    <section className="px-6 py-20 max-w-6xl mx-auto">
-      <h2 className="font-heading text-3xl font-bold text-center mb-4 text-plum-800 dark:text-plum-200">
+    <section>
+      <h2 className="font-heading text-3xl font-bold text-center md:text-left mb-4 text-plum-800 dark:text-plum-200">
         Ingredients by Concern
       </h2>
-      <p className="text-center text-muted-foreground mb-12 max-w-xl mx-auto">
+      <p className="text-center md:text-left text-muted-foreground mb-12 max-w-xl">
         Find the right ingredients for your specific skin and hair concerns.
       </p>
 
@@ -46,7 +45,7 @@ export function FeaturedByConcern() {
                   href={`/ingredients/${item.slug}/profile`}
                   className="flex items-center gap-2 text-sm hover:text-plum-600 dark:hover:text-plum-400 transition-colors"
                 >
-                  <span>{categoryEmoji[item.category] ?? "🧴"}</span>
+                  <CategoryIcon category={item.category} className="size-4" />
                   <span>{item.name_common}</span>
                 </Link>
               ))}

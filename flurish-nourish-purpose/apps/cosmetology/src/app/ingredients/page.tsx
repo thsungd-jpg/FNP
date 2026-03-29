@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Badge, Card, CardContent } from "@fnp/ui";
+import { Badge, Card, CardContent, useViewMode } from "@fnp/ui";
 import {
   ingredients as allIngredients,
   categories,
@@ -46,6 +46,8 @@ export default function IngredientsPage() {
   const [activeComedogenic, setActiveComedogenic] = useState<number | null>(
     null
   );
+  const { mode } = useViewMode();
+  const isAdvancedMode = mode === "advanced";
 
   const filteredIngredients = useMemo(() => {
     return searchResults.filter((ingredient) => {
@@ -114,6 +116,11 @@ export default function IngredientsPage() {
             Explore {allIngredients.length} cosmetic ingredients — oils,
             butters, extracts, clays, waxes, essential oils, emulsifiers,
             surfactants, preservatives, and active ingredients.
+          </p>
+          <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
+            {isAdvancedMode
+              ? "Advanced mode surfaces formulation role, compatibility, usage-rate context, and fuller ingredient descriptions."
+              : "Simple mode keeps ingredient cards shorter and easier to compare at a glance."}
           </p>
           <div className="pt-4">
             <IngredientSearch
@@ -356,6 +363,9 @@ export default function IngredientsPage() {
                         </p>
                       )}
                     </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {buildCosmetologyPreview(ingredient, isAdvancedMode)}
+                    </p>
                     {ingredient.benefits &&
                       ingredient.benefits.length > 0 && (
                         <div className="flex flex-wrap gap-1.5">
@@ -383,6 +393,19 @@ export default function IngredientsPage() {
                         {ingredient.cosmetology.phase.replace(/_/g, " ")}
                       </p>
                     )}
+                    {isAdvancedMode && (
+                      <div className="space-y-1 text-xs text-muted-foreground">
+                        {ingredient.cosmetology?.skin_types && ingredient.cosmetology.skin_types.length > 0 && (
+                          <p><span className="font-medium text-foreground">Skin:</span> {ingredient.cosmetology.skin_types.slice(0, 3).map(formatLabel).join(", ")}</p>
+                        )}
+                        {ingredient.cosmetology?.hair_types && ingredient.cosmetology.hair_types.length > 0 && (
+                          <p><span className="font-medium text-foreground">Hair:</span> {ingredient.cosmetology.hair_types.slice(0, 3).map(formatLabel).join(", ")}</p>
+                        )}
+                        {ingredient.cosmetology?.formulation_typical_pct && (
+                          <p><span className="font-medium text-foreground">Typical use:</span> {ingredient.cosmetology.formulation_typical_pct}</p>
+                        )}
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               </Link>
@@ -402,4 +425,22 @@ export default function IngredientsPage() {
       </footer>
     </main>
   );
+}
+
+function buildCosmetologyPreview(
+  ingredient: CosmetologyIngredient,
+  isAdvancedMode: boolean
+) {
+  const description = ingredient.description ?? "";
+
+  if (isAdvancedMode) {
+    return description || `${ingredient.name_common} is cataloged as a ${formatLabel(ingredient.category)} ingredient.`;
+  }
+
+  const firstSentence = description.split(".")[0]?.trim();
+  if (firstSentence) {
+    return `${firstSentence}.`;
+  }
+
+  return `${ingredient.name_common} is cataloged as a ${formatLabel(ingredient.category)} ingredient.`;
 }

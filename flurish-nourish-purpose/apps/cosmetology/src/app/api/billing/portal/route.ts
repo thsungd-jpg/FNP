@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createPortalSession } from "@fnp/payments";
-import { getUser } from "@fnp/auth/server";
-import { createServiceClient } from "@fnp/database";
+import { createServerClient, getUser } from "@fnp/auth/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,7 +13,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const db = createServiceClient();
+    const db = createServerClient();
     const { data: profile } = await db
       .from("users")
       .select("stripe_customer_id")

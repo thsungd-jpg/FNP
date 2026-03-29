@@ -1,16 +1,19 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Badge, CrossEditionBadge } from "@fnp/ui";
+import { Badge, CrossEditionBanner, Breadcrumbs, CrossEditionSpotlight, TrackRecentlyViewed, CategoryIcon } from "@fnp/ui";
+import { crossEditionHighlights } from "@fnp/config";
+import { formatMeasurementRange, formatSizeMeasurements } from "@fnp/utils";
+import { BotanicalImage } from "../../../../components/botanical-image";
 import {
   ingredients,
   getIngredientBySlug,
   getCosmetologyPairings,
-  categoryEmoji,
 } from "../../../../data/ingredients";
 import { ComedogenicScale } from "../../../../components/comedogenic-scale";
 import { FattyAcidChart } from "../../../../components/fatty-acid-chart";
 import { SkinHairGrid } from "../../../../components/skin-hair-grid";
+import { getCosmetologyIngredientImagePaths } from "../../../../lib/ingredient-image-paths";
 
 const editionUrls = {
   herbal: process.env.NEXT_PUBLIC_HERBAL_URL ?? "http://localhost:3000",
@@ -69,27 +72,48 @@ export default function IngredientProfilePage({
 }) {
   const ingredient = getIngredientBySlug(params.slug);
   if (!ingredient) notFound();
+  const imagePaths = getCosmetologyIngredientImagePaths(ingredient);
 
   const cosm = ingredient.cosmetology;
+  const physical = ingredient.physical_characteristics;
   const pairings = getCosmetologyPairings(ingredient.slug, 4);
 
   return (
     <main className="flex-1">
+      <TrackRecentlyViewed
+        slug={ingredient.slug}
+        name={ingredient.name_common}
+        edition="cosmetology"
+        href={`/ingredients/${ingredient.slug}/profile`}
+      />
       {/* Header */}
       <section className="relative overflow-hidden px-6 pt-12 pb-10">
         <div className="absolute inset-0 bg-gradient-to-b from-plum-100/40 via-background to-background -z-10" />
         <div className="max-w-4xl mx-auto">
-          <Link
-            href="/ingredients"
-            className="inline-flex items-center gap-2 text-sm text-plum-600 hover:text-plum-800 transition-colors mb-6"
-          >
-            ← Back to Ingredients
-          </Link>
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Ingredients", href: "/ingredients" },
+              { label: ingredient.name_common },
+            ]}
+          />
 
-          <div className="flex items-start gap-4">
-            <span className="text-5xl">
-              {categoryEmoji[ingredient.category] ?? "🧴"}
-            </span>
+          <div className="flex flex-col md:flex-row items-start gap-6">
+            <div className="relative w-full md:w-56 aspect-square shrink-0 rounded-xl overflow-hidden bg-plum-50/50 dark:bg-plum-900/20 border border-plum-100 dark:border-plum-800">
+              <BotanicalImage
+                src={imagePaths[0]}
+                fallbackSrc={imagePaths.slice(1)}
+                alt={`Botanical sketch of ${ingredient.name_common}`}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 224px"
+                priority
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-plum-50/35 via-transparent via-45% to-plum-900/30" />
+              <div className="absolute bottom-2 right-2 text-plum-100 dark:text-plum-300 drop-shadow">
+                <CategoryIcon category={ingredient.category} className="size-8" />
+              </div>
+            </div>
             <div className="space-y-2">
               <h1 className="font-heading text-3xl md:text-4xl font-bold text-plum-800 dark:text-plum-200">
                 {ingredient.name_common}
@@ -124,12 +148,12 @@ export default function IngredientProfilePage({
                 )}
               </div>
               {ingredient.editions && ingredient.editions.length > 1 && (
-                <CrossEditionBadge
+                <CrossEditionBanner
                   editions={ingredient.editions}
                   currentEdition="cosmetology"
                   editionUrls={editionUrls}
                   ingredientSlug={ingredient.slug}
-                  className="pt-2"
+                  className="mt-4"
                 />
               )}
             </div>
@@ -178,6 +202,18 @@ export default function IngredientProfilePage({
                 label="Typical Usage Rate"
                 value={cosm.formulation_typical_pct}
               />
+            )}
+            {physical?.shape && physical.shape.length > 0 && (
+              <InfoCard label="Shape" value={physical.shape.join(", ")} />
+            )}
+            {physical?.colors && physical.colors.length > 0 && (
+              <InfoCard label="Color" value={physical.colors.join(", ")} />
+            )}
+            {physical?.size && physical.size.length > 0 && (
+              <InfoCard label="Size" value={formatSizeMeasurements(physical.size)} />
+            )}
+            {physical?.weight_g && (
+              <InfoCard label="Weight Range" value={formatMeasurementRange(physical.weight_g)} />
             )}
           </div>
 
@@ -350,6 +386,17 @@ export default function IngredientProfilePage({
                 </div>
               </Section>
             )}
+
+          {/* Cross-Edition Spotlight */}
+          {crossEditionHighlights[ingredient.slug] && (
+            <CrossEditionSpotlight
+              ingredientName={ingredient.name_common}
+              ingredientSlug={ingredient.slug}
+              currentEdition="cosmetology"
+              editionHighlights={crossEditionHighlights[ingredient.slug]}
+              editionUrls={editionUrls}
+            />
+          )}
 
           {/* Disclaimer */}
           <div className="rounded-xl border bg-muted/50 p-6 text-center">

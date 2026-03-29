@@ -1,5 +1,10 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "@fnp/database";
 import type { Edition, Source } from "@fnp/types";
+
+function getDbClient(client?: SupabaseClient) {
+  return client ?? createServiceClient();
+}
 
 // ---------------------------------------------------------------------------
 // Submission types
@@ -45,8 +50,9 @@ export async function createSubmission(opts: {
   title: string;
   content: Record<string, unknown>;
   sources?: Source[];
+  client?: SupabaseClient;
 }): Promise<Submission> {
-  const supabase = createServiceClient();
+  const supabase = getDbClient(opts.client);
 
   const { data, error } = await supabase
     .from("community_submissions")
@@ -75,8 +81,9 @@ export async function listSubmissions(opts: {
   submissionType?: SubmissionType;
   page?: number;
   perPage?: number;
+  client?: SupabaseClient;
 }): Promise<{ data: Submission[]; total: number }> {
-  const supabase = createServiceClient();
+  const supabase = getDbClient(opts.client);
   const page = opts.page ?? 1;
   const perPage = opts.perPage ?? 20;
 
@@ -107,8 +114,9 @@ export async function updateSubmissionStatus(opts: {
   reviewerId: string;
   status: SubmissionStatus;
   reviewerNotes?: string;
+  client?: SupabaseClient;
 }): Promise<Submission> {
-  const supabase = createServiceClient();
+  const supabase = getDbClient(opts.client);
 
   const { data, error } = await supabase
     .from("community_submissions")
@@ -135,8 +143,9 @@ export async function updateSubmissionContent(opts: {
   title?: string;
   content?: Record<string, unknown>;
   sources?: Source[];
+  client?: SupabaseClient;
 }): Promise<Submission> {
-  const supabase = createServiceClient();
+  const supabase = getDbClient(opts.client);
 
   const updates: Record<string, unknown> = {
     updated_at: new Date().toISOString(),

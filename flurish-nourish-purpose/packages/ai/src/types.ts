@@ -9,6 +9,7 @@ export interface SynthesizerQuery {
   ingredient_ids: string[];
   edition: Edition;
   output_preference?: string;
+  requester_id?: string;
 }
 
 /** Structured result returned from any tier. */

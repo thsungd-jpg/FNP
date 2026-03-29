@@ -78,6 +78,28 @@ export interface Contraindication {
   interactions?: string[];
 }
 
+export type PhysicalMeasurementUnit = "mm" | "cm" | "g";
+
+export interface PhysicalMeasurementRange {
+  min: number;
+  max: number;
+  unit: PhysicalMeasurementUnit;
+  typical?: number;
+}
+
+export interface PhysicalSizeMeasurement {
+  label: string;
+  range: PhysicalMeasurementRange;
+}
+
+export interface PhysicalCharacteristics {
+  shape: string[];
+  colors: string[];
+  size?: PhysicalSizeMeasurement[];
+  weight_g?: PhysicalMeasurementRange;
+  notes?: string;
+}
+
 // ---------------------------------------------------------------------------
 // Core Ingredient (Hub)
 // ---------------------------------------------------------------------------
@@ -96,6 +118,7 @@ export interface Ingredient {
   compounds?: Compound[];
   benefits?: string[];
   contraindications?: Contraindication[];
+  physical_characteristics?: PhysicalCharacteristics;
   artwork_url?: string;
   artwork_style?: string;
   sources?: Source[];
@@ -243,6 +266,7 @@ export interface PralFood {
   calcium_mg?: number;
   phosphorus_mg?: number;
   protein_g?: number;
+  physical_characteristics?: PhysicalCharacteristics;
 }
 
 export interface FastingProtocol {

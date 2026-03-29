@@ -53,7 +53,7 @@ export function NavSearch() {
       onSearch={handleSearch}
       editionUrls={editionUrls}
       placeholder="Search vitality encyclopedia…"
-      className="w-56 lg:w-72"
+      className="w-full"
     />
   );
 }

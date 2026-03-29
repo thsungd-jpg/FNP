@@ -1,5 +1,10 @@
 import { createHash, randomBytes, timingSafeEqual } from "crypto";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "@fnp/database";
+
+function getDbClient(client?: SupabaseClient) {
+  return client ?? createServiceClient();
+}
 
 // ---------------------------------------------------------------------------
 // API Key generation and validation
@@ -40,9 +45,10 @@ export async function createApiKey(opts: {
   userId: string;
   name?: string;
   tier?: "developer" | "researcher";
+  client?: SupabaseClient;
 }): Promise<{ key: string; record: ApiKeyRecord }> {
   const { rawKey, keyHash, keyPrefix } = generateApiKey();
-  const supabase = createServiceClient();
+  const supabase = getDbClient(opts.client);
 
   const { data, error } = await supabase
     .from("api_keys")
@@ -100,8 +106,11 @@ export async function validateApiKey(rawKey: string): Promise<ApiKeyRecord | nul
 }
 
 /** List API keys for a user (without hashes). */
-export async function listApiKeys(userId: string): Promise<ApiKeyRecord[]> {
-  const supabase = createServiceClient();
+export async function listApiKeys(
+  userId: string,
+  client?: SupabaseClient
+): Promise<ApiKeyRecord[]> {
+  const supabase = getDbClient(client);
   const { data, error } = await supabase
     .from("api_keys")
     .select("id, user_id, key_prefix, name, tier, rate_limit, is_active, last_used_at, created_at, expires_at")
@@ -113,8 +122,12 @@ export async function listApiKeys(userId: string): Promise<ApiKeyRecord[]> {
 }
 
 /** Revoke an API key. */
-export async function revokeApiKey(keyId: string, userId: string): Promise<void> {
-  const supabase = createServiceClient();
+export async function revokeApiKey(
+  keyId: string,
+  userId: string,
+  client?: SupabaseClient
+): Promise<void> {
+  const supabase = getDbClient(client);
   const { error } = await supabase
     .from("api_keys")
     .update({ is_active: false })
@@ -125,24 +138,39 @@ export async function revokeApiKey(keyId: string, userId: string): Promise<void>
 }
 
 // ---------------------------------------------------------------------------
-// Rate limiting (in-memory, per-process — use Redis in production)
+// Rate limiting (database-backed, per-key rolling 1-hour window)
 // ---------------------------------------------------------------------------
-const rateLimitMap = new Map<string, { count: number; windowStart: number }>();
 const WINDOW_MS = 60 * 60 * 1000; // 1 hour
 
-export function checkRateLimit(keyId: string, limit: number): { allowed: boolean; remaining: number } {
-  const now = Date.now();
-  const entry = rateLimitMap.get(keyId);
+export async function checkRateLimit(
+  keyId: string,
+  limit: number
+): Promise<{ allowed: boolean; remaining: number }> {
+  const supabase = createServiceClient();
+  const windowStart = new Date(Date.now() - WINDOW_MS).toISOString();
 
-  if (!entry || now - entry.windowStart > WINDOW_MS) {
-    rateLimitMap.set(keyId, { count: 1, windowStart: now });
-    return { allowed: true, remaining: limit - 1 };
+  const { count, error: countError } = await supabase
+    .from("api_key_usage")
+    .select("id", { count: "exact", head: true })
+    .eq("api_key_id", keyId)
+    .gte("created_at", windowStart);
+
+  if (countError) {
+    throw new Error(`Failed to check API key rate limit: ${countError.message}`);
   }
 
-  if (entry.count >= limit) {
+  const used = count ?? 0;
+  if (used >= limit) {
     return { allowed: false, remaining: 0 };
   }
 
-  entry.count++;
-  return { allowed: true, remaining: limit - entry.count };
+  const { error: insertError } = await supabase
+    .from("api_key_usage")
+    .insert({ api_key_id: keyId });
+
+  if (insertError) {
+    throw new Error(`Failed to record API key usage: ${insertError.message}`);
+  }
+
+  return { allowed: true, remaining: limit - used - 1 };
 }

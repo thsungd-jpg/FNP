@@ -60,7 +60,7 @@ export function NavSearch() {
       onSearch={handleSearch}
       editionUrls={editionUrls}
       placeholder="Search cosmetology ingredients…"
-      className="w-56 lg:w-72"
+      className="w-full"
     />
   );
 }

@@ -38,24 +38,26 @@ const editionLabels: Record<Edition, string> = {
 export function UnifiedSearchBar({
   onSearch,
   editionUrls,
-  placeholder = "Search across all editions…",
+  placeholder = "Search…",
   className,
 }: UnifiedSearchBarProps) {
   const [query, setQuery] = React.useState("");
   const [results, setResults] = React.useState<SearchResult[]>([]);
-  const [isOpen, setIsOpen] = React.useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
+  const [isExpanded, setIsExpanded] = React.useState(false);
   const containerRef = React.useRef<HTMLDivElement>(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
 
   React.useEffect(() => {
     if (query.length < 2) {
       setResults([]);
-      setIsOpen(false);
+      setIsDropdownOpen(false);
       return;
     }
     const timer = setTimeout(() => {
       const r = onSearch(query);
       setResults(r);
-      setIsOpen(r.length > 0);
+      setIsDropdownOpen(r.length > 0);
     }, 150);
     return () => clearTimeout(timer);
   }, [query, onSearch]);
@@ -63,48 +65,73 @@ export function UnifiedSearchBar({
   React.useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
+        setIsDropdownOpen(false);
+        setIsExpanded(false);
+        setQuery("");
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  function buildHref(result: SearchResult) {
-    if (result.href) {
-      return result.href;
+  function handleIconClick() {
+    setIsExpanded(true);
+    setTimeout(() => inputRef.current?.focus(), 0);
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "Escape") {
+      setIsExpanded(false);
+      setIsDropdownOpen(false);
+      setQuery("");
     }
+  }
+
+  function buildHref(result: SearchResult) {
+    if (result.href) return result.href;
     const base = editionUrls[result.edition] ?? "";
     return `${base}/ingredients/${result.slug}`;
   }
 
   return (
-    <div ref={containerRef} className={cn("relative w-full max-w-xl", className)}>
-      <div className="relative">
-        <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onFocus={() => results.length > 0 && setIsOpen(true)}
-          placeholder={placeholder}
-          className="h-11 w-full rounded-lg border bg-background pl-10 pr-4 text-sm outline-none ring-offset-background placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        />
-      </div>
-      {isOpen && (
-        <div className="absolute top-full left-0 z-50 mt-2 w-full rounded-lg border bg-popover shadow-lg">
-          <ul className="max-h-80 overflow-y-auto py-2">
+    <div ref={containerRef} className={cn("relative flex items-center justify-end", className)}>
+      {isExpanded ? (
+        <div className="flex items-center gap-1.5 border-b border-ring pb-0.5">
+          <SearchIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
+          <input
+            ref={inputRef}
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onFocus={() => results.length > 0 && setIsDropdownOpen(true)}
+            onKeyDown={handleKeyDown}
+            placeholder={placeholder}
+            className="w-40 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+          />
+        </div>
+      ) : (
+        <button
+          onClick={handleIconClick}
+          className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
+          aria-label="Open search"
+        >
+          <SearchIcon className="h-4 w-4" />
+        </button>
+      )}
+      {isDropdownOpen && (
+        <div className="absolute top-full right-0 z-50 mt-2 w-72 overflow-hidden rounded-lg border bg-background shadow-lg">
+          <ul className="max-h-80 overflow-y-auto px-2 py-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden [&>li+li]:mt-1">
             {results.slice(0, 15).map((result) => (
               <li key={`${result.edition}-${result.id}`}>
                 <a
                   href={buildHref(result)}
-                  className="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-muted transition-colors"
-                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-between rounded-md px-3 py-3 text-sm transition-colors hover:bg-muted"
+                  onClick={() => { setIsDropdownOpen(false); setIsExpanded(false); setQuery(""); }}
                 >
                   <div className="flex flex-col min-w-0">
-                    <span className="font-medium truncate">{result.name_common}</span>
+                    <span className="truncate font-medium leading-tight">{result.name_common}</span>
                     {(result.category || result.sublabel) && (
-                      <span className="text-xs text-muted-foreground truncate">
+                      <span className="truncate pt-0.5 text-xs leading-tight text-muted-foreground">
                         {[result.category, result.sublabel].filter(Boolean).join(" • ")}
                       </span>
                     )}

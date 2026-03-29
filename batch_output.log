@@ -1,0 +1,189 @@
+🎨  FNP Botanical Image Generator
+=======================================================
+Style: botanical-plate-cel
+Providers:
+  • pollinations ✅ (anonymous)
+  • cloudflare ✅
+  • huggingface ⚠️  (HF_TOKEN not set)
+Mode: cloudflare
+
+🥬  PRODUCE ILLUSTRATIONS
+----------------------------------------
+   Found 62 produce items
+  [1/62] 🖌️  Regenerating Kale... ✅ [cloudflare] 2038 KB
+  [2/62] 🖌️  Regenerating Arugula... ✅ [cloudflare] 1470 KB
+  [3/62] 🖌️  Regenerating Watercress... ✅ [cloudflare] 1630 KB
+  [4/62] 🖌️  Regenerating Collard Greens... ✅ [cloudflare] 1656 KB
+  [5/62] 🖌️  Regenerating Mustard Greens... ✅ [cloudflare] 1877 KB
+  [6/62] 🖌️  Regenerating Dandelion Greens... ✅ [cloudflare] 1503 KB
+  [7/62] 🖌️  Regenerating Purslane... ✅ [cloudflare] 1614 KB
+  [8/62] 🖌️  Regenerating Romaine Lettuce... ✅ [cloudflare] 1944 KB
+  [9/62] 🖌️  Regenerating Spinach... ✅ [cloudflare] 1771 KB
+  [10/62] 🖌️  Regenerating Swiss Chard... ✅ [cloudflare] 1951 KB
+  [11/62] 🖌️  Regenerating Broccoli... ✅ [cloudflare] 1838 KB
+  [12/62] 🖌️  Regenerating Cauliflower... ✅ [cloudflare] 1794 KB
+  [13/62] 🖌️  Regenerating Cabbage... ✅ [cloudflare] 1648 KB
+  [14/62] 🖌️  Regenerating Bok Choy... ✅ [cloudflare] 1948 KB
+  [15/62] 🖌️  Regenerating Kohlrabi... ✅ [cloudflare] 1708 KB
+  [16/62] 🖌️  Regenerating Brussels Sprouts... ✅ [cloudflare] 1525 KB
+  [17/62] 🖌️  Regenerating Radish... ✅ [cloudflare] 1709 KB
+  [18/62] 🖌️  Regenerating Turnip... ✅ [cloudflare] 1796 KB
+  [19/62] 🖌️  Regenerating Beet... ✅ [cloudflare] 1958 KB
+  [20/62] 🖌️  Regenerating Carrot... ✅ [cloudflare] 1836 KB
+  [21/62] 🖌️  Regenerating Sweet Potato... ✅ [cloudflare] 1832 KB
+  [22/62] 🖌️  Regenerating Yam... ✅ [cloudflare] 1585 KB
+  [23/62] 🖌️  Regenerating Parsnip... ✅ [cloudflare] 1786 KB
+  [24/62] 🖌️  Regenerating Celeriac... ✅ [cloudflare] 1693 KB
+  [25/62] 🖌️  Regenerating Rutabaga... ✅ [cloudflare] 1816 KB
+  [26/62] 🖌️  Regenerating Burdock Root... ✅ [cloudflare] 1817 KB
+  [27/62] 🖌️  Regenerating Daikon... ✅ [cloudflare] 1897 KB
+  [28/62] 🖌️  Regenerating Cassava... ✅ [cloudflare] 1584 KB
+  [29/62] 🖌️  Regenerating Cucumber... ✅ [cloudflare] 1653 KB
+  [30/62] 🖌️  Regenerating Zucchini... ✅ [cloudflare] 1741 KB
+  [31/62] 🖌️  Regenerating Pumpkin... ✅ [cloudflare] 1706 KB
+  [32/62] 🖌️  Regenerating Butternut Squash... ✅ [cloudflare] 1629 KB
+  [33/62] 🖌️  Regenerating Chayote... ✅ [cloudflare] 1476 KB
+  [34/62] 🖌️  Regenerating Bitter Melon... ✅ [cloudflare] 1778 KB
+  [35/62] 🖌️  Regenerating Okra... ✅ [cloudflare] 1415 KB
+  [36/62] 🖌️  Regenerating Bell Pepper... ✅ [cloudflare] 1526 KB
+  [37/62] 🖌️  Regenerating Avocado... ✅ [cloudflare] 1817 KB
+  [38/62] 🖌️  Regenerating Pomegranate... ✅ [cloudflare] 1704 KB
+  [39/62] 🖌️  Regenerating Pear... ✅ [cloudflare] 1766 KB
+  [40/62] 🖌️  Regenerating Apple... ✅ [cloudflare] 1707 KB
+  [41/62] 🖌️  Regenerating Mango... ✅ [cloudflare] 1530 KB
+  [42/62] 🖌️  Regenerating Papaya... ✅ [cloudflare] 1564 KB
+  [43/62] 🖌️  Regenerating Grapefruit... ✅ [cloudflare] 1721 KB
+  [44/62] 🖌️  Regenerating Lime... ✅ [cloudflare] 1953 KB
+  [45/62] 🖌️  Regenerating Lemon... ✅ [cloudflare] 1790 KB
+  [46/62] 🖌️  Regenerating Kiwi... ✅ [cloudflare] 1992 KB
+  [47/62] 🖌️  Regenerating Parsley... ✅ [cloudflare] 1737 KB
+  [48/62] 🖌️  Regenerating Cilantro... ✅ [cloudflare] 1181 KB
+  [49/62] 🖌️  Regenerating Basil... ✅ [cloudflare] 1642 KB
+  [50/62] 🖌️  Regenerating Mint... ✅ [cloudflare] 1527 KB
+  [51/62] 🖌️  Regenerating Dill... ✅ [cloudflare] 1708 KB
+  [52/62] 🖌️  Regenerating Fennel Bulb... ✅ [cloudflare] 1693 KB
+  [53/62] 🖌️  Regenerating Celery... ✅ [cloudflare] 1801 KB
+  [54/62] 🖌️  Regenerating Onion... ✅ [cloudflare] 1616 KB
+  [55/62] 🖌️  Regenerating Garlic... ✅ [cloudflare] 1450 KB
+  [56/62] 🖌️  Regenerating Nopales... ✅ [cloudflare] 1712 KB
+  [57/62] 🖌️  Generating Asparagus... ✅ [cloudflare] 1709 KB
+  [58/62] 🖌️  Generating Artichoke... ✅ [cloudflare] 1528 KB
+  [59/62] 🖌️  Regenerating Green Beans... ✅ [cloudflare] 1598 KB
+  [60/62] 🖌️  Regenerating Snap Peas... ✅ [cloudflare] 1692 KB
+  [61/62] 🖌️  Regenerating Eggplant... ✅ [cloudflare] 1687 KB
+  [62/62] 🖌️  Regenerating Tomato... ✅ [cloudflare] 1756 KB
+
+  Produce: 62 generated, 0 skipped, 0 failed
+    via cloudflare: 62
+
+🌿  INGREDIENT ILLUSTRATIONS
+----------------------------------------
+   Found 100 ingredients
+  [1/100] 🖌️  Regenerating Sea Moss... ✅ [cloudflare] 1740 KB
+  [2/100] 🖌️  Regenerating Burdock Root... ✅ [cloudflare] 1834 KB
+  [3/100] 🖌️  Regenerating Sarsaparilla... ✅ [cloudflare] 1625 KB
+  [4/100] 🖌️  Regenerating Elderberry... ✅ [cloudflare] 1486 KB
+  [5/100] 🖌️  Regenerating Dandelion... ✅ [cloudflare] 1419 KB
+  [6/100] 🖌️  Regenerating Turmeric... ✅ [cloudflare] 1254 KB
+  [7/100] 🖌️  Regenerating Moringa... ✅ [cloudflare] 1371 KB
+  [8/100] 🖌️  Regenerating Neem... ✅ [cloudflare] 1596 KB
+  [9/100] 🖌️  Regenerating Ashwagandha... ✅ [cloudflare] 1174 KB
+  [10/100] 🖌️  Regenerating Bladderwrack... ✅ [cloudflare] 1636 KB
+  [11/100] 🖌️  Regenerating Ginger... ✅ [cloudflare] 1663 KB
+  [12/100] 🖌️  Regenerating Valerian Root... ✅ [cloudflare] 1175 KB
+  [13/100] 🖌️  Regenerating Yellow Dock... ✅ [cloudflare] 1844 KB
+  [14/100] 🖌️  Regenerating Marshmallow Root... ✅ [cloudflare] 1837 KB
+  [15/100] 🖌️  Regenerating Cascara Sagrada... ✅ [cloudflare] 1828 KB
+  [16/100] 🖌️  Regenerating Licorice Root... ✅ [cloudflare] 1817 KB
+  [17/100] 🖌️  Regenerating Devil's Claw... ✅ [cloudflare] 1565 KB
+  [18/100] 🖌️  Regenerating Cat's Claw... ✅ [cloudflare] 1669 KB
+  [19/100] 🖌️  Regenerating Chaparral... ✅ [cloudflare] 1692 KB
+  [20/100] 🖌️  Regenerating Pau d'Arco... ✅ [cloudflare] 1754 KB
+  [21/100] 🖌️  Regenerating Holy Basil (Tulsi)... ✅ [cloudflare] 1780 KB
+  [22/100] 🖌️  Regenerating Rhodiola... ✅ [cloudflare] 1670 KB
+  [23/100] 🖌️  Regenerating Passionflower... ✅ [cloudflare] 2001 KB
+  [24/100] 🖌️  Regenerating Lemon Balm... ✅ [cloudflare] 1901 KB
+  [25/100] 🖌️  Regenerating Skullcap... ✅ [cloudflare] 1802 KB
+  [26/100] 🖌️  Regenerating Schisandra... ✅ [cloudflare] 1826 KB
+  [27/100] 🖌️  Regenerating Maca... ✅ [cloudflare] 1260 KB
+  [28/100] 🖌️  Regenerating Astragalus... ✅ [cloudflare] 1663 KB
+  [29/100] 🖌️  Regenerating Reishi... ✅ [cloudflare] 1190 KB
+  [30/100] 🖌️  Regenerating Lion's Mane... ✅ [cloudflare] 1636 KB
+  [31/100] 🖌️  Regenerating Hemp Seed... ✅ [cloudflare] 1834 KB
+  [32/100] 🖌️  Regenerating Flaxseed... ✅ [cloudflare] 1815 KB
+  [33/100] 🖌️  Regenerating Black Seed (Nigella)... ✅ [cloudflare] 1650 KB
+  [34/100] 🖌️  Regenerating Chia Seed... ✅ [cloudflare] 1640 KB
+  [35/100] 🖌️  Regenerating Spirulina... ✅ [cloudflare] 1389 KB
+  [36/100] 🖌️  Regenerating Chlorella... ✅ [cloudflare] 1578 KB
+  [37/100] 🖌️  Regenerating Açaí Berry... ✅ [cloudflare] 1647 KB
+  [38/100] 🖌️  Regenerating Camu Camu... ✅ [cloudflare] 1593 KB
+  [39/100] 🖌️  Regenerating Goji Berry... ✅ [cloudflare] 1768 KB
+  [40/100] 🖌️  Regenerating Baobab... ✅ [cloudflare] 1806 KB
+  [41/100] 🖌️  Regenerating Chamomile... ✅ [cloudflare] 1769 KB
+  [42/100] 🖌️  Regenerating Hibiscus... ✅ [cloudflare] 1765 KB
+  [43/100] 🖌️  Regenerating Peppermint... ✅ [cloudflare] 1854 KB
+  [44/100] 🖌️  Regenerating Lavender... ✅ [cloudflare] 1857 KB
+  [45/100] 🖌️  Regenerating Nettle Leaf... ✅ [cloudflare] 1923 KB
+  [46/100] 🖌️  Regenerating Rosemary... ✅ [cloudflare] 1541 KB
+  [47/100] 🖌️  Regenerating Calendula... ✅ [cloudflare] 1621 KB
+  [48/100] 🖌️  Regenerating Echinacea... ✅ [cloudflare] 2047 KB
+  [49/100] 🖌️  Regenerating Goldenseal... ✅ [cloudflare] 1732 KB
+  [50/100] 🖌️  Regenerating Yarrow... ✅ [cloudflare] 1932 KB
+  [51/100] 🖌️  Regenerating Coconut Oil... ✅ [cloudflare] 1435 KB
+  [52/100] 🖌️  Regenerating Black Seed Oil... ✅ [cloudflare] 1617 KB
+  [53/100] 🖌️  Regenerating Castor Oil... ✅ [cloudflare] 1913 KB
+  [54/100] 🖌️  Regenerating Neem Oil... ✅ [cloudflare] 1556 KB
+  [55/100] 🖌️  Regenerating Eucalyptus... ✅ [cloudflare] 1477 KB
+  [56/100] 🖌️  Regenerating Tea Tree... ✅ [cloudflare] 1774 KB
+  [57/100] 🖌️  Regenerating Frankincense... ✅ [cloudflare] 1380 KB
+  [58/100] 🖌️  Regenerating Myrrh... ✅ [cloudflare] 1592 KB
+  [59/100] 🖌️  Regenerating Aloe Vera... ✅ [cloudflare] 1253 KB
+  [60/100] 🖌️  Regenerating Witch Hazel... ✅ [cloudflare] 1442 KB
+  [61/100] 🖌️  Regenerating Mucuna Pruriens... ✅ [cloudflare] 1518 KB
+  [62/100] 🖌️  Regenerating Shatavari... ✅ [cloudflare] 1638 KB
+  [63/100] 🖌️  Regenerating Triphala... ✅ [cloudflare] 1988 KB
+  [64/100] 🖌️  Regenerating Guduchi (Giloy)... ✅ [cloudflare] 1735 KB
+  [65/100] 🖌️  Regenerating He Shou Wu (Fo-Ti)... ✅ [cloudflare] 1607 KB
+  [66/100] 🖌️  Regenerating Chaga... ✅ [cloudflare] 1656 KB
+  [67/100] 🖌️  Regenerating Cordyceps... ✅ [cloudflare] 1544 KB
+  [68/100] 🖌️  Regenerating Turkey Tail... ✅ [cloudflare] 1638 KB
+  [69/100] 🖌️  Regenerating Shilajit... ✅ [cloudflare] 1716 KB
+  [70/100] 🖌️  Regenerating Activated Charcoal... ✅ [cloudflare] 1515 KB
+  [71/100] 🖌️  Regenerating Cinnamon (Ceylon)... ✅ [cloudflare] 1745 KB
+  [72/100] 🖌️  Regenerating Clove... ✅ [cloudflare] 1760 KB
+  [73/100] 🖌️  Regenerating Oregano (Oil of)... ✅ [cloudflare] 1798 KB
+  [74/100] 🖌️  Regenerating Black Pepper... ✅ [cloudflare] 1711 KB
+  [75/100] 🖌️  Regenerating Fenugreek... ✅ [cloudflare] 1669 KB
+  [76/100] 🖌️  Regenerating Cayenne Pepper... ✅ [cloudflare] 1743 KB
+  [77/100] 🖌️  Regenerating Cardamom... ✅ [cloudflare] 1551 KB
+  [78/100] 🖌️  Regenerating Fennel... ✅ [cloudflare] 1587 KB
+  [79/100] 🖌️  Regenerating Star Anise... ✅ [cloudflare] 1758 KB
+  [80/100] 🖌️  Regenerating Saffron... ✅ [cloudflare] 1763 KB
+  [81/100] 🖌️  Regenerating Wheatgrass... ✅ [cloudflare] 1609 KB
+  [82/100] 🖌️  Regenerating Barley Grass... ✅ [cloudflare] 1248 KB
+  [83/100] 🖌️  Regenerating Milk Thistle... ✅ [cloudflare] 1769 KB
+  [84/100] 🖌️  Regenerating Bentonite Clay... ✅ [cloudflare] 1450 KB
+  [85/100] 🖌️  Regenerating Diatomaceous Earth... ✅ [cloudflare] 1408 KB
+  [86/100] 🖌️  Regenerating Psyllium Husk... ✅ [cloudflare] 1619 KB
+  [87/100] 🖌️  Regenerating Slippery Elm... ✅ [cloudflare] 1206 KB
+  [88/100] 🖌️  Regenerating Irish Moss (Gracilaria)... ✅ [cloudflare] 1643 KB
+  [89/100] 🖌️  Regenerating Kelp... ✅ [cloudflare] 1571 KB
+  [90/100] 🖌️  Regenerating Dulse... ✅ [cloudflare] 1605 KB
+  [91/100] 🖌️  Regenerating Saw Palmetto... ✅ [cloudflare] 1572 KB
+  [92/100] 🖌️  Regenerating Vitex (Chasteberry)... ✅ [cloudflare] 1873 KB
+  [93/100] 🖌️  Regenerating Red Clover... ✅ [cloudflare] 1784 KB
+  [94/100] 🖌️  Regenerating Dong Quai... ✅ [cloudflare] 1612 KB
+  [95/100] 🖌️  Regenerating Hawthorn... ✅ [cloudflare] 1763 KB
+  [96/100] 🖌️  Regenerating Olive Leaf... ✅ [cloudflare] 1632 KB
+  [97/100] 🖌️  Regenerating Green Tea... ✅ [cloudflare] 1492 KB
+  [98/100] 🖌️  Regenerating Rooibos (Red Bush)... ✅ [cloudflare] 1972 KB
+  [99/100] 🖌️  Regenerating Yerba Mate... ✅ [cloudflare] 1765 KB
+  [100/100] 🖌️  Regenerating Soursop (Graviola)... ✅ [cloudflare] 1621 KB
+
+  Ingredients: 100 generated, 0 skipped, 0 failed
+    via cloudflare: 100
+
+=======================================================
+🎉  Done! 162 total images generated.
+   Produce dir:     /Users/lynvalmorrison/Desktop/nurish | flurish | purpose/flurish-nourish-purpose/apps/herbal/public/images/produce
+   Ingredients dir: /Users/lynvalmorrison/Desktop/nurish | flurish | purpose/flurish-nourish-purpose/apps/herbal/public/images/ingredients

@@ -1,7 +1,28 @@
 import type { Metadata } from "next";
+import { Pacifico, Inter, Outfit } from "next/font/google";
 import "@fnp/ui/globals.css";
-import { EditionNavigation, DisclaimerBanner } from "@fnp/ui";
+import { DisclaimerBanner, ViewModeProvider, ViewModeToggle, ScrollProgress } from "@fnp/ui";
+
+const pacifico = Pacifico({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-logo",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-body",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-heading",
+});
 import { PageTransition } from "../components/page-transition";
+import { ActiveEditionNavigation } from "../components/active-edition-navigation";
 import { ThemeProviderWrapper } from "../components/theme-provider";
 import { NavThemeToggle } from "../components/nav-theme-toggle";
 import { NavSearch } from "../components/nav-search";
@@ -28,13 +49,13 @@ const herbalLinks = [
   { label: "Home", href: "/" },
   { label: "Ingredients", href: "/ingredients" },
   { label: "Produce", href: "/produce" },
-  { label: "Synthesizer", href: "/synthesizer" },
+  { label: "Synthesizer", href: "/synthesizer", type: "tool" as const },
   { label: "Recipes", href: "/recipes" },
   { label: "What If", href: "/what-if" },
-  { label: "Collections", href: "/collections" },
+  { label: "Collections", href: "/collections", type: "protected" as const },
   { label: "Methodology", href: "/methodology" },
   { label: "Contribute", href: "/contribute" },
-  { label: "Pro", href: "/billing" },
+  { label: "Pro", href: "/billing", type: "protected" as const },
 ];
 
 export const metadata: Metadata = {
@@ -83,21 +104,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="theme-herbal font-body antialiased">
+    <html lang="en" className={`${pacifico.variable} ${inter.variable} ${outfit.variable}`} suppressHydrationWarning>
+      <body className="theme-herbal font-body antialiased selection:bg-herbal-200 selection:text-herbal-900">
         <ThemeProviderWrapper>
-          <WebVitals />
-          <div className="relative min-h-screen flex flex-col">
-            <EditionNavigation
-              activeEdition="herbal"
-              editionLinks={editionLinks}
-              links={herbalLinks}
-              themeToggleSlot={<NavThemeToggle />}
-              searchSlot={<NavSearch />}
-            />
-            <PageTransition>{children}</PageTransition>
-            <DisclaimerBanner edition="herbal" />
-          </div>
+          <ViewModeProvider edition="herbal">
+            <WebVitals />
+            <ScrollProgress />
+            <div className="relative min-h-screen flex flex-col">
+              <ActiveEditionNavigation
+                activeEdition="herbal"
+                editionLinks={editionLinks}
+                links={herbalLinks}
+                themeToggleSlot={<NavThemeToggle />}
+                viewModeSlot={<ViewModeToggle />}
+                searchSlot={<NavSearch />}
+              />
+              <PageTransition>{children}</PageTransition>
+              <DisclaimerBanner edition="herbal" />
+            </div>
+          </ViewModeProvider>
         </ThemeProviderWrapper>
       </body>
     </html>

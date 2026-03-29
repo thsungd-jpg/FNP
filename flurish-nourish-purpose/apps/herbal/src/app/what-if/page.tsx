@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@fnp/ui";
 import { WHAT_IF_ARTICLES } from "../../data/what-if-articles";
 import { WhatIfGrid } from "./what-if-grid";
 
@@ -18,23 +19,19 @@ export default function WhatIfPage() {
   ).sort();
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-12">
-      {/* Header */}
-      <div className="mb-10">
-        <h1 className="font-heading text-4xl font-bold text-foreground">
-          What If Explorer
-        </h1>
-        <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-          Thought experiments that challenge assumptions, bridge traditions and
-          science, and ask the questions worth asking.
-        </p>
-      </div>
-
-      <WhatIfGrid
-        featured={featured}
-        regular={regular}
-        allTags={allTags}
-      />
+    <main className="readable-text-glow flex-1">
+      <section className="relative overflow-hidden px-6 pb-24 pt-6 md:pt-8">
+        <div className="absolute inset-0 bg-gradient-to-b from-herbal-100/40 via-background to-background -z-10" />
+        <div className="mx-auto max-w-6xl">
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "What If" }]} className="mb-6" />
+          <WhatIfGrid
+            featured={featured}
+            regular={regular}
+            allTags={allTags}
+            totalCount={WHAT_IF_ARTICLES.length}
+          />
+        </div>
+      </section>
     </main>
   );
 }

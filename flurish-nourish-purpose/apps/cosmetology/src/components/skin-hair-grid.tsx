@@ -1,33 +1,9 @@
-import { Badge, cn } from "@fnp/ui";
+import { Badge, cn, SkinTypeIcon, HairTypeIcon } from "@fnp/ui";
 
 type SkinHairGridProps = {
   skinTypes?: string[];
   hairTypes?: string[];
   className?: string;
-};
-
-const skinTypeEmoji: Record<string, string> = {
-  dry: "🏜️",
-  oily: "💧",
-  combination: "⚖️",
-  sensitive: "🌸",
-  normal: "✨",
-  mature: "🌹",
-  acne_prone: "🔴",
-};
-
-const hairTypeEmoji: Record<string, string> = {
-  dry: "🌵",
-  oily: "💦",
-  fine: "🪶",
-  thick: "🧶",
-  curly: "🌀",
-  straight: "➖",
-  color_treated: "🎨",
-  damaged: "⚡",
-  normal: "✨",
-  low_porosity: "🛡️",
-  high_porosity: "🧽",
 };
 
 function formatLabel(s: string) {
@@ -56,7 +32,7 @@ export function SkinHairGrid({ skinTypes, hairTypes, className }: SkinHairGridPr
                 variant="outline"
                 className="bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-900/20 dark:text-rose-300 dark:border-rose-800 text-sm px-3 py-1.5"
               >
-                <span className="mr-1.5">{skinTypeEmoji[type] ?? "🧴"}</span>
+                <span className="mr-1.5"><SkinTypeIcon skinType={type} className="size-3.5 inline" /></span>
                 {formatLabel(type)}
               </Badge>
             ))}
@@ -76,7 +52,7 @@ export function SkinHairGrid({ skinTypes, hairTypes, className }: SkinHairGridPr
                 variant="outline"
                 className="bg-champagne-50 text-champagne-800 border-champagne-200 dark:bg-champagne-900/20 dark:text-champagne-300 dark:border-champagne-800 text-sm px-3 py-1.5"
               >
-                <span className="mr-1.5">{hairTypeEmoji[type] ?? "💇"}</span>
+                <span className="mr-1.5"><HairTypeIcon hairType={type} className="size-3.5 inline" /></span>
                 {formatLabel(type)}
               </Badge>
             ))}

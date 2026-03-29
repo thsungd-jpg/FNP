@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, Badge, Button, Tabs, TabsList, TabsTrigger, TabsContent } from "@fnp/ui";
+import { Zap, Gem, Brain, Microscope, Pipette, Utensils, AlertTriangle, BookOpen, Siren, Info, type LucideIcon } from "lucide-react";
 import type { SynthesizerResponse, SynthesisSection, ContraindicationFlag } from "@fnp/ai";
 import type { HerbalIngredient } from "../../data/ingredients";
 
@@ -10,19 +11,19 @@ interface SynthesisOutputCardProps {
   ingredients: HerbalIngredient[];
 }
 
-const TIER_LABELS: Record<number, { label: string; color: string; icon: string }> = {
-  1: { label: "Cached", color: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300", icon: "⚡" },
-  2: { label: "Tag Engine", color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300", icon: "🏷️" },
-  3: { label: "AI Generated", color: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300", icon: "🤖" },
+const TIER_LABELS: Record<number, { label: string; color: string; icon: LucideIcon }> = {
+  1: { label: "Cached", color: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300", icon: Zap },
+  2: { label: "Tag Engine", color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300", icon: Gem },
+  3: { label: "AI Generated", color: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300", icon: Brain },
 };
 
-const SECTION_ICONS: Record<string, string> = {
-  synergy: "🔬",
-  protocol: "💊",
-  recipe: "🫖",
-  preparation: "🧑‍🍳",
-  safety: "⚠️",
-  general: "📖",
+const SECTION_ICONS: Record<string, LucideIcon> = {
+  synergy: Microscope,
+  protocol: Pipette,
+  recipe: Utensils,
+  preparation: Utensils,
+  safety: AlertTriangle,
+  general: BookOpen,
 };
 
 export function SynthesisOutputCard({ result, ingredients }: SynthesisOutputCardProps) {
@@ -102,11 +103,11 @@ export function SynthesisOutputCard({ result, ingredients }: SynthesisOutputCard
               </CardTitle>
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className={`text-xs ${tier.color}`}>
-                  {tier.icon} {tier.label}
+                  <tier.icon className="size-3 mr-1 inline" /> {tier.label}
                 </Badge>
                 {result.cached && (
                   <Badge variant="outline" className="text-xs border-blue-300 text-blue-600 dark:border-blue-700 dark:text-blue-400">
-                    ⚡ Cached
+                    <Zap className="size-3 mr-1 inline" /> Cached
                   </Badge>
                 )}
                 {result.model && (
@@ -145,7 +146,7 @@ export function SynthesisOutputCard({ result, ingredients }: SynthesisOutputCard
               <Badge key={ing.id} variant="secondary" className="text-xs bg-white/80 dark:bg-card/80">
                 {ing.name_common}
                 {ing.ph_value && (
-                  <span className="ml-1 text-[10px] opacity-60">pH {ing.ph_value}</span>
+                  <span className="ml-1 text-[10px] opacity-60">pH {ing.ph_value.toFixed(1)}</span>
                 )}
               </Badge>
             ))}
@@ -168,7 +169,7 @@ export function SynthesisOutputCard({ result, ingredients }: SynthesisOutputCard
                     value={section.heading}
                     className="data-[state=active]:bg-herbal-100 data-[state=active]:text-herbal-700 rounded-lg px-3 py-1.5 text-sm"
                   >
-                    {SECTION_ICONS[section.type] ?? "📖"} {section.heading}
+                    {(() => { const I = SECTION_ICONS[section.type] ?? BookOpen; return <I className="size-3.5 inline mr-1" />; })()} {section.heading}
                   </TabsTrigger>
                 ))}
               </TabsList>
@@ -246,7 +247,7 @@ function ContraindicationWarnings({ flags }: { flags: ContraindicationFlag[] }) 
       {severe.length > 0 && (
         <div className="rounded-lg border-2 border-red-300 bg-red-50 dark:border-red-800/60 dark:bg-red-900/20 p-4 space-y-2">
           <h4 className="text-sm font-bold text-red-800 dark:text-red-300 flex items-center gap-1.5">
-            🚨 Severe Contraindications
+            <Siren className="size-4" /> Severe Contraindications
           </h4>
           {severe.map((f, i) => (
             <p key={i} className="text-sm text-red-700 dark:text-red-300">
@@ -259,7 +260,7 @@ function ContraindicationWarnings({ flags }: { flags: ContraindicationFlag[] }) 
       {moderate.length > 0 && (
         <div className="rounded-lg border border-amber-300 bg-amber-50 dark:border-amber-800/50 dark:bg-amber-900/20 p-3 space-y-1.5">
           <h4 className="text-sm font-semibold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
-            ⚠️ Moderate Cautions
+            <AlertTriangle className="size-4" /> Moderate Cautions
           </h4>
           {moderate.map((f, i) => (
             <p key={i} className="text-xs text-amber-700 dark:text-amber-300">
@@ -272,7 +273,7 @@ function ContraindicationWarnings({ flags }: { flags: ContraindicationFlag[] }) 
       {mild.length > 0 && (
         <div className="rounded-lg border border-blue-200 bg-blue-50 dark:border-blue-800/50 dark:bg-blue-900/20 p-3 space-y-1.5">
           <h4 className="text-sm font-semibold text-blue-800 dark:text-blue-300 flex items-center gap-1.5">
-            ℹ️ Mild Notes
+            <Info className="size-4" /> Mild Notes
           </h4>
           {mild.map((f, i) => (
             <p key={i} className="text-xs text-blue-700 dark:text-blue-300">
@@ -289,7 +290,7 @@ function SectionRenderer({ section }: { section: SynthesisSection }) {
   return (
     <div className="rounded-lg border p-5 space-y-3">
       <h3 className="font-heading text-base font-semibold flex items-center gap-2">
-        <span>{SECTION_ICONS[section.type] ?? "📖"}</span>
+        {(() => { const I = SECTION_ICONS[section.type] ?? BookOpen; return <I className="size-4" />; })()}
         {section.heading}
       </h3>
       <div className="prose prose-sm max-w-none text-muted-foreground">

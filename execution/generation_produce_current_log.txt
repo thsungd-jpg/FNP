@@ -1,0 +1,133 @@
+🎨  FNP Botanical Image Generator
+=======================================================
+Providers:
+  • pollinations ✅ authenticated (...GOug)
+  • cloudflare ✅
+  • huggingface ✅ (...gFun)
+Mode: auto
+
+🥬  PRODUCE ILLUSTRATIONS
+----------------------------------------
+   Found 62 produce items
+  [1/62] ⏭️  Kale — already exists
+  [2/62] ⏭️  Arugula — already exists
+  [3/62] ⏭️  Watercress — already exists
+  [4/62] ⏭️  Collard Greens — already exists
+  [5/62] ⏭️  Mustard Greens — already exists
+  [6/62] ⏭️  Dandelion Greens — already exists
+  [7/62] ⏭️  Purslane — already exists
+  [8/62] ⏭️  Romaine Lettuce — already exists
+  [9/62] ⏭️  Spinach — already exists
+  [10/62] 🖌️  Swiss Chard...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1788 KB
+  [11/62] ⏭️  Broccoli — already exists
+  [12/62] ⏭️  Cauliflower — already exists
+  [13/62] ⏭️  Cabbage — already exists
+  [14/62] ⏭️  Bok Choy — already exists
+  [15/62] ⏭️  Kohlrabi — already exists
+  [16/62] 🖌️  Brussels Sprouts...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1879 KB
+  [17/62] 🖌️  Radish...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 2089 KB
+  [18/62] 🖌️  Turnip...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1850 KB
+  [19/62] 🖌️  Beet...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1802 KB
+  [20/62] 🖌️  Carrot...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 2035 KB
+  [21/62] 🖌️  Sweet Potato...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1881 KB
+  [22/62] 🖌️  Yam...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1631 KB
+  [23/62] 🖌️  Parsnip...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1736 KB
+  [24/62] 🖌️  Celeriac...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1780 KB
+  [25/62] 🖌️  Rutabaga...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1908 KB
+  [26/62] 🖌️  Burdock Root...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1891 KB
+  [27/62] 🖌️  Daikon...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1871 KB
+  [28/62] 🖌️  Cassava...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1859 KB
+  [29/62] 🖌️  Cucumber...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1721 KB
+  [30/62] 🖌️  Zucchini...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1904 KB
+  [31/62] 🖌️  Pumpkin...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1997 KB
+  [32/62] 🖌️  Butternut Squash...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1828 KB
+  [33/62] 🖌️  Chayote...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1936 KB
+  [34/62] 🖌️  Bitter Melon...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1903 KB
+  [35/62] 🖌️  Okra...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1689 KB
+  [36/62] 🖌️  Bell Pepper...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1876 KB
+  [37/62] 🖌️  Avocado...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1810 KB
+  [38/62] 🖌️  Pomegranate...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1822 KB
+  [39/62] 🖌️  Pear...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1678 KB
+  [40/62] 🖌️  Apple...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1867 KB
+  [41/62] 🖌️  Mango...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1805 KB
+  [42/62] 🖌️  Papaya...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1666 KB
+  [43/62] 🖌️  Grapefruit...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 2088 KB
+  [44/62] 🖌️  Lime...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1914 KB
+  [45/62] 🖌️  Lemon...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1855 KB
+  [46/62] 🖌️  Kiwi...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1855 KB
+  [47/62] 🖌️  Parsley...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1918 KB
+  [48/62] 🖌️  Cilantro...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1853 KB
+  [49/62] 🖌️  Basil...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 2009 KB
+  [50/62] 🖌️  Mint...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1851 KB
+  [51/62] 🖌️  Dill...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1443 KB
+  [52/62] 🖌️  Fennel Bulb...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1608 KB
+  [53/62] 🖌️  Celery...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1808 KB
+  [54/62] 🖌️  Onion...    [pollinations] error: HTTP Error 429: Too Many Requests
+✅ [cloudflare] 1735 KB
+  [55/62] 🖌️  Garlic...    [pollinations] error: HTTP Error 500: Internal Server Error
+✅ [cloudflare] 1803 KB
+  [56/62] 🖌️  Nopales...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1747 KB
+  [57/62] 🖌️  Asparagus...    [pollinations] error: HTTP Error 500: Internal Server Error
+   [cloudflare] error: The read operation timed out
+   [hf] HTTP 402: {"error":"You have depleted your monthly included credits. Purchase pre-paid credits to continue using Inference Providers. Alternatively, subscribe t
+❌ all providers failed — will retry on next run
+  [58/62] 🖌️  Artichoke...    [pollinations] error: HTTP Error 500: Internal Server Error
+   [cloudflare] error: The read operation timed out
+   [hf] HTTP 402: {"error":"You have depleted your monthly included credits. Purchase pre-paid credits to continue using Inference Providers. Alternatively, subscribe t
+❌ all providers failed — will retry on next run
+  [59/62] 🖌️  Green Beans...    [pollinations] error: HTTP Error 500: Internal Server Error
+✅ [cloudflare] 1891 KB
+  [60/62] 🖌️  Snap Peas...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1629 KB
+  [61/62] 🖌️  Eggplant...    [pollinations] error: HTTP Error 500: Internal Server Error
+✅ [cloudflare] 1726 KB
+  [62/62] 🖌️  Tomato...    [pollinations] error: The read operation timed out
+✅ [cloudflare] 1926 KB
+
+  Produce: 46 generated, 14 skipped, 2 failed
+    via cloudflare: 46
+
+=======================================================
+🎉  Done! 46 total images generated.
+   Produce dir:     /Users/lynvalmorrison/Desktop/nurish | flurish | purpose B/flurish-nourish-purpose/apps/herbal/public/images/produce
+   Ingredients dir: /Users/lynvalmorrison/Desktop/nurish | flurish | purpose B/flurish-nourish-purpose/apps/herbal/public/images/ingredients

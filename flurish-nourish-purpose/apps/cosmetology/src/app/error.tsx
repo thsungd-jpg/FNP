@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { Button } from "@fnp/ui";
+import { Sparkles } from "lucide-react";
 
 export default function Error({
   error,
@@ -11,12 +12,12 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("[FNP Cosmetology] Unhandled error:", error);
+    console.error("[FNP Cosmetology] Unhandled error");
   }, [error]);
 
   return (
     <main className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-      <div className="mb-4 text-6xl">✨</div>
+      <div className="mb-4"><Sparkles className="size-14 mx-auto text-plum-600 dark:text-plum-400" /></div>
       <h1 className="mb-2 font-heading text-3xl font-bold text-foreground">
         Something went wrong
       </h1>

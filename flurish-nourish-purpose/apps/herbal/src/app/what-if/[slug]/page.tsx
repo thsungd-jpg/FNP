@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Breadcrumbs, TrackRecentlyViewed } from "@fnp/ui";
 import { WHAT_IF_ARTICLES } from "../../../data/what-if-articles";
 import { WhatIfArticleView } from "./article-view";
 
@@ -32,5 +33,24 @@ export default function WhatIfArticlePage({ params }: Props) {
       a.tags.some((t) => article.tags.includes(t))
   ).slice(0, 3);
 
-  return <WhatIfArticleView article={article} related={related} />;
+  return (
+    <>
+      <TrackRecentlyViewed
+        slug={article.slug}
+        name={article.title}
+        edition="herbal"
+        href={`/what-if/${article.slug}`}
+      />
+      <div className="max-w-4xl mx-auto px-6 pt-8">
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "What If", href: "/what-if" },
+            { label: article.title },
+          ]}
+        />
+      </div>
+      <WhatIfArticleView article={article} related={related} />
+    </>
+  );
 }

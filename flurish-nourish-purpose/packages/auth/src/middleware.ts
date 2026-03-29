@@ -44,7 +44,16 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   // Protected route patterns — redirect unauthenticated users to login
-  const protectedPaths = ["/dashboard", "/collections", "/profile", "/settings"];
+  const protectedPaths = [
+    "/dashboard",
+    "/collections",
+    "/profile",
+    "/settings",
+    "/billing",
+    "/api-keys",
+    "/submissions",
+    "/contribute",
+  ];
   const isProtected = protectedPaths.some((path) =>
     request.nextUrl.pathname.startsWith(path)
   );
@@ -57,7 +66,7 @@ export async function updateSession(request: NextRequest) {
   }
 
   // Already logged-in users visiting auth pages → redirect to home
-  const authPaths = ["/login", "/signup"];
+  const authPaths = ["/login", "/signup", "/forgot-password"];
   const isAuthPage = authPaths.some((path) =>
     request.nextUrl.pathname.startsWith(path)
   );

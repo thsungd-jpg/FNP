@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { ContentRailLayout, useLocalStorage } from "@fnp/ui";
 import {
   generatePhaseMap,
   CHRONOTYPE_PRESETS,
@@ -431,7 +432,7 @@ function ProtocolSummary({ protocol }: { protocol: SynthesizedProtocol }) {
 const CHRONOTYPES: Chronotype[] = ["early_bird", "intermediate", "night_owl", "extreme_night_owl"];
 
 export default function SynthesizerPage() {
-  const [inputs, setInputs] = useState<SynthesizerInputs>({
+  const [inputs, setInputs] = useLocalStorage<SynthesizerInputs>("fnp:vitality-synth:inputs", {
     chronotype: "intermediate",
     fasting_protocol: "time-restricted-16-8",
     ph_goal: "balanced",
@@ -454,17 +455,104 @@ export default function SynthesizerPage() {
     setGenerated(false);
   }
 
+  const railContent = !generated ? (
+    <nav className="space-y-5">
+      <div className="space-y-3">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Steps
+        </h3>
+        <ul className="space-y-2">
+          {["1. Chronotype", "2. Fasting Protocol", "3. pH Strategy", "4. Hydration & Autophagy"].map(
+            (step) => (
+              <li key={step} className="text-sm text-muted-foreground">{step}</li>
+            ),
+          )}
+        </ul>
+      </div>
+      <div className="border-t pt-4 space-y-3">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Current Selections
+        </h3>
+        <dl className="space-y-2 text-xs">
+          <div>
+            <dt className="text-muted-foreground">Chronotype</dt>
+            <dd className="font-medium text-foreground">{CHRONOTYPE_LABELS[inputs.chronotype]}</dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">Fasting</dt>
+            <dd className="font-medium text-foreground">
+              {fastingProtocols.find((p) => p.slug === inputs.fasting_protocol)?.name ?? inputs.fasting_protocol}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">pH Goal</dt>
+            <dd className="font-medium text-foreground">
+              {PH_GOAL_LABELS[inputs.ph_goal].split("(")[0].trim()}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">Hydration</dt>
+            <dd className="font-medium text-foreground">{inputs.hydration_target_liters}L / day</dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">Autophagy</dt>
+            <dd className="font-medium text-foreground">{inputs.include_autophagy ? "Enabled" : "Disabled"}</dd>
+          </div>
+        </dl>
+      </div>
+    </nav>
+  ) : protocol ? (
+    <nav className="space-y-5">
+      <div className="space-y-3">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Protocol Summary
+        </h3>
+        <dl className="space-y-2 text-xs">
+          <div>
+            <dt className="text-muted-foreground">Chronotype</dt>
+            <dd className="font-medium text-foreground">
+              {protocol.phaseMap.chronotype.replace("_", " ").replace(/\b\w/g, (c) => c.toUpperCase())}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">Fasting Window</dt>
+            <dd className="font-medium text-foreground">
+              {protocol.fasting_window.start} – {protocol.eating_window.start}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">Eating Window</dt>
+            <dd className="font-medium text-foreground">
+              {protocol.eating_window.start} – {protocol.eating_window.end}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">Events</dt>
+            <dd className="font-medium text-foreground">
+              {protocol.events.length} actions ({protocol.events.filter((e) => e.priority === "essential").length} essential)
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <div className="border-t pt-4">
+        <CoverageChart coverage={protocol.pillar_coverage} />
+      </div>
+      <div className="border-t pt-4">
+        <button
+          onClick={handleReset}
+          className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
+        >
+          ← Modify Inputs
+        </button>
+      </div>
+    </nav>
+  ) : null;
+
   return (
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         {/* Header */}
         <div className="mb-8">
-          <Link
-            href="/"
-            className="text-sm text-navy-600 hover:text-navy-800 transition-colors mb-4 inline-block"
-          >
-            ← Home
-          </Link>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Integration Synthesizer
           </h1>
@@ -474,191 +562,198 @@ export default function SynthesizerPage() {
           </p>
         </div>
 
-        <AnimatePresence mode="wait">
-          {!generated ? (
-            <motion.div
-              key="inputs"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="space-y-6"
-            >
-              {/* Chronotype */}
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <h2 className="text-lg font-semibold text-slate-800 mb-1">1. Chronotype</h2>
-                <p className="text-sm text-slate-500 mb-4">
-                  Select your circadian type. This determines your optimal sleep, eating, and activity windows.
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-                  {CHRONOTYPES.map((type) => (
-                    <button
-                      key={type}
-                      onClick={() => setInputs((p) => ({ ...p, chronotype: type }))}
-                      className={`rounded-lg border p-3 text-center text-xs transition ${
-                        inputs.chronotype === type
-                          ? "border-indigo-400 bg-indigo-50 text-indigo-800 font-semibold"
-                          : "border-slate-200 hover:border-slate-300 text-slate-600"
-                      }`}
-                    >
-                      {CHRONOTYPE_LABELS[type]}
-                    </button>
-                  ))}
+        <ContentRailLayout
+          rail={railContent}
+          railTitle={!generated ? "Configuration" : "Protocol Overview"}
+          railDescription={!generated ? "Your current parameter selections." : "Summary and coverage of your generated protocol."}
+          mobileTabLabel={!generated ? "Config" : "Overview"}
+          railAriaLabel="Synthesizer navigation rail"
+          railInnerClassName="md:top-20"
+          contentClassName="space-y-6"
+        >
+          <AnimatePresence mode="wait">
+            {!generated ? (
+              <motion.div
+                key="inputs"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="space-y-6"
+              >
+                {/* Chronotype */}
+                <div className="rounded-xl border border-slate-200 bg-white p-6">
+                  <h2 className="text-lg font-semibold text-slate-800 mb-1">1. Chronotype</h2>
+                  <p className="text-sm text-slate-500 mb-4">
+                    Select your circadian type. This determines your optimal sleep, eating, and activity windows.
+                  </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                    {CHRONOTYPES.map((type) => (
+                      <button
+                        key={type}
+                        onClick={() => setInputs((p) => ({ ...p, chronotype: type }))}
+                        className={`rounded-lg border p-3 text-center text-xs transition ${
+                          inputs.chronotype === type
+                            ? "border-indigo-400 bg-indigo-50 text-indigo-800 font-semibold"
+                            : "border-slate-200 hover:border-slate-300 text-slate-600"
+                        }`}
+                      >
+                        {CHRONOTYPE_LABELS[type]}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              {/* Fasting Protocol */}
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <h2 className="text-lg font-semibold text-slate-800 mb-1">2. Fasting Protocol</h2>
-                <p className="text-sm text-slate-500 mb-4">
-                  Choose your fasting pattern. The synthesizer will align it with your circadian windows.
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  {fastingProtocols.map((p) => (
-                    <button
-                      key={p.slug}
-                      onClick={() => setInputs((prev) => ({ ...prev, fasting_protocol: p.slug }))}
-                      className={`rounded-lg border p-3 text-left text-xs transition ${
-                        inputs.fasting_protocol === p.slug
-                          ? "border-amber-400 bg-amber-50 text-amber-800 font-semibold"
-                          : "border-slate-200 hover:border-slate-300 text-slate-600"
-                      }`}
-                    >
-                      <div className="font-semibold">{p.name}</div>
-                      <div className="mt-0.5 opacity-70">
-                        {p.fast_hours ? `${p.fast_hours}h fast` : "Variable"}{" "}
-                        {p.eating_window_hours ? `/ ${p.eating_window_hours}h eat` : ""}
+                {/* Fasting Protocol */}
+                <div className="rounded-xl border border-slate-200 bg-white p-6">
+                  <h2 className="text-lg font-semibold text-slate-800 mb-1">2. Fasting Protocol</h2>
+                  <p className="text-sm text-slate-500 mb-4">
+                    Choose your fasting pattern. The synthesizer will align it with your circadian windows.
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {fastingProtocols.map((p) => (
+                      <button
+                        key={p.slug}
+                        onClick={() => setInputs((prev) => ({ ...prev, fasting_protocol: p.slug }))}
+                        className={`rounded-lg border p-3 text-left text-xs transition ${
+                          inputs.fasting_protocol === p.slug
+                            ? "border-amber-400 bg-amber-50 text-amber-800 font-semibold"
+                            : "border-slate-200 hover:border-slate-300 text-slate-600"
+                        }`}
+                      >
+                        <div className="font-semibold">{p.name}</div>
+                        <div className="mt-0.5 opacity-70">
+                          {p.fast_hours ? `${p.fast_hours}h fast` : "Variable"}{" "}
+                          {p.eating_window_hours ? `/ ${p.eating_window_hours}h eat` : ""}
+                        </div>
+                        <div className="mt-1 text-[10px] uppercase tracking-wide opacity-50">{p.experience_level}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* pH Goal */}
+                <div className="rounded-xl border border-slate-200 bg-white p-6">
+                  <h2 className="text-lg font-semibold text-slate-800 mb-1">3. pH Strategy</h2>
+                  <p className="text-sm text-slate-500 mb-4">
+                    Dietary acid-alkaline balance approach, based on the PRAL (Potential Renal Acid Load) model.
+                  </p>
+                  <div className="grid gap-2 sm:grid-cols-3">
+                    {(Object.keys(PH_GOAL_LABELS) as Array<keyof typeof PH_GOAL_LABELS>).map((key) => (
+                      <button
+                        key={key}
+                        onClick={() => setInputs((p) => ({ ...p, ph_goal: key as SynthesizerInputs["ph_goal"] }))}
+                        className={`rounded-lg border p-3 text-left text-xs transition ${
+                          inputs.ph_goal === key
+                            ? "border-emerald-400 bg-emerald-50 text-emerald-800 font-semibold"
+                            : "border-slate-200 hover:border-slate-300 text-slate-600"
+                        }`}
+                      >
+                        {PH_GOAL_LABELS[key]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Hydration + Autophagy */}
+                <div className="rounded-xl border border-slate-200 bg-white p-6">
+                  <h2 className="text-lg font-semibold text-slate-800 mb-1">4. Hydration & Autophagy</h2>
+                  <div className="grid gap-6 sm:grid-cols-2 mt-4">
+                    <div>
+                      <label className="text-sm font-medium text-slate-700 block mb-2">
+                        Daily water target
+                      </label>
+                      <div className="flex items-center gap-3">
+                        <input
+                          type="range"
+                          min={1.5}
+                          max={5}
+                          step={0.5}
+                          value={inputs.hydration_target_liters}
+                          onChange={(e) =>
+                            setInputs((p) => ({ ...p, hydration_target_liters: parseFloat(e.target.value) }))
+                          }
+                          className="flex-1 accent-sky-500"
+                        />
+                        <span className="text-sm font-semibold text-sky-700 w-12">{inputs.hydration_target_liters}L</span>
                       </div>
-                      <div className="mt-1 text-[10px] uppercase tracking-wide opacity-50">{p.experience_level}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* pH Goal */}
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <h2 className="text-lg font-semibold text-slate-800 mb-1">3. pH Strategy</h2>
-                <p className="text-sm text-slate-500 mb-4">
-                  Dietary acid-alkaline balance approach, based on the PRAL (Potential Renal Acid Load) model.
-                </p>
-                <div className="grid gap-2 sm:grid-cols-3">
-                  {(Object.keys(PH_GOAL_LABELS) as Array<keyof typeof PH_GOAL_LABELS>).map((key) => (
-                    <button
-                      key={key}
-                      onClick={() => setInputs((p) => ({ ...p, ph_goal: key as SynthesizerInputs["ph_goal"] }))}
-                      className={`rounded-lg border p-3 text-left text-xs transition ${
-                        inputs.ph_goal === key
-                          ? "border-emerald-400 bg-emerald-50 text-emerald-800 font-semibold"
-                          : "border-slate-200 hover:border-slate-300 text-slate-600"
-                      }`}
-                    >
-                      {PH_GOAL_LABELS[key]}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Hydration + Autophagy */}
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <h2 className="text-lg font-semibold text-slate-800 mb-1">4. Hydration & Autophagy</h2>
-                <div className="grid gap-6 sm:grid-cols-2 mt-4">
-                  <div>
-                    <label className="text-sm font-medium text-slate-700 block mb-2">
-                      Daily water target
-                    </label>
-                    <div className="flex items-center gap-3">
-                      <input
-                        type="range"
-                        min={1.5}
-                        max={5}
-                        step={0.5}
-                        value={inputs.hydration_target_liters}
-                        onChange={(e) =>
-                          setInputs((p) => ({ ...p, hydration_target_liters: parseFloat(e.target.value) }))
-                        }
-                        className="flex-1 accent-sky-500"
-                      />
-                      <span className="text-sm font-semibold text-sky-700 w-12">{inputs.hydration_target_liters}L</span>
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium text-slate-700 block mb-2">
+                        Include autophagy events
+                      </label>
+                      <button
+                        onClick={() => setInputs((p) => ({ ...p, include_autophagy: !p.include_autophagy }))}
+                        className={`rounded-lg border px-4 py-2 text-sm transition ${
+                          inputs.include_autophagy
+                            ? "border-purple-400 bg-purple-50 text-purple-800 font-semibold"
+                            : "border-slate-200 text-slate-500"
+                        }`}
+                      >
+                        {inputs.include_autophagy ? "✓ Autophagy Tracking On" : "Autophagy Tracking Off"}
+                      </button>
                     </div>
                   </div>
-                  <div>
-                    <label className="text-sm font-medium text-slate-700 block mb-2">
-                      Include autophagy events
-                    </label>
-                    <button
-                      onClick={() => setInputs((p) => ({ ...p, include_autophagy: !p.include_autophagy }))}
-                      className={`rounded-lg border px-4 py-2 text-sm transition ${
-                        inputs.include_autophagy
-                          ? "border-purple-400 bg-purple-50 text-purple-800 font-semibold"
-                          : "border-slate-200 text-slate-500"
-                      }`}
-                    >
-                      {inputs.include_autophagy ? "✓ Autophagy Tracking On" : "Autophagy Tracking Off"}
-                    </button>
-                  </div>
                 </div>
-              </div>
 
-              {/* Generate */}
-              <div className="flex justify-center">
-                <button
-                  onClick={handleGenerate}
-                  className="rounded-lg bg-navy-600 px-10 py-4 text-sm font-semibold text-white shadow-md hover:bg-navy-700 transition-colors"
-                >
-                  Generate 24-Hour Protocol
-                </button>
-              </div>
-            </motion.div>
-          ) : protocol ? (
-            <motion.div
-              key="result"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="space-y-8"
-            >
-              {/* Title */}
-              <div>
-                <h2 className="text-xl font-bold text-slate-900">{protocol.title}</h2>
-                <p className="mt-1 text-sm text-slate-600">{protocol.summary}</p>
-              </div>
+                {/* Generate */}
+                <div className="flex justify-center">
+                  <button
+                    onClick={handleGenerate}
+                    className="rounded-lg bg-navy-600 px-10 py-4 text-sm font-semibold text-white shadow-md hover:bg-navy-700 transition-colors"
+                  >
+                    Generate 24-Hour Protocol
+                  </button>
+                </div>
+              </motion.div>
+            ) : protocol ? (
+              <motion.div
+                key="result"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="space-y-8"
+              >
+                {/* Title */}
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900">{protocol.title}</h2>
+                  <p className="mt-1 text-sm text-slate-600">{protocol.summary}</p>
+                </div>
 
-              {/* Summary Cards */}
-              <ProtocolSummary protocol={protocol} />
+                {/* Summary Cards */}
+                <ProtocolSummary protocol={protocol} />
 
-              {/* Coverage */}
-              <CoverageChart coverage={protocol.pillar_coverage} />
+                {/* Timeline */}
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-800 mb-4">Your 24-Hour Timeline</h3>
+                  <TimelineView protocol={protocol} />
+                </div>
 
-              {/* Timeline */}
-              <div>
-                <h3 className="text-lg font-semibold text-slate-800 mb-4">Your 24-Hour Timeline</h3>
-                <TimelineView protocol={protocol} />
-              </div>
+                {/* Actions */}
+                <div className="flex justify-center gap-3">
+                  <button
+                    onClick={handleReset}
+                    className="rounded-lg border border-slate-300 px-6 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
+                  >
+                    ← Modify Inputs
+                  </button>
+                  <Link
+                    href="/fasting-protocol"
+                    className="rounded-lg bg-amber-500 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-amber-600 transition"
+                  >
+                    Open Fasting Timer →
+                  </Link>
+                </div>
 
-              {/* Actions */}
-              <div className="flex justify-center gap-3">
-                <button
-                  onClick={handleReset}
-                  className="rounded-lg border border-slate-300 px-6 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
-                >
-                  ← Modify Inputs
-                </button>
-                <Link
-                  href="/fasting-protocol"
-                  className="rounded-lg bg-amber-500 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-amber-600 transition"
-                >
-                  Open Fasting Timer →
-                </Link>
-              </div>
-
-              {/* Disclaimer */}
-              <p className="text-xs text-slate-400 text-center leading-relaxed max-w-lg mx-auto">
-                This synthesized protocol is for educational exploration only. Individual responses
-                vary. Consult a healthcare professional before making significant dietary or fasting changes.{" "}
-                <Link href="/disclaimer" className="underline hover:text-slate-600">Disclaimer →</Link>
-              </p>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
+                {/* Disclaimer */}
+                <p className="text-xs text-slate-400 text-center leading-relaxed max-w-lg mx-auto">
+                  This synthesized protocol is for educational exploration only. Individual responses
+                  vary. Consult a healthcare professional before making significant dietary or fasting changes.{" "}
+                  <Link href="/disclaimer" className="underline hover:text-slate-600">Disclaimer →</Link>
+                </p>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+        </ContentRailLayout>
       </div>
     </main>
   );

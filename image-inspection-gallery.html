@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Inspection Gallery</title>
+  <style>
+    :root {
+      --bg: #f5f1ea;
+      --panel: rgba(255, 252, 247, 0.92);
+      --ink: #2f362d;
+      --muted: #68725f;
+      --line: rgba(74, 86, 66, 0.16);
+      --shadow: 0 18px 50px rgba(55, 52, 40, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(199, 219, 203, 0.45), transparent 32%),
+        radial-gradient(circle at top right, rgba(231, 206, 214, 0.4), transparent 26%),
+        linear-gradient(180deg, #faf7f2 0%, var(--bg) 100%);
+    }
+
+    main {
+      width: min(1200px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 40px 0 56px;
+    }
+
+    header {
+      margin-bottom: 28px;
+      padding: 24px 26px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    figure {
+      margin: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #fff;
+      border: 1px solid rgba(74, 86, 66, 0.08);
+    }
+
+    figcaption {
+      padding-top: 12px;
+    }
+
+    .title {
+      display: block;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .path {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Produce Inspection Gallery</h1>
+      <p>This page samples recently regenerated produce images from the botanical-plate-cel run so the current style can be reviewed quickly. The selection below focuses on the most recent overwrites from the active batch.</p>
+    </header>
+
+    <section class="grid">
+      <figure>
+        <img src="flurish-nourish-purpose/apps/herbal/public/images/produce/parsnip_sketch.png" alt="Parsnip">
+        <figcaption><span class="title">Parsnip</span><span class="path">produce/parsnip_sketch.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="flurish-nourish-purpose/apps/herbal/public/images/produce/celeriac_sketch.png" alt="Celeriac">
+        <figcaption><span class="title">Celeriac</span><span class="path">produce/celeriac_sketch.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="flurish-nourish-purpose/apps/herbal/public/images/produce/rutabaga_sketch.png" alt="Rutabaga">
+        <figcaption><span class="title">Rutabaga</span><span class="path">produce/rutabaga_sketch.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="flurish-nourish-purpose/apps/herbal/public/images/produce/burdock_root_sketch.png" alt="Burdock Root">
+        <figcaption><span class="title">Burdock Root</span><span class="path">produce/burdock_root_sketch.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="flurish-nourish-purpose/apps/herbal/public/images/produce/daikon_sketch.png" alt="Daikon">
+        <figcaption><span class="title">Daikon</span><span class="path">produce/daikon_sketch.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="flurish-nourish-purpose/apps/herbal/public/images/produce/cassava_sketch.png" alt="Cassava">
+        <figcaption><span class="title">Cassava</span><span class="path">produce/cassava_sketch.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="flurish-nourish-purpose/apps/herbal/public/images/produce/cucumber_sketch.png" alt="Cucumber">
+        <figcaption><span class="title">Cucumber</span><span class="path">produce/cucumber_sketch.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="flurish-nourish-purpose/apps/herbal/public/images/produce/zucchini_sketch.png" alt="Zucchini">
+        <figcaption><span class="title">Zucchini</span><span class="path">produce/zucchini_sketch.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="flurish-nourish-purpose/apps/herbal/public/images/produce/pumpkin_sketch.png" alt="Pumpkin">
+        <figcaption><span class="title">Pumpkin</span><span class="path">produce/pumpkin_sketch.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="flurish-nourish-purpose/apps/herbal/public/images/produce/butternut_squash_sketch.png" alt="Butternut Squash">
+        <figcaption><span class="title">Butternut Squash</span><span class="path">produce/butternut_squash_sketch.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="flurish-nourish-purpose/apps/herbal/public/images/produce/chayote_sketch.png" alt="Chayote">
+        <figcaption><span class="title">Chayote</span><span class="path">produce/chayote_sketch.png</span></figcaption>
+      </figure>
+      <figure>
+        <img src="flurish-nourish-purpose/apps/herbal/public/images/produce/bitter_melon_sketch.png" alt="Bitter Melon">
+        <figcaption><span class="title">Bitter Melon</span><span class="path">produce/bitter_melon_sketch.png</span></figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

@@ -14,9 +14,10 @@ interface SearchResult {
 interface IngredientSearchProps {
   ingredients: Ingredient[];
   onResults: (results: Ingredient[]) => void;
+  actionSlot?: React.ReactNode;
 }
 
-export function IngredientSearch({ ingredients, onResults }: IngredientSearchProps) {
+export function IngredientSearch({ ingredients, onResults, actionSlot }: IngredientSearchProps) {
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<Ingredient[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -60,7 +61,8 @@ export function IngredientSearch({ ingredients, onResults }: IngredientSearchPro
 
   return (
     <div className="relative w-full max-w-xl mx-auto">
-      <div className="relative">
+      <div className="flex items-center gap-2">
+        <div className="relative flex-1">
         <svg
           className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
           xmlns="http://www.w3.org/2000/svg"
@@ -103,6 +105,8 @@ export function IngredientSearch({ ingredients, onResults }: IngredientSearchPro
             ✕
           </button>
         )}
+        </div>
+        {actionSlot ? <div className="shrink-0">{actionSlot}</div> : null}
       </div>
 
       {showSuggestions && suggestions.length > 0 && (

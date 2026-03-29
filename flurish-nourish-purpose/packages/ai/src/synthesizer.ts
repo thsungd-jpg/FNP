@@ -5,9 +5,7 @@ import type { SynthesisSection, ContraindicationFlag } from "./types";
 function getAnthropicClient(): Anthropic {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey || apiKey.includes("your-api-key")) {
-    throw new Error(
-      "ANTHROPIC_API_KEY is not configured. Set a valid key in .env.local"
-    );
+    throw new Error("Anthropic client is not configured");
   }
   return new Anthropic({ apiKey });
 }

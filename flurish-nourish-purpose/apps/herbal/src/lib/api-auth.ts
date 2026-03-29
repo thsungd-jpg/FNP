@@ -24,7 +24,10 @@ export async function authenticateApiRequest(request: NextRequest) {
     );
   }
 
-  const { allowed, remaining } = checkRateLimit(keyRecord.id, keyRecord.rate_limit);
+  const { allowed, remaining } = await checkRateLimit(
+    keyRecord.id,
+    keyRecord.rate_limit
+  );
   if (!allowed) {
     return NextResponse.json(
       { error: "Rate limit exceeded. Try again later." },

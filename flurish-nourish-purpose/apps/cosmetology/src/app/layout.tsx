@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
+import { Pacifico } from "next/font/google";
 import "@fnp/ui/globals.css";
-import { EditionNavigation, DisclaimerBanner } from "@fnp/ui";
+import { DisclaimerBanner, ViewModeProvider, ViewModeToggle, ScrollProgress } from "@fnp/ui";
+
+const pacifico = Pacifico({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-logo",
+});
 import { PageTransition } from "../components/page-transition";
+import { ActiveEditionNavigation } from "../components/active-edition-navigation";
 import { ThemeProviderWrapper } from "../components/theme-provider";
 import { NavThemeToggle } from "../components/nav-theme-toggle";
 import { NavSearch } from "../components/nav-search";
@@ -27,14 +36,14 @@ const siteUrl = process.env.NEXT_PUBLIC_COSMETOLOGY_URL ?? "http://localhost:300
 const cosmetologyLinks = [
   { label: "Home", href: "/" },
   { label: "Ingredients", href: "/ingredients" },
-  { label: "Formulator", href: "/formulator" },
+  { label: "Formulator", href: "/formulator", type: "tool" as const },
   { label: "Concern Database", href: "/concern-database" },
   { label: "Skin Intelligence", href: "/skin-intelligence" },
   { label: "Hair Intelligence", href: "/hair-intelligence" },
   { label: "Rituals", href: "/rituals" },
-  { label: "Collections", href: "/collections" },
+  { label: "Collections", href: "/collections", type: "protected" as const },
   { label: "Contribute", href: "/contribute" },
-  { label: "Pro", href: "/billing" },
+  { label: "Pro", href: "/billing", type: "protected" as const },
 ];
 
 export const metadata: Metadata = {
@@ -73,21 +82,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={pacifico.variable} suppressHydrationWarning>
       <body className="theme-cosmetology font-body antialiased">
         <ThemeProviderWrapper>
-          <WebVitals />
-          <div className="relative min-h-screen flex flex-col">
-            <EditionNavigation
-              activeEdition="cosmetology"
-              editionLinks={editionLinks}
-              links={cosmetologyLinks}
-              themeToggleSlot={<NavThemeToggle />}
-              searchSlot={<NavSearch />}
-            />
-            <PageTransition>{children}</PageTransition>
-            <DisclaimerBanner edition="cosmetology" />
-          </div>
+          <ViewModeProvider edition="cosmetology">
+            <WebVitals />
+            <ScrollProgress />
+            <div className="relative min-h-screen flex flex-col">
+              <ActiveEditionNavigation
+                activeEdition="cosmetology"
+                editionLinks={editionLinks}
+                links={cosmetologyLinks}
+                themeToggleSlot={<NavThemeToggle />}
+                viewModeSlot={<ViewModeToggle />}
+                searchSlot={<NavSearch />}
+              />
+              <PageTransition>{children}</PageTransition>
+              <DisclaimerBanner edition="cosmetology" />
+            </div>
+          </ViewModeProvider>
         </ThemeProviderWrapper>
       </body>
     </html>

@@ -8,8 +8,8 @@
 // ---------------------------------------------------------------------------
 export const typography = {
   fonts: {
-    heading: '"Georgia", "Times New Roman", serif',
-    body: '"Calibri", "Helvetica Neue", "Arial", sans-serif',
+    heading: '"Outfit", "Georgia", "Times New Roman", serif',
+    body: '"Inter", "Calibri", "Helvetica Neue", "Arial", sans-serif',
     mono: '"JetBrains Mono", "Fira Code", monospace',
   },
   sizes: {

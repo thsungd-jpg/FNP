@@ -3,6 +3,8 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { ContentRailLayout } from "@fnp/ui";
+import { formatMeasurementRange, formatSizeMeasurements } from "@fnp/utils";
 import {
   pralFoods,
   foodGroups,
@@ -28,6 +30,20 @@ const CATEGORY_LABELS: Record<PralCategory, string> = {
   "mildly-acid": "Mildly Acid",
   "strongly-acid": "Strongly Acid",
 };
+
+function buildPhysicalPreview(food: PralFood) {
+  const physical = food.physical_characteristics;
+  if (!physical) return "";
+
+  const parts = [
+    physical.shape.length > 0 ? `Shape: ${physical.shape.join(", ")}` : "",
+    physical.colors.length > 0 ? `Color: ${physical.colors.join(", ")}` : "",
+    physical.size && physical.size.length > 0 ? `Size: ${formatSizeMeasurements(physical.size)}` : "",
+    physical.weight_g ? `Weight: ${formatMeasurementRange(physical.weight_g)}` : "",
+  ].filter(Boolean);
+
+  return parts.join(" • ");
+}
 
 // ─── PRAL Gauge Component ────────────────────────────────────────
 function PralGauge({ value }: { value: number }) {
@@ -109,11 +125,16 @@ function FoodPicker({ onAdd }: { onAdd: (food: PralFood) => void }) {
             <button
               key={food.id}
               onClick={() => onAdd(food)}
-              className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-slate-50 transition group"
+              className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-slate-50 transition group"
             >
-              <div>
+              <div className="min-w-0 flex-1">
                 <span className="text-sm font-medium text-slate-800">{food.food_name}</span>
                 <span className="ml-2 text-xs text-slate-400">{food.food_group}</span>
+                {food.physical_characteristics && (
+                  <p className="mt-1 text-xs text-slate-500 leading-relaxed line-clamp-2">
+                    {buildPhysicalPreview(food)}
+                  </p>
+                )}
               </div>
               <div className="flex items-center gap-2">
                 <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${getPralColor(food.pral_per_serving ?? food.pral_value)}`}>
@@ -170,6 +191,11 @@ function MealList({
                 <div className="text-xs text-slate-400">
                   {item.food.serving_size_g}g per serving
                 </div>
+                {item.food.physical_characteristics && (
+                  <div className="mt-1 space-y-0.5 text-[11px] text-slate-500 leading-relaxed">
+                    <p>{buildPhysicalPreview(item.food)}</p>
+                  </div>
+                )}
               </div>
 
               {/* Servings control */}
@@ -279,17 +305,18 @@ export default function PralCalculatorPage() {
     setMealItems((prev) => prev.filter((_, i) => i !== index));
   }
 
+  const railContent = (
+    <div className="space-y-4">
+      <h2 className="text-sm font-semibold text-slate-800">Add Foods</h2>
+      <FoodPicker onAdd={addFood} />
+    </div>
+  );
+
   return (
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         {/* Header */}
         <div className="mb-8">
-          <Link
-            href="/"
-            className="text-sm text-navy-600 hover:text-navy-800 transition-colors mb-4 inline-block"
-          >
-            ← Home
-          </Link>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             PRAL Calculator
           </h1>
@@ -299,31 +326,32 @@ export default function PralCalculatorPage() {
           </p>
         </div>
 
-        {/* Gauge */}
-        <div className="mb-8 rounded-xl border border-slate-200 bg-white p-6">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-slate-700">Meal PRAL Score</h2>
-            {mealItems.length > 0 && (
-              <button
-                onClick={() => setMealItems([])}
-                className="text-xs text-slate-400 hover:text-red-500 transition"
-              >
-                Clear all
-              </button>
-            )}
+        <ContentRailLayout
+          rail={railContent}
+          railTitle="Food Picker"
+          railDescription="Search and add foods to your meal to calculate the PRAL score."
+          mobileTabLabel="Add Foods"
+          railAriaLabel="Food picker rail"
+          railInnerClassName="md:top-20"
+          contentClassName="space-y-8"
+        >
+          {/* Gauge */}
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-sm font-semibold text-slate-700">Meal PRAL Score</h2>
+              {mealItems.length > 0 && (
+                <button
+                  onClick={() => setMealItems([])}
+                  className="text-xs text-slate-400 hover:text-red-500 transition"
+                >
+                  Clear all
+                </button>
+              )}
+            </div>
+            <PralGauge value={mealPral} />
           </div>
-          <PralGauge value={mealPral} />
-        </div>
 
-        {/* Two-column layout */}
-        <div className="grid gap-6 lg:grid-cols-2">
-          {/* Left: Food picker */}
-          <div>
-            <h2 className="text-lg font-semibold text-slate-800 mb-3">Add Foods</h2>
-            <FoodPicker onAdd={addFood} />
-          </div>
-
-          {/* Right: Meal builder */}
+          {/* Meal builder */}
           <div>
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-lg font-semibold text-slate-800">
@@ -341,32 +369,31 @@ export default function PralCalculatorPage() {
               onRemove={removeItem}
             />
           </div>
-        </div>
 
-        {/* Nutrition breakdown */}
-        {mealItems.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-8"
-          >
-            <h2 className="text-lg font-semibold text-slate-800 mb-3">
-              PRAL Mineral Breakdown
-            </h2>
-            <NutritionSummary items={mealItems} />
+          {/* Nutrition breakdown */}
+          {mealItems.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <h2 className="text-lg font-semibold text-slate-800 mb-3">
+                PRAL Mineral Breakdown
+              </h2>
+              <NutritionSummary items={mealItems} />
 
-            {/* Explanation */}
-            <div className="mt-4 rounded-lg bg-slate-50 p-4 text-xs text-slate-500 leading-relaxed">
-              <strong>Formula:</strong> PRAL (mEq/day) = 0.49 × protein (g) + 0.037 × phosphorus (mg)
-              − 0.021 × potassium (mg) − 0.026 × calcium (mg) − 0.013 × magnesium (mg).
-              {" "}Potassium, magnesium, and calcium push alkaline; phosphorus and protein push acid.
-              {"  "}
-              <Link href="/evidence-framework" className="text-navy-600 hover:underline">
-                See our evidence framework →
-              </Link>
-            </div>
-          </motion.div>
-        )}
+              {/* Explanation */}
+              <div className="mt-4 rounded-lg bg-slate-50 p-4 text-xs text-slate-500 leading-relaxed">
+                <strong>Formula:</strong> PRAL (mEq/day) = 0.49 × protein (g) + 0.037 × phosphorus (mg)
+                − 0.021 × potassium (mg) − 0.026 × calcium (mg) − 0.013 × magnesium (mg).
+                {" "}Potassium, magnesium, and calcium push alkaline; phosphorus and protein push acid.
+                {"  "}
+                <Link href="/evidence-framework" className="text-navy-600 hover:underline">
+                  See our evidence framework →
+                </Link>
+              </div>
+            </motion.div>
+          )}
+        </ContentRailLayout>
       </div>
     </main>
   );

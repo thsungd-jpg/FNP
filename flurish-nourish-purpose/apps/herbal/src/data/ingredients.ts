@@ -1,4 +1,5 @@
 import type { Ingredient, HerbalIngredientData } from "@fnp/types";
+import { enrichIngredientPhysicalCharacteristics } from "@fnp/utils";
 
 import { expandedIngredients } from "./ingredient-expansion";
 
@@ -23,7 +24,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Carrageenan", description: "Natural thickening agent" }, { name: "Iodine", concentration: "47 mcg/g" }],
     benefits: ["Thyroid support", "Mucus membrane health", "Mineral replenishment", "Digestive coating"],
     contraindications: [{ description: "Excess iodine may affect thyroid medication", severity: "moderate" }],
-    editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
+    editions: ["herbal", "vitality"], status: "published", artwork_url: "/images/ingredients/sea_moss_sketch.png", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { iodine: 47, potassium: 63, calcium: 72 }, preparation_methods: [{ method: "Gel", instructions: "Soak in spring water 12–24 h, blend until smooth, refrigerate." }], quality_markers: ["Wild-harvested", "Sun-dried", "No pool-grown"] }
   },
   {
@@ -35,7 +36,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Inulin", description: "Prebiotic fiber" }, { name: "Arctigenin", description: "Lignan with anti-inflammatory properties" }],
     benefits: ["Blood purification", "Liver support", "Skin health", "Prebiotic fiber"],
     contraindications: [{ description: "May interact with blood thinners", severity: "moderate" }],
-    editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
+    editions: ["herbal"], status: "published", artwork_url: "/images/ingredients/burdock_root_sketch.png", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { fiber: 3.5, potassium: 308, iron: 0.8 }, preparation_methods: [{ method: "Decoction", instructions: "Simmer sliced root in water for 20 min." }, { method: "Tincture", instructions: "Macerate root in vodka 4–6 weeks." }], quality_markers: ["Organic", "Freshly dried"] }
   },
   {
@@ -47,7 +48,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Saponins", description: "Steroidal saponins with anti-inflammatory action" }, { name: "Flavonoids" }],
     benefits: ["Blood cleansing", "Hormonal balance", "Skin clarity", "Anti-inflammatory"],
     contraindications: [{ description: "May increase absorption of other medications", severity: "mild" }],
-    editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
+    editions: ["herbal"], artwork_url: "/images/ingredients/sarsaparilla_sketch.png", status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Decoction", instructions: "Boil root pieces 30 min, strain." }] }
   },
   {
@@ -59,7 +60,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Anthocyanins", description: "Potent antioxidant pigments" }, { name: "Vitamin C", concentration: "36 mg/100g" }],
     benefits: ["Immune support", "Antioxidant", "Cold & flu relief", "Anti-viral properties"],
     contraindications: [{ description: "Raw berries and leaves contain cyanogenic glycosides — must be cooked", severity: "severe" }],
-    editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
+    editions: ["herbal", "vitality"], status: "published", artwork_url: "/images/ingredients/elderberry_sketch.png", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { vitaminC: 36, fiber: 7, potassium: 280 }, preparation_methods: [{ method: "Syrup", instructions: "Simmer berries 45 min, strain, add raw honey." }], quality_markers: ["European cultivar", "Organic"] }
   },
   {
@@ -71,7 +72,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Taraxacin", description: "Bitter compound supporting digestion" }, { name: "Inulin", description: "Prebiotic fiber in root" }],
     benefits: ["Liver detoxification", "Kidney support", "Digestive aid", "Rich in vitamins A, C, K"],
     contraindications: [{ description: "May interact with lithium or diuretic medications", severity: "moderate" }],
-    editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
+    editions: ["herbal"], artwork_url: "/images/ingredients/dandelion_sketch.png", status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { vitaminA: 508, vitaminC: 35, vitaminK: 778 }, preparation_methods: [{ method: "Tea", instructions: "Steep fresh or dried leaves 10 min." }, { method: "Root Decoction", instructions: "Simmer dried root 15 min." }] }
   },
   {
@@ -83,7 +84,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Curcumin", description: "Primary bioactive curcuminoid" }, { name: "Turmerone", description: "Aromatic sesquiterpene" }],
     benefits: ["Anti-inflammatory", "Antioxidant", "Joint support", "Brain health", "Digestive aid"],
     contraindications: [{ description: "High doses may thin blood; caution with anticoagulants", severity: "moderate" }],
-    editions: ["herbal", "vitality", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
+    editions: ["herbal", "vitality", "cosmetology"], status: "published", artwork_url: "/images/ingredients/turmeric_sketch.png", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { iron: 41.4, manganese: 19.8, fiber: 22.7 }, preparation_methods: [{ method: "Golden Milk", instructions: "Simmer turmeric paste with coconut milk and black pepper." }, { method: "Tea", instructions: "Grate fresh root, steep 10 min with black pepper." }], quality_markers: ["High curcumin content (3%+)", "Organic"] }
   },
   {
@@ -95,7 +96,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Isothiocyanates", description: "Anti-inflammatory glucosinolate metabolites" }, { name: "Quercetin" }],
     benefits: ["Nutrient density", "Anti-inflammatory", "Blood sugar regulation", "Lactation support"],
     contraindications: [{ description: "Root bark may have toxic alkaloid spirochin — avoid root consumption", severity: "severe" }],
-    editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
+    editions: ["herbal", "vitality"], status: "published", artwork_url: "/images/ingredients/moringa_sketch.png", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { vitaminA: 378, calcium: 185, iron: 4, protein: 9.4 }, preparation_methods: [{ method: "Powder", instructions: "Add 1 tsp dried leaf powder to smoothies or water." }], quality_markers: ["Shade-dried leaves", "No stems"] }
   },
   {
@@ -107,6 +108,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Azadirachtin", description: "Bitter triterpenoid with insecticidal and medicinal properties" }, { name: "Nimbin" }],
     benefits: ["Skin health", "Blood purification", "Anti-parasitic", "Oral health", "Immune support"],
     contraindications: [{ description: "Not recommended during pregnancy or for children under 12", severity: "severe" }],
+    artwork_url: "/images/ingredients/neem_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep 5–7 dried leaves in hot water 10 min." }] }
   },
@@ -119,7 +121,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Withanolides", description: "Steroidal lactones responsible for adaptogenic effects" }],
     benefits: ["Stress reduction", "Sleep support", "Hormonal balance", "Cognitive function", "Muscle recovery"],
     contraindications: [{ description: "May interact with thyroid and immunosuppressant medications", severity: "moderate" }],
-    editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
+    editions: ["herbal", "vitality"], status: "published", artwork_url: "/images/ingredients/ashwagandha_sketch.png", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { iron: 3.3, alkaloids: 0.13 }, preparation_methods: [{ method: "Milk Decoction", instructions: "Simmer 1 tsp root powder in warm milk with honey." }, { method: "Capsule", instructions: "300–600 mg standardized extract daily." }], quality_markers: ["KSM-66 or Sensoril extract", "Root-only"] }
   },
   {
@@ -131,6 +133,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Fucoidan", description: "Sulfated polysaccharide with immune-modulating properties" }, { name: "Iodine", concentration: "600 mcg/g" }],
     benefits: ["Thyroid function", "Metabolic support", "Mineral-rich", "Joint health"],
     contraindications: [{ description: "Very high iodine — contraindicated in hyperthyroidism", severity: "severe" }],
+    artwork_url: "/images/ingredients/bladderwrack_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { iodine: 600, calcium: 150, magnesium: 300 }, preparation_methods: [{ method: "Capsule", instructions: "500 mg 1–2x daily with food." }] }
   },
@@ -145,7 +148,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Gingerols", description: "Pungent phenolic compounds with anti-inflammatory action" }, { name: "Shogaols" }],
     benefits: ["Nausea relief", "Anti-inflammatory", "Digestive aid", "Circulation booster"],
     contraindications: [{ description: "High doses may interact with anticoagulants", severity: "mild" }],
-    editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
+    editions: ["herbal", "vitality"], artwork_url: "/images/ingredients/ginger_sketch.png", status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { potassium: 415, magnesium: 43, vitaminB6: 0.16 }, preparation_methods: [{ method: "Tea", instructions: "Slice fresh ginger, steep in boiling water 10–15 min." }] }
   },
   {
@@ -157,6 +160,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Valerenic acid", description: "GABA receptor modulator" }, { name: "Isovaleric acid" }],
     benefits: ["Sleep support", "Anxiety relief", "Muscle relaxation", "Nervous system calming"],
     contraindications: [{ description: "May potentiate sedative medications and alcohol", severity: "moderate" }],
+    artwork_url: "/images/ingredients/valerian_root_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tincture", instructions: "30–60 drops before bed." }, { method: "Tea", instructions: "Steep 1 tsp dried root 15 min. Strong, earthy flavor." }] }
   },
@@ -169,6 +173,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Anthraquinones", description: "Mild laxative compounds" }, { name: "Tannins" }],
     benefits: ["Iron absorption", "Blood building", "Liver support", "Gentle laxative"],
     contraindications: [{ description: "Oxalates may aggravate kidney stones", severity: "moderate" }],
+    artwork_url: "/images/ingredients/yellow_dock_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { iron: 1.2, vitaminC: 26 }, preparation_methods: [{ method: "Decoction", instructions: "Simmer root 20 min." }, { method: "Syrup", instructions: "Combine decoction with blackstrap molasses." }] }
   },
@@ -181,6 +186,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Mucilage", description: "Demulcent polysaccharides that coat and soothe" }],
     benefits: ["Digestive soothing", "Respiratory support", "Throat coating", "Skin healing"],
     contraindications: [{ description: "May slow absorption of oral medications — take separately", severity: "mild" }],
+    artwork_url: "/images/ingredients/marshmallow_root_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Cold Infusion", instructions: "Soak root in cold water overnight for maximum mucilage." }] }
   },
@@ -193,6 +199,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Cascarosides", description: "Anthraquinone glycosides with laxative action" }],
     benefits: ["Colon cleansing", "Constipation relief", "Digestive rhythm", "Bile stimulation"],
     contraindications: [{ description: "Not for long-term use; may cause electrolyte imbalance", severity: "severe" }],
+    artwork_url: "/images/ingredients/cascara_sagrada_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep aged bark 10 min. Use short-term only." }] }
   },
@@ -205,6 +212,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Glycyrrhizin", description: "50× sweeter than sugar; anti-inflammatory and adrenal-modulating" }],
     benefits: ["Adrenal support", "Respiratory soothing", "Digestive healing", "Harmonizes herbal formulas"],
     contraindications: [{ description: "Prolonged use may raise blood pressure and lower potassium", severity: "severe" }],
+    artwork_url: "/images/ingredients/licorice_root_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep sliced root 15 min — naturally sweet." }] }
   },
@@ -217,6 +225,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Harpagoside", description: "Iridoid glycoside with analgesic properties" }],
     benefits: ["Joint pain relief", "Anti-inflammatory", "Digestive bitter", "Back pain support"],
     contraindications: [{ description: "Avoid with blood thinners, heart medications, and stomach ulcers", severity: "moderate" }],
+    artwork_url: "/images/ingredients/devils_claw_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Capsule", instructions: "600–1200 mg standardized extract daily." }] }
   },
@@ -229,6 +238,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Oxindole alkaloids", description: "Immune system modulators" }, { name: "Quinovic acid glycosides" }],
     benefits: ["Immune modulation", "Anti-inflammatory", "Digestive support", "Antioxidant"],
     contraindications: [{ description: "Avoid with immunosuppressant drugs and before surgery", severity: "moderate" }],
+    artwork_url: "/images/ingredients/cats_claw_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Inner Bark Tea", instructions: "Simmer inner bark 15–20 min." }] }
   },
@@ -241,6 +251,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "NDGA", description: "Nordihydroguaiaretic acid — potent antioxidant" }],
     benefits: ["Antioxidant", "Anti-parasitic", "Blood cleansing", "Skin support"],
     contraindications: [{ description: "Potential liver toxicity with prolonged internal use — approach with caution", severity: "severe" }],
+    artwork_url: "/images/ingredients/chaparral_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Small amounts of dried leaf steeped briefly. Short-term use only." }] }
   },
@@ -253,6 +264,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Lapachol", description: "Naphthoquinone with antimicrobial properties" }, { name: "Beta-lapachone" }],
     benefits: ["Anti-fungal", "Anti-candida", "Immune support", "Anti-parasitic"],
     contraindications: [{ description: "High doses may cause blood thinning", severity: "moderate" }],
+    artwork_url: "/images/ingredients/pau_darco_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Decoction", instructions: "Boil inner bark 20 min. Drink 2–3 cups daily for up to 2 weeks." }] }
   },
@@ -267,7 +279,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Eugenol", description: "Phenolic compound with anti-stress properties" }, { name: "Ursolic acid" }],
     benefits: ["Stress adaptation", "Respiratory health", "Blood sugar balance", "Immune tonic"],
     contraindications: [{ description: "May slow blood clotting; pause before surgery", severity: "mild" }],
-    editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
+    editions: ["herbal"], artwork_url: "/images/ingredients/holy_basil_sketch.png", status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep fresh or dried leaves 5–10 min." }] }
   },
   {
@@ -279,6 +291,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Rosavin", description: "Cinnamyl alcohol glycoside" }, { name: "Salidroside", description: "Adaptogenic phenylpropanoid" }],
     benefits: ["Mental clarity", "Physical endurance", "Stress resilience", "Fatigue reduction"],
     contraindications: [{ description: "May cause agitation in sensitive individuals; avoid late in the day", severity: "mild" }],
+    artwork_url: "/images/ingredients/rhodiola_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Capsule", instructions: "200–600 mg standardized extract in morning." }] }
   },
@@ -291,6 +304,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Chrysin", description: "Flavonoid with anxiolytic effects" }, { name: "Vitexin" }],
     benefits: ["Anxiety relief", "Sleep support", "Nervous system calming", "Muscle relaxation"],
     contraindications: [{ description: "May enhance sedative medications", severity: "mild" }],
+    artwork_url: "/images/ingredients/passionflower_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep aerial parts 10–15 min." }, { method: "Tincture", instructions: "30–60 drops before bed." }] }
   },
@@ -303,6 +317,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Rosmarinic acid", description: "Polyphenol with calming and antiviral properties" }, { name: "Citral" }],
     benefits: ["Calm & relaxation", "Digestive soothing", "Cold sore relief", "Cognitive support"],
     contraindications: [{ description: "May affect thyroid function in high doses", severity: "mild" }],
+    artwork_url: "/images/ingredients/lemon_balm_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep fresh leaves 5–7 min." }] }
   },
@@ -315,6 +330,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Baicalin", description: "Flavonoid glycoside with anxiolytic effects" }, { name: "Scutellarin" }],
     benefits: ["Nervous system tonic", "Anxiety relief", "Sleep support", "Muscle tension relief"],
     contraindications: [{ description: "Ensure correct species — Chinese skullcap is different", severity: "mild" }],
+    artwork_url: "/images/ingredients/skullcap_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tincture", instructions: "Fresh plant tincture is most potent. 30–60 drops as needed." }] }
   },
@@ -327,6 +343,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Schisandrin B", description: "Dibenzocyclooctadiene lignan with hepatoprotective effects" }],
     benefits: ["Liver protection", "Mental performance", "Adaptogenic", "Skin vitality", "Stamina"],
     contraindications: [{ description: "May increase the effects of liver-metabolized drugs", severity: "moderate" }],
+    artwork_url: "/images/ingredients/schisandra_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Crush 3–5 dried berries, steep 10 min." }] }
   },
@@ -339,6 +356,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Macamides", description: "Unique fatty acid amides found only in maca" }, { name: "Glucosinolates" }],
     benefits: ["Energy boost", "Hormonal balance", "Libido enhancement", "Mood support", "Stamina"],
     contraindications: [{ description: "Caution with hormone-sensitive conditions", severity: "mild" }],
+    artwork_url: "/images/ingredients/maca_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { vitaminC: 285, iron: 14.7, copper: 5.9 }, preparation_methods: [{ method: "Powder", instructions: "1–3 tsp gelatinized maca in smoothies. Start low." }], quality_markers: ["Gelatinized preferred for digestion", "Peruvian-grown"] }
   },
@@ -351,6 +369,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Astragaloside IV", description: "Saponin with telomere-protective effects" }, { name: "Polysaccharides" }],
     benefits: ["Immune strengthening", "Energy support", "Lung tonic", "Anti-aging", "Cardiovascular support"],
     contraindications: [{ description: "Avoid during acute infections; best as a tonic, not acute remedy", severity: "mild" }],
+    artwork_url: "/images/ingredients/astragalus_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Decoction", instructions: "Simmer sliced root in soup or broth 30+ min." }, { method: "Powder", instructions: "Add to smoothies or porridge." }] }
   },
@@ -363,6 +382,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Ganoderic acids", description: "Triterpenoids with anti-inflammatory and hepatoprotective effects" }, { name: "Beta-glucans", description: "Immune-modulating polysaccharides" }],
     benefits: ["Immune modulation", "Stress reduction", "Sleep quality", "Liver support", "Longevity tonic"],
     contraindications: [{ description: "May interact with blood thinners and immunosuppressants", severity: "moderate" }],
+    artwork_url: "/images/ingredients/reishi_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Decoction", instructions: "Simmer dried slices 1–2 hours." }, { method: "Dual Extract", instructions: "Hot water + alcohol extract for full spectrum." }] }
   },
@@ -375,6 +395,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Hericenones", description: "Stimulate nerve growth factor (NGF) production" }, { name: "Erinacines", description: "Cross the blood-brain barrier; promote neurogenesis" }],
     benefits: ["Cognitive enhancement", "Nerve regeneration", "Mood support", "Digestive health"],
     contraindications: [{ description: "Generally very safe; rare allergic reactions reported", severity: "mild" }],
+    artwork_url: "/images/ingredients/lions_mane_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Powder", instructions: "1–2 g daily in coffee, tea, or food." }, { method: "Sautéed", instructions: "Slice and cook like lobster — delicious and medicinal." }] }
   },
@@ -388,6 +409,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "GLA", description: "Gamma-linolenic acid — rare anti-inflammatory omega-6" }, { name: "Edestin", description: "Highly digestible plant protein" }],
     benefits: ["Complete protein", "Omega balance", "Skin health", "Heart health", "Anti-inflammatory"],
     contraindications: [{ description: "Generally very safe; no significant contraindications", severity: "mild" }],
+    artwork_url: "/images/ingredients/hemp_seed_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { protein: 31, omega3: 8.7, omega6: 27.4, iron: 7.9 }, preparation_methods: [{ method: "Raw", instructions: "Sprinkle hulled hearts on salads, smoothies, or porridge." }], quality_markers: ["Hulled (hearts)", "Cold-stored"] }
   },
@@ -399,6 +421,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Alpha-linolenic acid", description: "Plant-based omega-3 fatty acid" }, { name: "Secoisolariciresinol", description: "Lignan with phytoestrogenic activity" }],
     benefits: ["Omega-3 source", "Digestive regularity", "Hormonal balance", "Heart health"],
     contraindications: [{ description: "Must be ground for nutrient absorption; may interact with estrogen-sensitive conditions", severity: "mild" }],
+    artwork_url: "/images/ingredients/flaxseed_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { omega3: 22.8, fiber: 27.3, protein: 18.3 }, preparation_methods: [{ method: "Ground", instructions: "Grind fresh, add to smoothies, oatmeal, or baking." }] }
   },
@@ -411,6 +434,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Thymoquinone", description: "Potent antioxidant and anti-inflammatory" }, { name: "Thymohydroquinone" }],
     benefits: ["Immune support", "Anti-inflammatory", "Blood sugar regulation", "Respiratory support", "Liver protection"],
     contraindications: [{ description: "May enhance blood pressure medication effects", severity: "mild" }],
+    artwork_url: "/images/ingredients/black_seed_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Oil", instructions: "1 tsp cold-pressed oil daily, or in honey." }, { method: "Seeds", instructions: "Chew ½ tsp seeds or sprinkle on food." }], quality_markers: ["Cold-pressed", "Ethiopian or Turkish origin preferred"] }
   },
@@ -423,6 +447,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Alpha-linolenic acid", description: "Rich omega-3 source" }],
     benefits: ["Omega-3 source", "Hydration", "Endurance", "Fiber", "Protein"],
     contraindications: [{ description: "Always soak or consume with liquid — dry seeds may cause choking risk", severity: "mild" }],
+    artwork_url: "/images/ingredients/chia_seed_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { omega3: 17.5, fiber: 34.4, calcium: 631, protein: 16.5 }, preparation_methods: [{ method: "Chia Pudding", instructions: "Soak 3 tbsp in 1 cup plant milk overnight." }] }
   },
@@ -435,6 +460,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Phycocyanin", description: "Blue pigment protein with powerful anti-inflammatory action" }, { name: "Chlorophyll" }],
     benefits: ["Complete protein (60–70%)", "Detoxification", "Anti-inflammatory", "Energy", "Immune support"],
     contraindications: [{ description: "Source quality critical — may contain heavy metals if poorly sourced", severity: "moderate" }],
+    artwork_url: "/images/ingredients/spirulina_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { protein: 57, iron: 28.5, vitaminB12: 0, betaCarotene: 342 }, preparation_methods: [{ method: "Powder", instructions: "1 tsp in smoothies or juice. Start with ¼ tsp." }], quality_markers: ["Heavy-metal tested", "Hawaiian or organic preferred"] }
   },
@@ -446,6 +472,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Chlorella Growth Factor", description: "RNA/DNA complex that supports cellular repair" }, { name: "Chlorophyll" }],
     benefits: ["Heavy metal detox", "Immune support", "Digestive health", "Nutrient density"],
     contraindications: [{ description: "Broken cell wall form required for digestibility", severity: "mild" }],
+    artwork_url: "/images/ingredients/chlorella_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { protein: 58, iron: 130, chlorophyll: 2800 }, preparation_methods: [{ method: "Tablets/Powder", instructions: "3–5 g daily. Can cause detox symptoms initially." }], quality_markers: ["Broken cell wall", "Japanese or Taiwanese"] }
   },
@@ -457,6 +484,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Anthocyanins (Cyanidin-3-glucoside)", description: "Potent antioxidant pigments" }, { name: "Oleic acid" }],
     benefits: ["Antioxidant powerhouse", "Heart health", "Brain function", "Skin vitality"],
     contraindications: [{ description: "Generally safe; watch for added sugars in commercial products", severity: "mild" }],
+    artwork_url: "/images/ingredients/acai_berry_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Smoothie Bowl", instructions: "Blend frozen açaí packets with banana and toppings." }] }
   },
@@ -468,6 +496,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Vitamin C", concentration: "2,800 mg/100g" }, { name: "Ellagic acid" }],
     benefits: ["Vitamin C powerhouse", "Immune support", "Anti-inflammatory", "Mood support"],
     contraindications: [{ description: "Very sour; high vitamin C may cause digestive upset in excess", severity: "mild" }],
+    artwork_url: "/images/ingredients/camu_camu_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { vitaminC: 2800, potassium: 83.8, manganese: 2.1 }, preparation_methods: [{ method: "Powder", instructions: "½ tsp in juice or smoothies. Very tart." }] }
   },
@@ -480,6 +509,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Lycium barbarum polysaccharides", description: "Immune-modulating complex sugars" }, { name: "Zeaxanthin", description: "Carotenoid for eye health" }],
     benefits: ["Eye health", "Immune support", "Longevity tonic", "Antioxidant", "Liver nourishment"],
     contraindications: [{ description: "May interact with blood thinners and diabetes medication", severity: "moderate" }],
+    artwork_url: "/images/ingredients/goji_berry_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { vitaminA: 26822, vitaminC: 48.4, iron: 6.8 }, preparation_methods: [{ method: "Snack", instructions: "Eat dried berries as-is, or soak in hot water for tea." }] }
   },
@@ -492,6 +522,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Vitamin C", concentration: "300 mg/100g" }, { name: "Pectin", description: "Natural prebiotic fiber" }],
     benefits: ["Vitamin C", "Prebiotic fiber", "Energy support", "Skin health", "Electrolyte balance"],
     contraindications: [{ description: "Generally very safe", severity: "mild" }],
+    artwork_url: "/images/ingredients/baobab_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { vitaminC: 300, calcium: 293, potassium: 2270, fiber: 44 }, preparation_methods: [{ method: "Powder", instructions: "1–2 tbsp in water, juice, or smoothies." }] }
   },
@@ -506,6 +537,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Apigenin", description: "Flavonoid that binds GABA receptors" }, { name: "Bisabolol", description: "Anti-inflammatory sesquiterpene" }],
     benefits: ["Sleep support", "Digestive calming", "Anti-inflammatory", "Skin soothing"],
     contraindications: [{ description: "Rare allergy in people sensitive to ragweed family", severity: "mild" }],
+    artwork_url: "/images/ingredients/chamomile_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep flowers 5–10 min covered." }] }
   },
@@ -518,6 +550,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Anthocyanins (Delphinidin)", description: "Red pigments with cardiovascular benefits" }, { name: "Hibiscus acid" }],
     benefits: ["Blood pressure support", "Antioxidant", "Weight management", "Liver protection"],
     contraindications: [{ description: "May lower blood pressure too much with BP medications; avoid in pregnancy", severity: "moderate" }],
+    artwork_url: "/images/ingredients/hibiscus_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep dried calyces 5–10 min. Delicious hot or iced." }] }
   },
@@ -529,6 +562,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Menthol", description: "Cooling compound with antispasmodic effects" }, { name: "Rosmarinic acid" }],
     benefits: ["IBS symptom relief", "Headache relief", "Digestive aid", "Mental alertness", "Breath freshening"],
     contraindications: [{ description: "May worsen GERD; avoid in gallbladder disease", severity: "mild" }],
+    artwork_url: "/images/ingredients/peppermint_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep fresh or dried leaves 5–7 min." }] }
   },
@@ -541,6 +575,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Linalool", description: "Anxiolytic monoterpene alcohol" }, { name: "Linalyl acetate" }],
     benefits: ["Anxiety relief", "Sleep quality", "Skin healing", "Pain relief", "Calming"],
     contraindications: [{ description: "Essential oil should not be ingested in large amounts", severity: "mild" }],
+    artwork_url: "/images/ingredients/lavender_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep 1 tsp dried buds 5 min." }, { method: "Pillow Sachet", instructions: "Place dried buds in a cloth sachet near pillow." }] }
   },
@@ -553,6 +588,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Chlorophyll", description: "Green pigment rich in magnesium" }, { name: "Quercetin" }, { name: "Silicic acid" }],
     benefits: ["Mineral replenishment", "Allergy support", "Joint health", "Hair and skin nourishment", "Blood building"],
     contraindications: [{ description: "Fresh plant stings; may interact with blood pressure and diabetes medications", severity: "mild" }],
+    artwork_url: "/images/ingredients/nettle_leaf_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { iron: 1.6, calcium: 481, magnesium: 57, vitaminK: 498 }, preparation_methods: [{ method: "Long Infusion", instructions: "Steep 1 oz dried leaf in 1 qt boiling water 4+ hours." }] }
   },
@@ -564,6 +600,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Carnosic acid", description: "Neuroprotective diterpene" }, { name: "Rosmarinic acid", description: "Anti-inflammatory polyphenol" }],
     benefits: ["Memory and focus", "Circulation", "Antioxidant", "Hair growth", "Digestive support"],
     contraindications: [{ description: "Large medicinal doses may raise blood pressure", severity: "mild" }],
+    artwork_url: "/images/ingredients/rosemary_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep fresh sprigs 10 min." }, { method: "Hair Rinse", instructions: "Strong infusion as a final hair rinse." }] }
   },
@@ -576,6 +613,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Triterpenoids (Faradiol)", description: "Anti-inflammatory wound-healing compounds" }, { name: "Lutein" }],
     benefits: ["Skin healing", "Anti-inflammatory", "Lymphatic support", "Wound care", "Digestive soothing"],
     contraindications: [{ description: "Avoid during pregnancy; ragweed family allergy cross-reactivity", severity: "mild" }],
+    artwork_url: "/images/ingredients/calendula_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Infused Oil", instructions: "Pack dried flowers in olive oil, steep 4–6 weeks in sunlight." }] }
   },
@@ -588,6 +626,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Alkamides", description: "Immune-stimulating lipophilic compounds" }, { name: "Echinacoside" }],
     benefits: ["Acute immune boost", "Cold & flu support", "Lymphatic drainage", "Anti-inflammatory"],
     contraindications: [{ description: "Not recommended for autoimmune conditions; short-term use preferred", severity: "moderate" }],
+    artwork_url: "/images/ingredients/echinacea_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tincture", instructions: "1 mL every 2–3 hours at first sign of illness." }] }
   },
@@ -600,6 +639,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Berberine", description: "Antimicrobial isoquinoline alkaloid" }, { name: "Hydrastine" }],
     benefits: ["Anti-microbial", "Digestive health", "Mucosal membrane support", "Eye health"],
     contraindications: [{ description: "Not for long-term use; avoid in pregnancy; endangered — choose cultivated sources", severity: "severe" }],
+    artwork_url: "/images/ingredients/goldenseal_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tincture", instructions: "Short courses of 10–14 days." }], quality_markers: ["Cultivated, not wild-harvested", "United Plant Savers at-risk species"] }
   },
@@ -612,6 +652,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Chamazulene", description: "Anti-inflammatory blue compound formed during distillation" }, { name: "Achilleine" }],
     benefits: ["Wound healing", "Fever management", "Digestive bitter", "Menstrual regulation", "Circulatory tonic"],
     contraindications: [{ description: "Avoid in pregnancy; ragweed allergy cross-reactivity", severity: "moderate" }],
+    artwork_url: "/images/ingredients/yarrow_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep aerial parts (flowers + leaves) 10 min." }] }
   },
@@ -625,6 +666,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Lauric acid", description: "Antimicrobial MCT comprising ~50% of coconut oil" }, { name: "Caprylic acid" }],
     benefits: ["Antimicrobial", "Quick energy (MCTs)", "Skin moisturizer", "Oil pulling for oral health"],
     contraindications: [{ description: "High in saturated fat; moderation advised for cardiovascular risk", severity: "mild" }],
+    artwork_url: "/images/ingredients/coconut_oil_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Oil Pulling", instructions: "Swish 1 tbsp in mouth 15–20 min on empty stomach." }], quality_markers: ["Virgin, cold-pressed", "Organic"] }
   },
@@ -636,6 +678,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Thymoquinone", description: "Primary bioactive — anti-inflammatory, antioxidant, immune-modulating" }],
     benefits: ["Immune support", "Anti-inflammatory", "Respiratory health", "Blood sugar balance"],
     contraindications: [{ description: "May enhance effects of blood thinners", severity: "mild" }],
+    artwork_url: "/images/ingredients/black_seed_oil_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Oral", instructions: "1 tsp daily straight or mixed with honey." }], quality_markers: ["Cold-pressed", "Ethiopian origin preferred", "Dark glass bottle"] }
   },
@@ -647,6 +690,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Ricinoleic acid", description: "Unique 18-carbon fatty acid with anti-inflammatory properties" }],
     benefits: ["Lymphatic drainage", "Anti-inflammatory", "Skin healing", "Hair growth", "Constipation relief"],
     contraindications: [{ description: "Internal use requires caution; strong laxative. Castor beans are toxic — only use pressed oil.", severity: "severe" }],
+    artwork_url: "/images/ingredients/castor_oil_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Castor Pack", instructions: "Soak flannel in oil, place over abdomen, apply heat 45–60 min." }], quality_markers: ["Hexane-free", "Cold-pressed", "Organic"] }
   },
@@ -658,6 +702,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Azadirachtin", description: "Insecticidal compound effective against pests" }, { name: "Nimbidin", description: "Anti-inflammatory" }],
     benefits: ["Skin infections", "Scalp health", "Anti-fungal", "Insect repellent", "Acne"],
     contraindications: [{ description: "Strong internal toxicity — for external use only; not for children", severity: "severe" }],
+    artwork_url: "/images/ingredients/neem_oil_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Topical Dilution", instructions: "Dilute with carrier oil before applying to skin." }] }
   },
@@ -669,6 +714,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Eucalyptol (1,8-cineole)", description: "Monoterpene oxide with expectorant and antimicrobial properties" }],
     benefits: ["Respiratory clearing", "Antimicrobial", "Pain relief", "Mental clarity"],
     contraindications: [{ description: "Essential oil toxic if ingested; not for children under 6", severity: "severe" }],
+    artwork_url: "/images/ingredients/eucalyptus_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Steam Inhalation", instructions: "Add 3–5 drops essential oil to bowl of hot water, inhale with towel over head." }] }
   },
@@ -681,6 +727,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Terpinen-4-ol", description: "Primary antimicrobial component" }],
     benefits: ["Antimicrobial", "Acne treatment", "Fungal infections", "Wound care", "Oral health"],
     contraindications: [{ description: "For external use only; toxic if ingested. Dilute before skin application.", severity: "severe" }],
+    artwork_url: "/images/ingredients/tea_tree_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Topical", instructions: "Dilute 1–2 drops in carrier oil for skin." }] }
   },
@@ -693,6 +740,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Boswellic acids", description: "Pentacyclic triterpenes with potent anti-inflammatory action" }],
     benefits: ["Anti-inflammatory", "Joint support", "Anxiety reduction", "Skin rejuvenation", "Respiratory support"],
     contraindications: [{ description: "Generally safe; may interact with anti-inflammatory drugs", severity: "mild" }],
+    artwork_url: "/images/ingredients/frankincense_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Resin", instructions: "Chew small pieces of food-grade resin." }, { method: "Capsule", instructions: "Boswellia serrata extract 300–500 mg 3×/day." }] }
   },
@@ -705,6 +753,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Terpenoids (Furanoeudesma-1,3-diene)", description: "Analgesic and antimicrobial" }, { name: "Sesquiterpenes" }],
     benefits: ["Oral health", "Antimicrobial", "Anti-inflammatory", "Wound healing", "Respiratory support"],
     contraindications: [{ description: "Avoid in pregnancy; may lower blood sugar", severity: "moderate" }],
+    artwork_url: "/images/ingredients/myrrh_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Mouthwash", instructions: "Add 2–3 drops tincture to water for gargling." }] }
   },
@@ -717,6 +766,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Acemannan", description: "Polysaccharide with immune-modulating and wound-healing properties" }, { name: "Aloin", description: "Anthraquinone laxative in latex (outer leaf)" }],
     benefits: ["Burn healing", "Skin hydration", "Digestive soothing", "Immune support"],
     contraindications: [{ description: "Aloe latex (yellow part) is a strong laxative — use gel only unless guided", severity: "moderate" }],
+    artwork_url: "/images/ingredients/aloe_vera_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Gel", instructions: "Fillet fresh leaf, scoop inner gel. Apply topically or blend into juice." }] }
   },
@@ -729,6 +779,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Hamamelitannin", description: "Astringent tannin" }, { name: "Gallic acid" }],
     benefits: ["Skin toning", "Hemorrhoid relief", "Anti-inflammatory", "Acne management", "Astringent"],
     contraindications: [{ description: "Commercial distilled versions may contain alcohol; check labels", severity: "mild" }],
+    artwork_url: "/images/ingredients/witch_hazel_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Topical", instructions: "Apply alcohol-free extract with cotton pad." }] }
   },
@@ -743,6 +794,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "L-DOPA", concentration: "3.1–6.1%", description: "Direct precursor to dopamine" }],
     benefits: ["Dopamine support", "Mood elevation", "Male fertility", "Muscle growth", "Stress adaptation"],
     contraindications: [{ description: "Interacts with MAOIs and Parkinson's medications (levodopa)", severity: "severe" }],
+    artwork_url: "/images/ingredients/mucuna_pruriens_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Powder", instructions: "½–1 tsp extract powder in warm milk or smoothie." }] }
   },
@@ -755,6 +807,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Shatavarin", description: "Steroidal saponin with adaptogenic properties" }, { name: "Racemosol" }],
     benefits: ["Female reproductive health", "Lactation support", "Digestive soothing", "Adaptogenic", "Immune support"],
     contraindications: [{ description: "Avoid with estrogen-sensitive conditions", severity: "moderate" }],
+    artwork_url: "/images/ingredients/shatavari_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Milk Decoction", instructions: "1 tsp powder simmered in milk with cardamom and honey." }] }
   },
@@ -767,6 +820,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Gallic acid" }, { name: "Chebulinic acid" }, { name: "Ellagic acid" }],
     benefits: ["Digestive regulation", "Gentle detox", "Antioxidant", "Eye health", "Rejuvenation"],
     contraindications: [{ description: "May cause loose stools initially; reduce dose", severity: "mild" }],
+    artwork_url: "/images/ingredients/triphala_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Powder", instructions: "½ tsp in warm water before bed." }] }
   },
@@ -779,6 +833,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Berberine" }, { name: "Tinosporin" }, { name: "Giloin" }],
     benefits: ["Immune modulation", "Fever management", "Liver protection", "Anti-inflammatory", "Blood sugar balance"],
     contraindications: [{ description: "May lower blood sugar; caution with diabetes medications", severity: "mild" }],
+    artwork_url: "/images/ingredients/guduchi_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Juice", instructions: "Blend fresh stem with water, strain." }, { method: "Powder", instructions: "1 tsp in warm water 2×/day." }] }
   },
@@ -791,6 +846,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Emodin", description: "Anthraquinone with laxative and hepatoprotective effects" }, { name: "Stilbene glycoside" }],
     benefits: ["Hair pigmentation", "Longevity tonic", "Liver and kidney nourishment", "Blood building"],
     contraindications: [{ description: "Must be properly prepared (processed form). Raw form is hepatotoxic.", severity: "severe" }],
+    artwork_url: "/images/ingredients/he_shou_wu_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Prepared Extract", instructions: "Only use zhi (processed) form. Decoct or take as extract." }], quality_markers: ["Prepared (zhi) form only", "Never raw"] }
   },
@@ -803,6 +859,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Betulinic acid", description: "Derived from birch trees — anti-tumor triterpenoid" }, { name: "Melanin", description: "DNA-protective pigment" }],
     benefits: ["Antioxidant powerhouse", "Immune support", "Anti-inflammatory", "Skin health", "Blood sugar balance"],
     contraindications: [{ description: "May interact with blood thinners and insulin", severity: "moderate" }],
+    artwork_url: "/images/ingredients/chaga_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Simmer chunks or powder in water 15–20 min." }], quality_markers: ["Wild-harvested from birch", "Not cultivated on grain"] }
   },
@@ -815,6 +872,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Cordycepin", description: "Adenosine analog with anti-fatigue and anti-tumor effects" }, { name: "Beta-glucans" }],
     benefits: ["Athletic performance", "Energy production", "Respiratory capacity", "Libido", "Immune support"],
     contraindications: [{ description: "May interact with immunosuppressants; avoid with bleeding disorders", severity: "moderate" }],
+    artwork_url: "/images/ingredients/cordyceps_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Powder", instructions: "1–3 g in coffee or smoothies. Best taken in morning." }], quality_markers: ["C. militaris (cultivated) preferred over wild C. sinensis", "Fruiting body extract"] }
   },
@@ -827,6 +885,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "PSK (Krestin)", description: "Protein-bound polysaccharide approved as cancer adjunct in Japan" }, { name: "PSP" }],
     benefits: ["Immune modulation", "Cancer support (adjunct)", "Gut health", "Antioxidant"],
     contraindications: [{ description: "Consult oncologist if combining with cancer treatment", severity: "moderate" }],
+    artwork_url: "/images/ingredients/turkey_tail_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Simmer dried mushroom 1–2 hours." }, { method: "Powder", instructions: "2–3 g dual extract daily." }] }
   },
@@ -839,6 +898,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Fulvic acid", description: "Natural chelator that enhances mineral absorption" }, { name: "Dibenzo-alpha-pyrones" }],
     benefits: ["Energy and stamina", "Mineral absorption", "Testosterone support", "Anti-aging", "Cognitive function"],
     contraindications: [{ description: "Source quality critical — heavy metal contamination risk with unpurified forms", severity: "severe" }],
+    artwork_url: "/images/ingredients/shilajit_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Resin", instructions: "Pea-sized portion dissolved in warm water or milk." }], quality_markers: ["Lab-tested for heavy metals", "Purified resin form"] }
   },
@@ -850,6 +910,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Porous carbon", description: "Massive surface area (~3,000 m²/g) adsorbs chemicals and toxins" }],
     benefits: ["Toxin binding", "Gas and bloating relief", "Teeth whitening", "Water filtration"],
     contraindications: [{ description: "Adsorbs medications and nutrients — take 2+ hours away from other substances", severity: "severe" }],
+    artwork_url: "/images/ingredients/activated_charcoal_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Capsule", instructions: "1–2 capsules as needed for gas or after potential toxin exposure." }] }
   },
@@ -863,6 +924,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Cinnamaldehyde", description: "Antimicrobial and glucose-sensitizing compound" }, { name: "Proanthocyanidins" }],
     benefits: ["Blood sugar regulation", "Antimicrobial", "Anti-inflammatory", "Warming circulation", "Brain function"],
     contraindications: [{ description: "Cassia cinnamon (not Ceylon) contains coumarin — hepatotoxic in excess", severity: "moderate" }],
+    artwork_url: "/images/ingredients/cinnamon_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep 1 Ceylon cinnamon stick in hot water 10 min." }], quality_markers: ["Ceylon (true) cinnamon, not Cassia", "Light tan color, thin bark"] }
   },
@@ -874,6 +936,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Eugenol", description: "Phenolic compound with anesthetic and antimicrobial action" }],
     benefits: ["Dental pain relief", "Antimicrobial", "Anti-parasitic", "Digestive aid", "Antioxidant"],
     contraindications: [{ description: "Eugenol in large amounts can be hepatotoxic; clove oil very concentrated", severity: "moderate" }],
+    artwork_url: "/images/ingredients/clove_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Chewing", instructions: "Chew one whole clove for toothache relief." }, { method: "Tea", instructions: "Steep 3–4 cloves in hot water 10 min." }] }
   },
@@ -885,6 +948,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Carvacrol", description: "Monoterpenoid phenol with broad antimicrobial spectrum" }, { name: "Thymol" }],
     benefits: ["Antimicrobial", "Anti-fungal", "Respiratory support", "Parasite support", "Immune boost"],
     contraindications: [{ description: "Oil is very potent — always dilute. May interact with blood thinners.", severity: "moderate" }],
+    artwork_url: "/images/ingredients/oregano_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Oil (diluted)", instructions: "2–3 drops in capsule or under tongue with carrier oil." }], quality_markers: ["Minimum 70% carvacrol", "Mediterranean origin"] }
   },
@@ -896,6 +960,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Piperine", description: "Alkaloid that enhances bioavailability of curcumin by 2,000%" }],
     benefits: ["Bioavailability enhancer", "Digestive stimulant", "Antioxidant", "Thermogenic"],
     contraindications: [{ description: "May increase absorption of medications — check drug interactions", severity: "mild" }],
+    artwork_url: "/images/ingredients/black_pepper_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Culinary", instructions: "Add freshly ground pepper to turmeric preparations." }] }
   },
@@ -908,6 +973,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "4-Hydroxyisoleucine", description: "Amino acid that stimulates insulin secretion" }, { name: "Diosgenin", description: "Steroidal saponin" }],
     benefits: ["Blood sugar regulation", "Lactation support", "Testosterone support", "Digestive aid"],
     contraindications: [{ description: "May lower blood sugar; caution with diabetes medications", severity: "moderate" }],
+    artwork_url: "/images/ingredients/fenugreek_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { fiber: 24.6, protein: 23, iron: 33.5 }, preparation_methods: [{ method: "Soaked Seeds", instructions: "Soak 1 tbsp overnight, eat seeds and drink water in morning." }] }
   },
@@ -919,6 +985,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Capsaicin", description: "Vanilloid compound with pain-relieving and metabolic effects" }],
     benefits: ["Circulation booster", "Pain relief", "Metabolism boost", "Stops bleeding", "Herb catalyst"],
     contraindications: [{ description: "Can irritate sensitive stomachs; avoid with gastric ulcers", severity: "moderate" }],
+    artwork_url: "/images/ingredients/cayenne_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Capsule", instructions: "One capsule with meals to aid circulation." }, { method: "Tonic", instructions: "Pinch in warm lemon water." }] }
   },
@@ -930,6 +997,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "1,8-Cineole", description: "Cooling compound shared with eucalyptus" }, { name: "Alpha-terpinyl acetate" }],
     benefits: ["Digestive support", "Breath freshening", "Detoxification", "Anti-nausea"],
     contraindications: [{ description: "Generally safe at culinary doses", severity: "mild" }],
+    artwork_url: "/images/ingredients/cardamom_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Chewing", instructions: "Chew whole pods after meals." }, { method: "Tea", instructions: "Crush pods and steep in chai." }] }
   },
@@ -941,6 +1009,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Anethole", description: "Sweet aromatic compound with estrogenic and carminative properties" }],
     benefits: ["Gas & bloating relief", "Digestive support", "Breath freshening", "Lactation support"],
     contraindications: [{ description: "Large amounts may have estrogenic effects", severity: "mild" }],
+    artwork_url: "/images/ingredients/fennel_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Crush 1 tsp seeds, steep 10 min." }] }
   },
@@ -952,6 +1021,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Shikimic acid", description: "Precursor to oseltamivir (Tamiflu)" }, { name: "Anethole" }],
     benefits: ["Anti-viral potential", "Digestive aid", "Respiratory support", "Antimicrobial"],
     contraindications: [{ description: "Ensure true star anise (Illicium verum), not toxic Japanese star anise (I. anisatum)", severity: "severe" }],
+    artwork_url: "/images/ingredients/star_anise_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep 2–3 whole stars in hot water 10 min." }] }
   },
@@ -963,6 +1033,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Crocin", description: "Carotenoid responsible for color and antidepressant effects" }, { name: "Safranal" }],
     benefits: ["Mood support (antidepressant)", "Eye health", "Antioxidant", "Memory enhancement", "PMS relief"],
     contraindications: [{ description: "Toxic in large amounts (>5g); avoid in pregnancy in medicinal doses", severity: "moderate" }],
+    artwork_url: "/images/ingredients/saffron_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Infusion", instructions: "Steep a pinch of threads in warm water 15 min before adding to food." }], quality_markers: ["Iranian or Spanish Grade I", "Deep red threads, no yellow"] }
   },
@@ -976,6 +1047,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Chlorophyll", description: "Structurally similar to hemoglobin; supports blood health" }, { name: "Super oxide dismutase (SOD)" }],
     benefits: ["Blood building", "Detoxification", "Alkalizing", "Immune support", "Energy"],
     contraindications: [{ description: "May cause nausea initially; start with small amounts. Gluten-free (no seed proteins).", severity: "mild" }],
+    artwork_url: "/images/ingredients/wheatgrass_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Juice", instructions: "Juice fresh-grown wheatgrass. 1–2 oz shots." }] }
   },
@@ -987,6 +1059,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Superoxide dismutase (SOD)", description: "Powerful antioxidant enzyme" }, { name: "Saponarin" }],
     benefits: ["Alkalizing", "Enzyme-rich", "Sleep quality", "Antioxidant", "Skin health"],
     contraindications: [{ description: "Generally very safe; may interact with blood thinners", severity: "mild" }],
+    artwork_url: "/images/ingredients/barley_grass_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Powder", instructions: "1–2 tsp in water or juice." }] }
   },
@@ -999,6 +1072,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Silymarin", description: "Complex of flavonolignans (silybin A/B, silychristin, silydianin)" }],
     benefits: ["Liver protection", "Liver regeneration", "Antioxidant", "Detoxification support", "Hangover recovery"],
     contraindications: [{ description: "May interact with liver-metabolized medications (CYP450)", severity: "moderate" }],
+    artwork_url: "/images/ingredients/milk_thistle_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Capsule", instructions: "200–400 mg silymarin standardized extract daily." }, { method: "Seed", instructions: "Grind seeds and add to food or smoothies." }] }
   },
@@ -1010,6 +1084,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Montmorillonite", description: "Layered silicate clay with strong adsorptive properties" }],
     benefits: ["Heavy metal binding", "Skin purifying", "Digestive cleansing", "Oral health"],
     contraindications: [{ description: "Take away from medications; ensure food-grade quality. Never use metal utensils.", severity: "moderate" }],
+    artwork_url: "/images/ingredients/bentonite_clay_sketch.png",
     editions: ["herbal", "cosmetology"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Internal", instructions: "1 tsp in water, stir with wooden/plastic spoon." }, { method: "Face Mask", instructions: "Mix with water or apple cider vinegar to paste; apply 15 min." }], quality_markers: ["Food-grade", "Lab-tested for lead"] }
   },
@@ -1021,6 +1096,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Amorphous silica", description: "85% silicon dioxide from diatom fossils" }],
     benefits: ["Parasite cleansing", "Silica for hair/nails", "Digestive scrubbing", "Heavy metal binding"],
     contraindications: [{ description: "ONLY food-grade — pool-grade is toxic. May cause constipation if inadequate water.", severity: "severe" }],
+    artwork_url: "/images/ingredients/diatomaceous_earth_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Water", instructions: "1 tbsp food-grade in full glass of water. Morning on empty stomach." }], quality_markers: ["Food-grade ONLY", "OMRI listed"] }
   },
@@ -1032,6 +1108,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Arabinoxylan mucilage", description: "Soluble fiber that absorbs water and expands" }],
     benefits: ["Constipation relief", "Cholesterol reduction", "Blood sugar moderation", "Colon health"],
     contraindications: [{ description: "Must be taken with ample water — can cause obstruction if dry", severity: "moderate" }],
+    artwork_url: "/images/ingredients/psyllium_husk_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { fiber: 71 }, preparation_methods: [{ method: "Water", instructions: "1 tsp in full glass of water, stir and drink immediately." }] }
   },
@@ -1044,6 +1121,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Mucilage polysaccharides", description: "Demulcent coating that soothes irritated tissues" }],
     benefits: ["Sore throat relief", "Digestive coating", "IBS support", "Acid reflux soothing"],
     contraindications: [{ description: "May slow medication absorption — take separately", severity: "mild" }],
+    artwork_url: "/images/ingredients/slippery_elm_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Mix 1–2 tsp powder in warm water to form gruel." }], quality_markers: ["Sustainably sourced — tree is at-risk"] }
   },
@@ -1055,6 +1133,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Agar", description: "Gelatinous polysaccharide" }, { name: "Minerals", description: "Broad spectrum trace minerals" }],
     benefits: ["Mineral-rich", "Gel-forming", "Thyroid support", "Digestive coating"],
     contraindications: [{ description: "Iodine content may affect thyroid medications", severity: "moderate" }],
+    artwork_url: "/images/ingredients/irish_moss_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Gel", instructions: "Soak in lime water 24h, blend smooth, refrigerate." }] }
   },
@@ -1066,6 +1145,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Iodine", concentration: "1,500 mcg/g" }, { name: "Alginate", description: "Binds heavy metals in the gut" }],
     benefits: ["Thyroid support", "Mineral density", "Heavy metal binding", "Metabolic support"],
     contraindications: [{ description: "Very high iodine — monitor intake carefully with thyroid conditions", severity: "severe" }],
+    artwork_url: "/images/ingredients/kelp_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { iodine: 1500, calcium: 168, magnesium: 121 }, preparation_methods: [{ method: "Powder/Capsule", instructions: "Small amounts — typically 150–300 mcg iodine equivalent." }] }
   },
@@ -1077,6 +1157,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Iron (bioavailable)", description: "Higher absorption than most plant iron sources" }, { name: "Potassium" }],
     benefits: ["Iron source", "Thyroid support", "Savory flavor", "Mineral-rich"],
     contraindications: [{ description: "Contains iodine — caution with thyroid conditions", severity: "mild" }],
+    artwork_url: "/images/ingredients/dulse_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { nutrients: { iron: 1.6, potassium: 6340, magnesium: 220 }, preparation_methods: [{ method: "Snack", instructions: "Eat dried flakes as-is or pan-fry for 'bacon' texture." }] }
   },
@@ -1091,6 +1172,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Fatty acids (Lauric, Oleic)", description: "Inhibit 5-alpha reductase (DHT conversion)" }],
     benefits: ["Prostate health", "Urinary flow", "Hormonal balance (DHT)", "Hair loss support"],
     contraindications: [{ description: "May interact with hormone therapies", severity: "moderate" }],
+    artwork_url: "/images/ingredients/saw_palmetto_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Capsule", instructions: "320 mg standardized extract daily." }] }
   },
@@ -1103,6 +1185,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Diterpenes (Rotundifuran)", description: "Dopamine agonists that regulate prolactin" }],
     benefits: ["Menstrual regularity", "PMS relief", "Hormone balance", "Fertility support"],
     contraindications: [{ description: "Avoid with hormonal birth control or hormone-sensitive conditions", severity: "moderate" }],
+    artwork_url: "/images/ingredients/vitex_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Capsule", instructions: "400 mg standardized extract each morning." }] }
   },
@@ -1114,6 +1197,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Isoflavones (Biochanin A, Formononetin)", description: "Phytoestrogens with gentle hormone-modulating effects" }],
     benefits: ["Menopause support", "Blood cleansing", "Lymphatic drainage", "Skin health", "Bone support"],
     contraindications: [{ description: "Phytoestrogens — avoid with estrogen-sensitive cancers", severity: "moderate" }],
+    artwork_url: "/images/ingredients/red_clover_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep dried flower heads 15 min." }] }
   },
@@ -1126,6 +1210,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Ligustilide", description: "Phthalide with antispasmodic and blood-moving action" }, { name: "Ferulic acid" }],
     benefits: ["Blood building", "Menstrual regulation", "Pain relief", "Circulatory support"],
     contraindications: [{ description: "Blood-moving — avoid with heavy menstruation and blood thinners", severity: "moderate" }],
+    artwork_url: "/images/ingredients/dong_quai_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Decoction", instructions: "Simmer sliced root in soup or tea 20–30 min." }] }
   },
@@ -1138,6 +1223,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "OPCs (Oligomeric proanthocyanidins)", description: "Powerful cardiovascular antioxidants" }, { name: "Vitexin" }],
     benefits: ["Heart tonic", "Blood pressure regulation", "Cholesterol support", "Anxiety with heart palpitations"],
     contraindications: [{ description: "May interact with heart medications — consult cardiologist", severity: "moderate" }],
+    artwork_url: "/images/ingredients/hawthorn_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep berries, leaves, or flowers 15 min." }, { method: "Tincture", instructions: "Berry + flower tincture 2–4 mL daily." }] }
   },
@@ -1149,6 +1235,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Oleuropein", description: "Secoiridoid with broad antimicrobial and antioxidant action" }],
     benefits: ["Anti-viral", "Blood pressure support", "Antioxidant", "Immune boost", "Blood sugar balance"],
     contraindications: [{ description: "May enhance effects of blood pressure and diabetes medications", severity: "mild" }],
+    artwork_url: "/images/ingredients/olive_leaf_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep dried leaves 10–15 min." }, { method: "Extract", instructions: "500 mg standardized oleuropein extract daily." }] }
   },
@@ -1161,6 +1248,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "EGCG", description: "Epigallocatechin gallate — potent catechin antioxidant" }, { name: "L-Theanine", description: "Amino acid promoting calm alertness" }],
     benefits: ["Antioxidant", "Metabolism boost", "Cognitive function", "Longevity", "Cancer prevention research"],
     contraindications: [{ description: "Contains caffeine; may interact with blood thinners", severity: "mild" }],
+    artwork_url: "/images/ingredients/green_tea_sketch.png",
     editions: ["herbal", "vitality"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep in 175°F water 2–3 min. Do not use boiling water." }], quality_markers: ["Japanese (matcha, sencha) or Chinese (Dragon Well)"] }
   },
@@ -1173,6 +1261,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Aspalathin", description: "Unique flavonoid found only in rooibos — antidiabetic and antioxidant" }, { name: "Nothofagin" }],
     benefits: ["Caffeine-free", "Blood sugar support", "Antioxidant", "Bone health", "Skin health"],
     contraindications: [{ description: "Generally very safe; rare reports of estrogenic activity in large amounts", severity: "mild" }],
+    artwork_url: "/images/ingredients/rooibos_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Tea", instructions: "Steep 5–10 min. Delicious hot or iced." }] }
   },
@@ -1185,6 +1274,7 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Caffeine (Mateine)", description: "Smoother stimulant release than coffee" }, { name: "Theobromine" }, { name: "Chlorogenic acid" }],
     benefits: ["Clean energy", "Mental clarity", "Antioxidant-rich", "Weight management", "Social ritual"],
     contraindications: [{ description: "Contains caffeine; very hot consumption linked to esophageal cancer risk", severity: "moderate" }],
+    artwork_url: "/images/ingredients/yerba_mate_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Traditional Mate", instructions: "Fill gourd ¾ with yerba, insert bombilla, add 160°F water." }] }
   },
@@ -1197,11 +1287,12 @@ export const ingredients: HerbalIngredient[] = [
     compounds: [{ name: "Annonacin", description: "Acetogenin with anti-tumor activity in vitro" }, { name: "Vitamin C", concentration: "20 mg/100g" }],
     benefits: ["Anti-inflammatory", "Immune support", "Sleep aid", "Parasite support", "Antioxidant"],
     contraindications: [{ description: "High consumption of seeds and bark may be neurotoxic; leaf tea is safer", severity: "severe" }],
+    artwork_url: "/images/ingredients/soursop_sketch.png",
     editions: ["herbal"], status: "published", created_at: "2025-01-01", updated_at: "2025-01-01",
     herbal: { preparation_methods: [{ method: "Leaf Tea", instructions: "Steep 5–7 dried leaves in boiling water 10 min." }, { method: "Fruit", instructions: "Eat fresh fruit or blend into juice." }], quality_markers: ["Wild-grown preferred", "Avoid seeds and bark"] }
   },
   ...expandedIngredients,
-];
+].map((ingredient) => enrichIngredientPhysicalCharacteristics(ingredient as HerbalIngredient));
 
 // ---------------------------------------------------------------------------
 // Quick-access helpers

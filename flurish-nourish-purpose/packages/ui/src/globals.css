@@ -25,8 +25,8 @@
     --radius: 0.5rem;
 
     /* Typography */
-    --font-heading: "Georgia", "Times New Roman", serif;
-    --font-body: "Calibri", "Helvetica Neue", "Arial", sans-serif;
+    --font-heading: "Outfit", "Georgia", "Times New Roman", serif;
+    --font-body: "Inter", "Calibri", "Helvetica Neue", "Arial", sans-serif;
   }
 
   .dark {
@@ -175,9 +175,29 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-body);
+    /* Organic paper texture noise overlay */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-blend-mode: multiply;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .readable-text-glow :is(h1, h2, h3, h4, h5, h6, p, span, strong, label, a, button) {
+    text-shadow:
+      0 0 20px rgba(255, 255, 255, 0.96),
+      0 0 10px rgba(255, 255, 255, 0.88),
+      0 1px 2px rgba(17, 44, 32, 0.18);
+  }
+
+  .dark .readable-text-glow :is(h1, h2, h3, h4, h5, h6, p, span, strong, label, a, button),
+  .dark.readable-text-glow :is(h1, h2, h3, h4, h5, h6, p, span, strong, label, a, button) {
+    text-shadow:
+      0 0 18px rgba(0, 0, 0, 0.55),
+      0 0 8px rgba(0, 0, 0, 0.45),
+      0 1px 2px rgba(0, 0, 0, 0.38);
   }
 }

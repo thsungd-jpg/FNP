@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef } from "react";
 import { initSearch, search as fuseSearch } from "@fnp/search";
-import { Input, Badge, ScrollArea } from "@fnp/ui";
+import { Input, Badge, ScrollArea, CategoryIcon } from "@fnp/ui";
 import type { HerbalIngredient } from "../../data/ingredients";
 import { categories } from "../../data/ingredients";
 
@@ -12,19 +12,6 @@ interface IngredientPickerProps {
   onSelect: (ingredient: HerbalIngredient) => void;
   maxSelections: number;
 }
-
-const CATEGORY_ICONS: Record<string, string> = {
-  herb: "🌿",
-  fruit: "🍇",
-  vegetable: "🥬",
-  root: "🫚",
-  seed: "🌰",
-  fungus: "🍄",
-  mineral: "💎",
-  superfood: "⚡",
-  oil: "🫒",
-  extract: "💧",
-};
 
 export function IngredientPicker({
   ingredients,
@@ -124,7 +111,7 @@ export function IngredientPicker({
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1
               ${activeCategory === cat ? "bg-herbal-600 text-white" : "bg-muted text-muted-foreground hover:bg-herbal-100"}`}
           >
-            <span>{CATEGORY_ICONS[cat] ?? "🌱"}</span>
+            <CategoryIcon category={cat} className="size-3.5" />
             <span className="capitalize">{cat.replace("_", " ")}</span>
           </button>
         ))}
@@ -151,8 +138,8 @@ export function IngredientPicker({
                   }`}
               >
                 {/* Icon */}
-                <span className="text-2xl mt-0.5 flex-shrink-0">
-                  {CATEGORY_ICONS[ingredient.category] ?? "🌱"}
+                <span className="text-herbal-600 dark:text-herbal-400 mt-0.5 flex-shrink-0">
+                  <CategoryIcon category={ingredient.category} className="size-6" />
                 </span>
 
                 {/* Content */}
@@ -189,7 +176,7 @@ export function IngredientPicker({
                 {/* pH badge */}
                 {ingredient.ph_value && (
                   <span className="flex-shrink-0 text-[10px] font-mono text-muted-foreground bg-muted rounded px-1.5 py-0.5">
-                    pH {ingredient.ph_value}
+                    pH {ingredient.ph_value.toFixed(1)}
                   </span>
                 )}
               </button>

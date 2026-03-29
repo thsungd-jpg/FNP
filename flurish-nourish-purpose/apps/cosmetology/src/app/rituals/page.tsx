@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@fnp/ui";
 import { ingredients } from "../../data/ingredients";
 import Link from "next/link";
 
@@ -104,6 +105,7 @@ export default function RitualsPage() {
 
   return (
     <main className="mx-auto w-full max-w-5xl px-6 py-12">
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Rituals" }]} className="mb-6" />
       {/* Header */}
       <div className="mb-10">
         <h1 className="font-heading text-4xl font-bold tracking-tight text-foreground">

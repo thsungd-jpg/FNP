@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge, Card, CardContent } from "@fnp/ui";
+import { Badge, Breadcrumbs, Card, CardContent, CategoryIcon } from "@fnp/ui";
+import { Droplets, Droplet, Sprout, Leaf, Waves, Link2, Pipette, Zap, ShieldCheck, type LucideIcon } from "lucide-react";
 import {
   getIngredientsByHairType,
   hairTypes,
-  categoryEmoji,
   type CosmetologyIngredient,
 } from "../../data/ingredients";
 
@@ -16,69 +16,69 @@ export const metadata: Metadata = {
 
 // ─── Hair type metadata ──────────────────────────────────────────
 
-const HAIR_TYPE_INFO: Record<string, { emoji: string; label: string; description: string; focus: string[] }> = {
+const HAIR_TYPE_INFO: Record<string, { icon: LucideIcon; label: string; description: string; focus: string[] }> = {
   dry: {
-    emoji: "🌵",
+    icon: Droplets,
     label: "Dry Hair",
     description: "Lacking moisture and natural oils. Requires deep conditioning, humectants, and sealing oils to restore hydration and prevent breakage.",
     focus: ["Deep conditioning", "Humectant-rich", "Sealing oils"],
   },
   oily: {
-    emoji: "💦",
+    icon: Droplet,
     label: "Oily Hair",
     description: "Excess scalp sebum production. Benefits from lightweight, clarifying ingredients that balance oil without over-stripping.",
     focus: ["Scalp balance", "Lightweight oils", "Clarifying actives"],
   },
   fine: {
-    emoji: "🪶",
+    icon: Sprout,
     label: "Fine Hair",
     description: "Thin strand diameter, easily weighed down. Needs volumizing, lightweight ingredients that add body without buildup.",
     focus: ["Volumizing", "No-buildup", "Lightweight conditioning"],
   },
   thick: {
-    emoji: "🧶",
+    icon: Leaf,
     label: "Thick Hair",
     description: "Dense strand structure that can handle richer formulations. Benefits from heavier butters and oils for smoothing and taming.",
     focus: ["Rich emollients", "Smoothing", "Frizz control"],
   },
   curly: {
-    emoji: "🌀",
+    icon: Waves,
     label: "Curly Hair",
     description: "Naturally textured with curl pattern. Requires moisture retention, definition, and anti-frizz ingredients. Avoid sulfates and drying alcohols.",
     focus: ["Moisture retention", "Curl definition", "Anti-frizz"],
   },
   straight: {
-    emoji: "➖",
+    icon: Link2,
     label: "Straight Hair",
     description: "Lacks natural texture. Benefits from lightweight conditioning and volumizing ingredients to prevent flat, limp results.",
     focus: ["Lightweight conditioning", "Volume", "Shine"],
   },
   color_treated: {
-    emoji: "🎨",
+    icon: Pipette,
     label: "Color-Treated Hair",
     description: "Chemically processed hair with altered cuticle structure. Needs gentle, sulfate-free care with UV protection and bond-repair ingredients.",
     focus: ["Bond repair", "UV protection", "Color preservation"],
   },
   damaged: {
-    emoji: "⚡",
+    icon: Zap,
     label: "Damaged Hair",
     description: "Compromised cuticle from heat, chemical, or mechanical stress. Requires protein-rich, restorative ingredients for structural repair.",
     focus: ["Protein repair", "Cuticle sealing", "Deep restoration"],
   },
   normal: {
-    emoji: "✨",
+    icon: Zap,
     label: "Normal Hair",
     description: "Healthy, well-balanced hair. Focus on maintenance, protection, and prevention with versatile botanical ingredients.",
     focus: ["Maintenance", "Protective care", "Versatile botanicals"],
   },
   low_porosity: {
-    emoji: "🛡️",
+    icon: ShieldCheck,
     label: "Low Porosity",
     description: "Tightly sealed cuticle that resists moisture absorption. Benefits from lightweight, heat-activated, and humectant-based ingredients.",
     focus: ["Lightweight penetration", "Heat-activated care", "Humectants"],
   },
   high_porosity: {
-    emoji: "🧽",
+    icon: Waves,
     label: "High Porosity",
     description: "Open cuticle that absorbs and loses moisture quickly. Needs sealing butters, proteins, and layered moisture-lock techniques.",
     focus: ["Sealing butters", "Protein fillers", "Moisture lock"],
@@ -98,7 +98,9 @@ function IngredientCard({ ingredient }: { ingredient: CosmetologyIngredient }) {
       <Card className="h-full hover:shadow-md transition-shadow cursor-pointer border-champagne-100 dark:border-champagne-900/30">
         <CardContent className="p-4">
           <div className="flex items-start gap-2">
-            <span className="text-lg">{categoryEmoji[ingredient.category] ?? "💇"}</span>
+            <span className="text-lg text-plum-600 dark:text-plum-400">
+              <CategoryIcon category={ingredient.category} className="size-5" />
+            </span>
             <div className="min-w-0">
               <h3 className="text-sm font-semibold text-plum-800 dark:text-plum-200 truncate">
                 {ingredient.name_common}
@@ -134,12 +136,10 @@ export default function HairIntelligencePage() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-champagne-50/50 to-white dark:from-slate-950 dark:to-slate-900">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <Link
-          href="/"
-          className="text-sm text-plum-600 hover:text-plum-800 dark:text-plum-300 transition-colors mb-6 inline-block"
-        >
-          ← Home
-        </Link>
+        <Breadcrumbs
+          items={[{ label: "Home", href: "/" }, { label: "Hair Intelligence" }]}
+          className="mb-6"
+        />
 
         <h1 className="text-3xl font-bold tracking-tight text-plum-900 dark:text-plum-100 sm:text-4xl">
           Hair Intelligence
@@ -160,7 +160,7 @@ export default function HairIntelligencePage() {
               <section key={hairType} id={hairType}>
                 <div className="mb-4">
                   <h2 className="text-xl font-bold text-plum-800 dark:text-plum-200 flex items-center gap-2">
-                    <span>{info?.emoji ?? "💇"}</span>
+                    {info && <info.icon className="size-5 text-champagne-600 dark:text-champagne-400" />}
                     {info?.label ?? formatLabel(hairType)}
                   </h2>
                   {info && (
@@ -211,7 +211,7 @@ export default function HairIntelligencePage() {
                 href={`#${t}`}
                 className="rounded-lg border border-champagne-200 dark:border-champagne-800 px-3 py-1.5 text-xs text-champagne-700 dark:text-champagne-300 hover:bg-champagne-50 dark:hover:bg-champagne-900/20 transition"
               >
-                {HAIR_TYPE_INFO[t]?.emoji ?? "💇"} {HAIR_TYPE_INFO[t]?.label ?? formatLabel(t)}
+                {(() => { const I = HAIR_TYPE_INFO[t]?.icon; return I ? <I className="size-3.5 inline mr-1" /> : null; })()} {HAIR_TYPE_INFO[t]?.label ?? formatLabel(t)}
               </a>
             ))}
           </div>

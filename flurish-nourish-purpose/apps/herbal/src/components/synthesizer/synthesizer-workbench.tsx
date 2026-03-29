@@ -1,13 +1,14 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import type { HerbalIngredient } from "../../data/ingredients";
 import { IngredientPicker } from "./ingredient-picker";
 import { SelectionTray } from "./selection-tray";
 import { LivePreview } from "./live-preview";
 import { SynthesisOutputCard } from "./synthesis-output-card";
 import { useSynthesizer } from "../../hooks/use-synthesizer";
-import { Button } from "@fnp/ui";
+import { Button, useLocalStorage } from "@fnp/ui";
+import { Microscope, Pipette, Utensils, BarChart3, type LucideIcon } from "lucide-react";
 
 interface SynthesizerWorkbenchProps {
   ingredients: HerbalIngredient[];
@@ -16,19 +17,30 @@ interface SynthesizerWorkbenchProps {
 const MAX_INGREDIENTS = 6;
 const MIN_INGREDIENTS = 2;
 
-const OUTPUT_PREFERENCES = [
-  { value: "synergy_analysis", label: "Synergy Analysis", icon: "🔬" },
-  { value: "remedy_protocol", label: "Remedy Protocol", icon: "💊" },
-  { value: "recipe", label: "Recipe / Preparation", icon: "🫖" },
-  { value: "comprehensive", label: "Comprehensive Report", icon: "📋" },
+const OUTPUT_PREFERENCES: { value: string; label: string; icon: LucideIcon }[] = [
+  { value: "synergy_analysis", label: "Synergy Analysis", icon: Microscope },
+  { value: "remedy_protocol", label: "Remedy Protocol", icon: Pipette },
+  { value: "recipe", label: "Recipe / Preparation", icon: Utensils },
+  { value: "comprehensive", label: "Comprehensive Report", icon: BarChart3 },
 ];
 
 export function SynthesizerWorkbench({ ingredients }: SynthesizerWorkbenchProps) {
+  const [persistedIds, setPersistedIds] = useLocalStorage<string[]>("fnp:herbal-synth:selected", []);
   const [selected, setSelected] = useState<HerbalIngredient[]>([]);
-  const [outputPreference, setOutputPreference] = useState("comprehensive");
+  const [outputPreference, setOutputPreference] = useLocalStorage<string>("fnp:herbal-synth:output", "comprehensive");
   const { result, isLoading, error, synthesize, reset } = useSynthesizer({
     edition: "herbal",
   });
+
+  // Rehydrate selected ingredients from persisted IDs on mount
+  useEffect(() => {
+    if (persistedIds.length > 0 && selected.length === 0) {
+      const rehydrated = persistedIds
+        .map((id) => ingredients.find((i) => i.id === id))
+        .filter((i): i is HerbalIngredient => i !== undefined);
+      if (rehydrated.length > 0) setSelected(rehydrated);
+    }
+  }, [persistedIds, ingredients]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const canSynthesize =
     selected.length >= MIN_INGREDIENTS && selected.length <= MAX_INGREDIENTS;
@@ -36,18 +48,26 @@ export function SynthesizerWorkbench({ ingredients }: SynthesizerWorkbenchProps)
   const handleSelect = (ingredient: HerbalIngredient) => {
     if (selected.length >= MAX_INGREDIENTS) return;
     if (selected.find((s) => s.id === ingredient.id)) return;
-    setSelected((prev) => [...prev, ingredient]);
-    // Reset previous result when selection changes
+    setSelected((prev) => {
+      const next = [...prev, ingredient];
+      setPersistedIds(next.map((i) => i.id));
+      return next;
+    });
     if (result) reset();
   };
 
   const handleRemove = (ingredientId: string) => {
-    setSelected((prev) => prev.filter((s) => s.id !== ingredientId));
+    setSelected((prev) => {
+      const next = prev.filter((s) => s.id !== ingredientId);
+      setPersistedIds(next.map((i) => i.id));
+      return next;
+    });
     if (result) reset();
   };
 
   const handleClear = () => {
     setSelected([]);
+    setPersistedIds([]);
     reset();
   };
 
@@ -134,7 +154,7 @@ export function SynthesizerWorkbench({ ingredients }: SynthesizerWorkbenchProps)
                         : "border-border hover:border-herbal-300 hover:bg-herbal-50/50 text-muted-foreground"
                     }`}
                 >
-                  <span>{pref.icon}</span>
+                  <pref.icon className="size-4" />
                   <span>{pref.label}</span>
                 </button>
               ))}

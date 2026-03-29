@@ -53,7 +53,7 @@ export function SelectionTray({ selected, onRemove, onClear, max }: SelectionTra
             </span>
             {ingredient.ph_value && (
               <Badge variant="outline" className="text-[9px] px-1 py-0 ml-0.5">
-                pH {ingredient.ph_value}
+                pH {ingredient.ph_value.toFixed(1)}
               </Badge>
             )}
             <button

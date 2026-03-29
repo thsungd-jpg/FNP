@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback, useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   Button,
+  Breadcrumbs,
   Input,
   Card,
   CardContent,
@@ -12,10 +13,11 @@ import {
   TabsList,
   TabsTrigger,
   TabsContent,
+  useLocalStorage,
+  CategoryIcon,
 } from "@fnp/ui";
 import {
   ingredients as allIngredients,
-  categoryEmoji,
   type CosmetologyIngredient,
 } from "../../data/ingredients";
 import {
@@ -82,9 +84,9 @@ export default function FormulatorPage() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [selected, setSelected] = useState<SelectedIngredient[]>([]);
+  const [selected, setSelected] = useLocalStorage<SelectedIngredient[]>("fnp:formulator:selected", []);
   const [searchQuery, setSearchQuery] = useState("");
-  const [batchSize, setBatchSize] = useState(100);
+  const [batchSize, setBatchSize] = useLocalStorage<number>("fnp:formulator:batch-size", 100);
   const [result, setResult] = useState<FormulationResult | null>(null);
   const [activePreset, setActivePreset] = useState<FormulationPreset | null>(null);
   const [showPresets, setShowPresets] = useState(false);
@@ -103,6 +105,14 @@ export default function FormulatorPage() {
     },
     [pathname, router, searchParams]
   );
+
+  const resetFormulator = useCallback(() => {
+    setSelected([]);
+    setBatchSize(100);
+    setResult(null);
+    setActivePreset(null);
+    updatePresetParam(null);
+  }, [setSelected, setBatchSize, updatePresetParam]);
 
   const loadPreset = useCallback(
     (preset: FormulationPreset, syncUrl = true) => {
@@ -194,6 +204,7 @@ export default function FormulatorPage() {
 
   return (
     <main className="flex-1 px-6 py-10 max-w-7xl mx-auto w-full">
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Formulator" }]} className="mb-6" />
       {/* Header */}
       <div className="text-center mb-10 space-y-3">
         <h1 className="font-heading text-4xl md:text-5xl font-bold text-plum-800 dark:text-plum-200">
@@ -287,8 +298,8 @@ export default function FormulatorPage() {
                         : "cursor-pointer hover:border-plum-300 hover:bg-plum-50/50 dark:hover:bg-plum-900/20 border-border"
                     }`}
                 >
-                  <span className="text-xl shrink-0">
-                    {categoryEmoji[ingredient.category] ?? "🧴"}
+                  <span className="text-xl shrink-0 text-plum-600 dark:text-plum-400">
+                    <CategoryIcon category={ingredient.category} className="size-5" />
                   </span>
                   <div className="min-w-0">
                     <p className="font-medium truncate">
@@ -351,8 +362,8 @@ export default function FormulatorPage() {
                     key={ingredient.id}
                     className="flex items-center gap-3 px-4 py-3"
                   >
-                    <span className="text-lg shrink-0">
-                      {categoryEmoji[ingredient.category] ?? "🧴"}
+                    <span className="text-lg shrink-0 text-plum-600 dark:text-plum-400">
+                      <CategoryIcon category={ingredient.category} className="size-5" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium truncate">
@@ -438,14 +449,25 @@ export default function FormulatorPage() {
               </div>
 
               {/* Analyze button */}
-              <Button
-                size="lg"
-                onClick={handleAnalyze}
-                disabled={selected.length === 0}
-                className="w-full h-14 rounded-xl font-heading font-semibold text-base"
-              >
-                Analyze Formulation
-              </Button>
+              <div className="flex gap-2">
+                <Button
+                  size="lg"
+                  onClick={handleAnalyze}
+                  disabled={selected.length === 0}
+                  className="flex-1 h-14 rounded-xl font-heading font-semibold text-base"
+                >
+                  Analyze Formulation
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  onClick={resetFormulator}
+                  disabled={selected.length === 0}
+                  className="h-14 rounded-xl px-4"
+                >
+                  Reset
+                </Button>
+              </div>
             </div>
           )}
 
@@ -670,8 +692,8 @@ function FormulationResultPanel({
                     className="flex items-center justify-between py-2 text-sm"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span>
-                        {categoryEmoji[entry.ingredient.category] ?? "🧴"}
+                      <span className="text-plum-600 dark:text-plum-400">
+                        <CategoryIcon category={entry.ingredient.category} className="size-4" />
                       </span>
                       <span className="truncate">
                         {entry.ingredient.name_common}

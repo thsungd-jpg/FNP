@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge, Card, CardContent } from "@fnp/ui";
+import { Badge, Breadcrumbs, Card, CardContent, CategoryIcon, SkinTypeIcon, skinTypeIcons } from "@fnp/ui";
+import { Droplets, Droplet, Waves, Flower2, Zap, CircleDot, type LucideIcon } from "lucide-react";
 import {
   getIngredientsBySkinType,
   skinTypes,
-  categoryEmoji,
   type CosmetologyIngredient,
 } from "../../data/ingredients";
 
@@ -16,45 +16,45 @@ export const metadata: Metadata = {
 
 // ─── Skin type metadata ──────────────────────────────────────────
 
-const SKIN_TYPE_INFO: Record<string, { emoji: string; label: string; description: string; focus: string[] }> = {
+const SKIN_TYPE_INFO: Record<string, { icon: LucideIcon; label: string; description: string; focus: string[] }> = {
   dry: {
-    emoji: "🏜️",
+    icon: Droplets,
     label: "Dry Skin",
     description: "Lacks natural sebum production. Needs rich emollients, occlusives, and humectants to restore barrier function and prevent transepidermal water loss (TEWL).",
     focus: ["Barrier repair", "Occlusive protection", "Humectant layering"],
   },
   oily: {
-    emoji: "💧",
+    icon: Droplet,
     label: "Oily Skin",
     description: "Overactive sebaceous glands producing excess sebum. Benefits from lightweight, non-comedogenic ingredients that regulate oil production without stripping.",
     focus: ["Sebum regulation", "Non-comedogenic oils", "Clay absorption"],
   },
   combination: {
-    emoji: "⚖️",
+    icon: Waves,
     label: "Combination Skin",
     description: "Mix of oily T-zone and dry cheeks. Requires balanced formulations — lightweight moisture with targeted treatment.",
     focus: ["Zone-specific treatment", "Balanced hydration", "Adaptogenic oils"],
   },
   sensitive: {
-    emoji: "🌸",
+    icon: Flower2,
     label: "Sensitive Skin",
     description: "Reactive skin prone to redness, irritation, and inflammation. Requires gentle, anti-inflammatory ingredients with minimal sensitization potential.",
     focus: ["Anti-inflammatory", "Barrier support", "Fragrance-free formulation"],
   },
   normal: {
-    emoji: "✨",
+    icon: Zap,
     label: "Normal Skin",
     description: "Well-balanced sebum production and hydration. Can tolerate a wide range of ingredients — focus on maintenance and prevention.",
     focus: ["Antioxidant protection", "Collagen support", "UV defense"],
   },
   mature: {
-    emoji: "🌹",
+    icon: Flower2,
     label: "Mature Skin",
     description: "Age-related changes: reduced collagen, elastin loss, slower cell turnover. Benefits from regenerative, firming, and deeply nourishing ingredients.",
     focus: ["Collagen stimulation", "Cell turnover", "Deep nourishment"],
   },
   acne_prone: {
-    emoji: "🔴",
+    icon: CircleDot,
     label: "Acne-Prone Skin",
     description: "Prone to breakouts from excess sebum, bacteria, and inflammation. Requires non-comedogenic (rating ≤1), antibacterial, and anti-inflammatory ingredients.",
     focus: ["Comedogenic rating ≤1", "Antibacterial", "Pore-clearing"],
@@ -74,7 +74,9 @@ function IngredientCard({ ingredient }: { ingredient: CosmetologyIngredient }) {
       <Card className="h-full hover:shadow-md transition-shadow cursor-pointer border-rose-100 dark:border-rose-900/30">
         <CardContent className="p-4">
           <div className="flex items-start gap-2">
-            <span className="text-lg">{categoryEmoji[ingredient.category] ?? "🧴"}</span>
+            <span className="text-lg text-plum-600 dark:text-plum-400">
+              <CategoryIcon category={ingredient.category} className="size-5" />
+            </span>
             <div className="min-w-0">
               <h3 className="text-sm font-semibold text-plum-800 dark:text-plum-200 truncate">
                 {ingredient.name_common}
@@ -124,12 +126,10 @@ export default function SkinIntelligencePage() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-rose-50/50 to-white dark:from-slate-950 dark:to-slate-900">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <Link
-          href="/"
-          className="text-sm text-plum-600 hover:text-plum-800 dark:text-plum-300 transition-colors mb-6 inline-block"
-        >
-          ← Home
-        </Link>
+        <Breadcrumbs
+          items={[{ label: "Home", href: "/" }, { label: "Skin Intelligence" }]}
+          className="mb-6"
+        />
 
         <h1 className="text-3xl font-bold tracking-tight text-plum-900 dark:text-plum-100 sm:text-4xl">
           Skin Intelligence
@@ -150,7 +150,7 @@ export default function SkinIntelligencePage() {
               <section key={skinType} id={skinType}>
                 <div className="mb-4">
                   <h2 className="text-xl font-bold text-plum-800 dark:text-plum-200 flex items-center gap-2">
-                    <span>{info?.emoji ?? "🧴"}</span>
+                    {info && <info.icon className="size-5 text-rose-600 dark:text-rose-400" />}
                     {info?.label ?? formatLabel(skinType)}
                   </h2>
                   {info && (
@@ -201,7 +201,7 @@ export default function SkinIntelligencePage() {
                 href={`#${t}`}
                 className="rounded-lg border border-rose-200 dark:border-rose-800 px-3 py-1.5 text-xs text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition"
               >
-                {SKIN_TYPE_INFO[t]?.emoji ?? "🧴"} {SKIN_TYPE_INFO[t]?.label ?? formatLabel(t)}
+                {(() => { const I = SKIN_TYPE_INFO[t]?.icon; return I ? <I className="size-3.5 inline mr-1" /> : null; })()} {SKIN_TYPE_INFO[t]?.label ?? formatLabel(t)}
               </a>
             ))}
           </div>

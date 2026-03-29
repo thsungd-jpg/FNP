@@ -55,7 +55,6 @@ export function NavSearch() {
       onSearch={handleSearch}
       editionUrls={editionUrls}
       placeholder="Search herbal ingredients…"
-      className="w-56 lg:w-72"
     />
   );
 }

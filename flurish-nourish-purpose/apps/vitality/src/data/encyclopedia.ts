@@ -463,10 +463,10 @@ export function searchEntries(query: string): EncyclopediaEntry[] {
   );
 }
 
-export const pillarMeta: Record<VitalityPillar, { label: string; icon: string; color: string; description: string }> = {
-  water: { label: "Water Intelligence", icon: "💧", color: "glacial", description: "Water types, hydration science, and molecular hydrogen" },
-  ph: { label: "pH & Alkalinity", icon: "⚖️", color: "emerald", description: "PRAL calculations, acid-base balance, and dietary pH management" },
-  autophagy: { label: "Autophagy", icon: "🔄", color: "violet", description: "Cellular recycling, mTOR/AMPK, and longevity compounds" },
-  fasting: { label: "Fasting Science", icon: "⏳", color: "amber", description: "Evidence-based fasting protocols and metabolic staging" },
-  circadian: { label: "Circadian Biology", icon: "🌅", color: "dawn", description: "Chronotype, circadian clocks, and optimal timing" },
+export const pillarMeta: Record<VitalityPillar, { label: string; color: string; description: string }> = {
+  water: { label: "Water Intelligence", color: "glacial", description: "Water types, hydration science, and molecular hydrogen" },
+  ph: { label: "pH & Alkalinity", color: "emerald", description: "PRAL calculations, acid-base balance, and dietary pH management" },
+  autophagy: { label: "Autophagy", color: "violet", description: "Cellular recycling, mTOR/AMPK, and longevity compounds" },
+  fasting: { label: "Fasting Science", color: "amber", description: "Evidence-based fasting protocols and metabolic staging" },
+  circadian: { label: "Circadian Biology", color: "dawn", description: "Chronotype, circadian clocks, and optimal timing" },
 };

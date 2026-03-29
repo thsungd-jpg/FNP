@@ -47,9 +47,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(result);
   } catch (err) {
     console.error("[/api/synthesize] Error:", err);
-    const message =
-      err instanceof Error ? err.message : "Synthesis failed";
-    const status = message.includes("not configured") ? 503 : 500;
-    return NextResponse.json({ error: message }, { status });
+    const status = err instanceof Error && err.message.includes("not configured") ? 503 : 500;
+    return NextResponse.json(
+      { error: status === 503 ? "Synthesis is temporarily unavailable" : "Synthesis failed" },
+      { status }
+    );
   }
 }

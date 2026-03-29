@@ -1,5 +1,4 @@
 import { jsPDF } from "jspdf";
-import "jspdf-autotable";
 import type { Edition } from "@fnp/types";
 
 // ---------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authenticateApiRequest } from "@/lib/api-auth";
-import { createServiceClient } from "@fnp/database";
+import { getSupabase } from "@fnp/database";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ export async function GET(
   const auth = await authenticateApiRequest(request);
   if (auth instanceof NextResponse) return auth;
 
-  const supabase = createServiceClient();
+  const supabase = getSupabase();
   const { data, error } = await supabase
     .from("ingredients")
     .select("*")

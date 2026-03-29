@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getUser } from "@fnp/auth/server";
+import { createServerClient, getUser } from "@fnp/auth/server";
 import { createApiKey, listApiKeys, revokeApiKey } from "@fnp/api-keys";
-import { createServiceClient } from "@fnp/database";
 import { createKeySchema, revokeKeySchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
@@ -15,7 +14,7 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const db = createServiceClient();
+    const db = createServerClient();
     const { data: profile } = await db
       .from("users")
       .select("id, role")
@@ -33,7 +32,7 @@ export async function GET() {
       );
     }
 
-    const keys = await listApiKeys(profile.id);
+    const keys = await listApiKeys(profile.id, db);
     return NextResponse.json({ keys });
   } catch (err) {
     console.error("[/api/keys] GET Error:", err);
@@ -49,7 +48,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const db = createServiceClient();
+    const db = createServerClient();
     const { data: profile } = await db
       .from("users")
       .select("id, role")
@@ -75,6 +74,7 @@ export async function POST(request: NextRequest) {
       userId: profile.id,
       name: parsed.data.name,
       tier: parsed.data.tier,
+      client: db,
     });
 
     return NextResponse.json({ key, record }, { status: 201 });
@@ -92,7 +92,7 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const db = createServiceClient();
+    const db = createServerClient();
     const { data: profile } = await db
       .from("users")
       .select("id")
@@ -111,7 +111,7 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    await revokeApiKey(parsed.data.keyId, profile.id);
+    await revokeApiKey(parsed.data.keyId, profile.id, db);
     return NextResponse.json({ revoked: true });
   } catch (err) {
     console.error("[/api/keys] DELETE Error:", err);
